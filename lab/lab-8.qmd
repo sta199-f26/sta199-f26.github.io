@@ -1,9 +1,170 @@
 ---
 title: Lab 8
-subtitle: To be posted
+subtitle: "Leavin' on a jet plane, decisively"
 description: "Due: End of lab on Thurs, Dec 3"
-categories: Lab 
+categories: Lab
 draft: true
+filters:
+  - ../remove-fmt-skip.lua
 execute:
-  eval: false
+  echo: true
+  eval: true
+  message: false
 ---
+
+# Introduction
+
+In Lab 7, you had access to population data—all flights out of RDU in 2024—and each of you took a different sample from it.
+This time, you're in a much more realistic situation: you only have **one sample** of 100 flights out of RDU in 2024, and no access to the population.
+
+You'll use this sample to answer the following question:
+
+> Do flights that travel longer distances tend to have longer departure delays?
+
+And you'll do so with a hypothesis test.
+
+## Getting started
+
+By now you should be familiar with how to get started with a lab assignment by cloning the GitHub repo for the assignment.
+If you're not sure how, refer back to an earlier lab.
+
+Open the *lab-8.qmd* template Quarto file and update the `authors` field to add your name first (first and last) and then your teammates' names (first and last).
+Render the document.
+Examine the rendered document and make sure your and your teammates' names are updated in the document.
+Commit and push your changes with a meaningful commit message and push to GitHub.
+
+<details>
+
+<summary>Click to expand if you need a refresher on assignment guidelines.</summary>
+
+{{< include _guidelines.qmd >}}
+
+</details>
+
+## Packages
+
+In this lab, we will work with the **tidyverse** and **tidymodels** packages.
+
+```{r}
+#| eval: false
+library(tidyverse)
+library(tidymodels)
+```
+
+## Data
+
+The dataset, called `rdu-flights-sample.csv`, can be found in the `data` folder.
+It is a random sample of 100 flights that departed from RDU in 2024.
+It has the same variables as the data you worked with in Lab 7; the two we'll focus on are:
+
+-   `distance`: Distance between the origin and destination airports, in miles
+-   `dep_delay`: Departure delay, in minutes (negative values indicate early departures)
+
+# Questions
+
+## Question 1 - Data
+
+Load the data and store it as `rdu_flights_sample`.
+
+a.  How many rows does the dataset have, and what does each row represent?
+b.  What is the population these data were sampled from?
+
+## Question 2 - Visualize
+
+Visualize the relationship between `distance` and `dep_delay` using a scatter plot.
+Also add a regression line to the scatter plot.
+Do not show the standard error ribbon around the regression line.
+
+Describe the relationship between the two variables.
+Based on the plot alone, do you think there is a relationship between distance and departure delay in the population?
+Why or why not?
+
+## Question 3 - Model
+
+Fit a model predicting `dep_delay` from `distance` using the sample data, and store the result as `observed_fit`.
+Use **infer** functions (`specify()` and `fit()`) to do so.
+Display the result.
+
+Interpret the slope in the context of the data.
+
+## Question 4 - Hypotheses
+
+State the null and alternative hypotheses for testing whether there is a relationship between distance and departure delay for flights out of RDU in 2024.
+Write the hypotheses both in words and in symbols.
+
+## Question 5 - Simulate null distribution
+
+Simulate the null distribution of the slope using 1000 permutations, and store the result as `null_dist`.
+Set a seed before you simulate so that your results are reproducible.
+
+Build the pipeline step by step: `specify()`, then `hypothesize()`, then `generate()`, then `fit()`.
+Then, answer the following questions:
+
+a.  When generating each permuted dataset, which variable is shuffled and which stays in place?
+b.  Why does shuffling create a world where the null hypothesis is true?
+c.  How many rows does `null_dist` have? Why?
+
+## Question 6 - Visualize null distribution
+
+Visualize the null distribution and shade the area corresponding to the p-value.
+
+a.  Around what value is the null distribution centered? Why does this make sense?
+b.  Where does your observed slope from Question 3 fall in this distribution?
+
+## Question 7 - p-value
+
+Calculate the p-value.
+Then, interpret it in the context of the data.
+
+::: callout-tip
+Your interpretation should start with "Assuming that there is no relationship between..." -- why?
+:::
+
+## Question 8 - Make a decision
+
+Based on the p-value from Question 7, make a decision about the null hypothesis (reject or fail to reject) and state your conclusion in the context of the data.
+
+Then, a classmate says: "Since we failed to reject the null hypothesis, we've shown that there is no relationship between distance and departure delay." Do you agree? Explain your reasoning.
+
+## Question 9 - Peeking at the population
+
+We have a secret: we do have the population data for all flights that departed from RDU in 2024.
+For the population, the slope of the model predicting `dep_delay` from `distance` is 0.0012 minutes per mile.
+
+a.  How does this compare to the slope you estimated from your sample in Question 3?
+b.  Does your conclusion from Question 8 agree with what is true for the population? Explain.
+c.  In practice, we almost never have access to the population. If we did, we wouldn't need to do hypothesis testing. Why?
+
+# Wrap-up
+
+::: callout-warning
+Before you wrap up the assignment, make sure that you render, commit, and push one final time so that the final versions of both your `.qmd` file and the rendered PDF are pushed to GitHub and your Git pane is empty.
+We will be checking these to make sure you have been practicing how to commit and push changes.
+:::
+
+## Submission
+
+By now you should also be familiar with how to submit your assignment in Gradescope.
+
+<details>
+
+<summary>Click to expand if you need a refresher on how to get started with a lab assignment.</summary>
+
+{{< include _submission.qmd >}}
+
+</details>
+
+## Grading and feedback
+
+-   This lab is worth 30 points:
+    -   10 points for being in lab and turning in *something* -- no partial credit for this part.
+    -   20 points for:
+        -   answering the questions correctly -- there is partial credit for this part.
+        -   following the workflow -- there is partial credit for this part.
+-   The workflow points are for:
+    -   committing at least three times as you work through your lab,
+    -   having your final version of `.qmd` and `.pdf` files in your GitHub repository, and
+    -   overall organization.
+-   You'll receive feedback on your lab on Gradescope within a week.
+
+Good luck, and have fun with it!
