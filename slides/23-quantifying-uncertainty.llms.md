@@ -46,15 +46,6 @@ Find range of plausible values for the slope using bootstrap confidence interval
 # load packages
 library(tidyverse) # for data wrangling and visualization
 library(tidymodels) # for modeling
-```
-
-    Warning: package 'dials' was built under R version 4.6.2
-
-    Warning: package 'parsnip' was built under R version 4.6.2
-
-    Warning: package 'yardstick' was built under R version 4.6.2
-
-``` downlit
 library(scales) # for pretty axis labels
 library(knitr) # for neatly formatted tables
 ```
@@ -163,7 +154,7 @@ ggplot(screen_sleep, aes(x = screen, y = sleep)) +
   )
 ```
 
-[![](23-quantifying-uncertainty_files/figure-revealjs/screen-sleep-eda-1.png)](23-quantifying-uncertainty_files/figure-revealjs/screen-sleep-eda-1.png)
+[![](23-quantifying-uncertainty_files/figure-html/screen-sleep-eda-1.png)](23-quantifying-uncertainty_files/figure-html/screen-sleep-eda-1.png)
 
 ## Modeling
 
@@ -588,7 +579,7 @@ boot_fits <- screen_sleep |>
   fit()
 ```
 
-[![](23-quantifying-uncertainty_files/figure-revealjs/screen-sleep-boot-hist-1.png)](23-quantifying-uncertainty_files/figure-revealjs/screen-sleep-boot-hist-1.png)
+[![](23-quantifying-uncertainty_files/figure-html/screen-sleep-boot-hist-1.png)](23-quantifying-uncertainty_files/figure-html/screen-sleep-boot-hist-1.png)
 
 ## 95% confidence interval
 
