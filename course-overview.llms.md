@@ -12,7 +12,7 @@ Intro to data science and statistical thinking. Learn to explore, visualize, and
 | Lab 03 | Old Chemistry 001 | Thur 10:05 - 11:20 am | [Helen Chen](ta/helen-chen.llms.md) (leader); [Oliver Gao](ta/oliver-gao.llms.md) (helper) |
 | Lab 04 | Perkins LINK 087 (Classroom 3) | Thur 11:45 am - 1:00 pm | [Juan Pablo Lopez Escamilla](ta/juan-pablo-lopez-escamilla.llms.md) (leader); [Sophie Schwartz](ta/sophie-schwartz.llms.md) (helper) |
 | Lab 05 | Perkins LINK 071 (Classroom 5) | Thur 11:45 am - 1:00 pm | [Josh Lim](ta/josh-lim.llms.md) (leader); [Chelsea Nguyen](ta/chelsea-nguyen.llms.md) (helper) |
-| Lab 06 | Perkins LINK 087 (Classroom 3) | Thur 1:25 - 2:40 pm | [Cael Elmore](ta/cael-elmore.llms.md) (leader); [Allison Yang](ta/allison-yang.llms.md) (helper) |
+| Lab 06 | Perkins LINK 087 (Classroom 3) | Thur 1:25 - 2:40 pm | [Carl Emerson](ta/carl-emerson.llms.md) (leader); [Allison Yang](ta/allison-yang.llms.md) (helper) |
 | Lab 07 | Perkins LINK 071 (Classroom 5) | Thur 1:25 - 2:40 pm | [Josh Lim](ta/josh-lim.llms.md) (leader); [Yasmine Abdel-Rahman](ta/yasmine-abdel-rahman.llms.md) (helper) |
 | Lab 08 | Perkins LINK 087 (Classroom 3) | Thur 3:05 - 4:20 pm | [Hyunjin Lee](ta/hyunjin-lee.llms.md) (leader); [Tally Coulter](ta/tally-coulter.llms.md) (helper) |
 | Lab 09 | Perkins LINK 071 (Classroom 5) | Thur 3:05 - 4:20 pm | [Carl Emerson](ta/carl-emerson.llms.md) (leader); [Robbie Hao](ta/robbie-hao.llms.md) (helper) |

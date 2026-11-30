@@ -1,0 +1,1730 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-html/tabby.min.js"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-3419ea62b3ca2d77d3d547f86109e84e.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.10.18">
+
+  <meta name="author" content="Prof.&nbsp;Mine Çetinkaya-Rundel">
+  <meta name="dcterms.date" content="2026-11-30">
+  <title>STA 199CCL – Making decisions</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/reveal.css">
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #767676;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #767676;  padding-left: 4px; }
+    div.sourceCode
+      { color: #545454; background-color: #fefefe; }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span { color: #545454; } /* Normal */
+    code span.al { color: #7928a1; } /* Alert */
+    code span.an { color: #696969; } /* Annotation */
+    code span.at { color: #a55a00; } /* Attribute */
+    code span.bn { color: #7928a1; } /* BaseN */
+    code span.bu { } /* BuiltIn */
+    code span.cf { color: #d91e18; } /* ControlFlow */
+    code span.ch { color: #008000; } /* Char */
+    code span.cn { color: #d91e18; } /* Constant */
+    code span.co { color: #696969; } /* Comment */
+    code span.cv { color: #696969; font-style: italic; } /* CommentVar */
+    code span.do { color: #696969; font-style: italic; } /* Documentation */
+    code span.dt { color: #7928a1; } /* DataType */
+    code span.dv { color: #7928a1; } /* DecVal */
+    code span.er { color: #7928a1; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #a55a00; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { } /* Import */
+    code span.in { color: #696969; } /* Information */
+    code span.kw { color: #d91e18; } /* Keyword */
+    code span.op { color: #00769e; } /* Operator */
+    code span.ot { color: #d91e18; } /* Other */
+    code span.pp { color: #7928a1; } /* Preprocessor */
+    code span.sc { color: #00769e; } /* SpecialChar */
+    code span.ss { color: #008000; } /* SpecialString */
+    code span.st { color: #008000; } /* String */
+    code span.va { color: #a55a00; } /* Variable */
+    code span.vs { color: #008000; } /* VerbatimString */
+    code span.wa { color: #696969; font-style: italic; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-3b10b6ec34c7aba22fd5177590698153.css">
+  <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+  <script type="module" src="../site_libs/quarto-ojs/quarto-ojs-runtime.js"></script>
+  <link href="../site_libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
+  <script type="ojs-define">
+  {"contents":[{"name":"screen_sleep_data","value":{"screen":[6,2.5,8.7,2.75,11.9,7.8,5.8,6,10.4,5.5,5.3,5.9,6.23,5.6,5],"sleep":[6,5,7.5,8.12,6.5,8.63,7,8.5,8.5,7,6,7,8.32,6.15,6]}}]}
+  </script>
+<meta property="og:title" content="Making decisions – STA 199CCL">
+<meta property="og:description" content="Lecture 24">
+<meta property="og:site_name" content="STA 199CCL">
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" class="quarto-title-block center">
+  <h1 class="title">Making decisions</h1>
+  <p class="subtitle">Lecture 24</p>
+
+<div class="quarto-title-authors">
+<div class="quarto-title-author">
+<div class="quarto-title-author-name">
+Prof.&nbsp;Mine Çetinkaya-Rundel
+</div>
+        <p class="quarto-title-affiliation">
+            Duke University <br> STA 199 - Fall 2026
+          </p>
+    </div>
+</div>
+
+  <p class="date">November 30, 2026</p>
+</section>
+<section>
+<section id="warm-up" class="title-slide slide level1 center">
+<h1>Warm-up</h1>
+
+</section>
+<section id="its-almost-giving-tuesday" class="slide level2">
+<h2>It’s (almost) Giving Tuesday!</h2>
+<div class="columns">
+<div class="column xsmall" style="width:30%;">
+<p><strong>Give feedback!</strong></p>
+<ul>
+<li><p>Take 2 minutes to fill out the TA evaluation form – link in your email! Due Monday, December 8th.</p></li>
+<li><p>Nominate a TA for the StatSci TA of the Year award by sending an email to <a href="mailto:dus@stat.duke.edu" class="email">dus@stat.duke.edu</a> with a brief narrative for your nomination.</p></li>
+<li><p>Please also fill out the course evaluation (on DukeHub) as well, I’d love to your feedback!</p></li>
+</ul>
+</div><div class="column" style="width:70%;">
+<div class="xsmall">
+<table class="caption-top" style="width:100%;">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><img data-src="../ta/headshots/allison.png" width="80" alt="Headshot of Allison Yang"><br><span style="font-size: 0.6em;">Allison Yang</span></td>
+<td style="text-align: center;"><img data-src="../ta/headshots/anric.png" width="80" alt="Headshot of Anric Ngan"><br><span style="font-size: 0.6em;">Anric Ngan</span></td>
+<td style="text-align: center;"><img data-src="../ta/headshots/carl.png" width="80" alt="Headshot of Carl Emerson"><br><span style="font-size: 0.6em;">Carl Emerson</span></td>
+<td style="text-align: center;"><img data-src="../ta/headshots/chelsea.png" width="80" alt="Headshot of Chelsea Nguyen"><br><span style="font-size: 0.6em;">Chelsea Nguyen</span></td>
+<td style="text-align: center;"><img data-src="../ta/headshots/ethan.jpg" width="80" alt="Headshot of Ethan Cho"><br><span style="font-size: 0.6em;">Ethan Cho</span></td>
+<td style="text-align: center;"><img data-src="../ta/headshots/helen.png" width="80" alt="Headshot of Helen Chen"><br><span style="font-size: 0.6em;">Helen Chen</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><img data-src="../ta/headshots/hellen.png" width="80" alt="Headshot of Hellen Han"><br><span style="font-size: 0.6em;">Hellen Han</span></td>
+<td style="text-align: center;"><img data-src="../ta/headshots/hyunjin.png" width="80" alt="Headshot of Hyunjin Lee"><br><span style="font-size: 0.6em;">Hyunjin Lee</span></td>
+<td style="text-align: center;"><img data-src="../ta/headshots/josh.jpg" width="80" alt="Headshot of Josh Lim"><br><span style="font-size: 0.6em;">Josh Lim</span></td>
+<td style="text-align: center;"><img data-src="../ta/headshots/juan-pablo.png" width="80" alt="Headshot of Juan Pablo Lopez Escamilla"><br><span style="font-size: 0.6em;">Juan Pablo L. Escamilla</span></td>
+<td style="text-align: center;"><img data-src="../ta/headshots/kenna.png" width="80" alt="Headshot of Kenna Roberts"><br><span style="font-size: 0.6em;">Kenna Roberts</span></td>
+<td style="text-align: center;"><img data-src="../ta/headshots/max.png" width="80" alt="Headshot of Max Niu"><br><span style="font-size: 0.6em;">Max Niu</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><img data-src="../ta/headshots/oliver.jpeg" width="80" alt="Headshot of Oliver Gao"><br><span style="font-size: 0.6em;">Oliver Gao</span></td>
+<td style="text-align: center;"><img data-src="../ta/headshots/robbie.png" width="80" alt="Headshot of Robbie Hao"><br><span style="font-size: 0.6em;">Robbie Hao</span></td>
+<td style="text-align: center;"><img data-src="../ta/headshots/sophie.png" width="80" alt="Headshot of Sophie Schwartz"><br><span style="font-size: 0.6em;">Sophie Schwartz</span></td>
+<td style="text-align: center;"><img data-src="../ta/headshots/tally.png" width="80" alt="Headshot of Tally Coulter"><br><span style="font-size: 0.6em;">Tally Coulter</span></td>
+<td style="text-align: center;"><img data-src="../ta/headshots/yasmine.png" width="80" alt="Headshot of Yasmine Abdel-Rahman"><br><span style="font-size: 0.6em;">Yasmine Abdel-Rahman</span></td>
+<td style="text-align: center;"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div></div>
+<div class="footer">
+<p>&nbsp;</p>
+</div>
+</section>
+<section id="announcements" class="slide level2 xsmall">
+<h2>Announcements</h2>
+<ul>
+<li>HW:
+<ul>
+<li>HW 7 due at 11:59 pm on Wednesday, Dec 2</li>
+</ul></li>
+<li>Final exam:
+<ul>
+<li>Classroom: 2/3 of you will take it in this room (Bio Sci 111) the other 1/3 in Old Chem 116, check your email for your classroom assignment</li>
+<li>Review: During reading period, Monday, Dec 7, 10 am - 11:15 am</li>
+<li>Office hours:
+<ul>
+<li>This week until the end of Friday – as usual</li>
+<li>Starting Saturday till the final exam – to be posted on Wednesday</li>
+</ul></li>
+</ul></li>
+</ul>
+</section></section>
+<section>
+<section id="from-last-time" class="title-slide slide level1 center">
+<h1>From last time</h1>
+
+</section>
+<section id="participate" class="slide level2 xsmall">
+<h2>Participate 📱💻</h2>
+<div class="columns">
+<div class="column" style="width:70%;">
+<div class="wooclap">
+<p>Which of the following is true about confidence intervals?</p>
+<div class="wooclap-choices">
+<ul>
+<li>They’re for a sample statistic.</li>
+<li>They’re for a population parameter.</li>
+<li>They can be either for both a sample statistic or a population parameter.</li>
+<li>They’re neither for a sample statistic nor a population parameter.</li>
+</ul>
+</div>
+</div>
+</div><div class="column" style="width:30%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/24/wooclap-qr.png" class="quarto-figure quarto-figure-center" alt="QR code for Wooclap" width="200"></p>
+</figure>
+</div>
+<p>Go to <a href="https://app.wooclap.com/ZCUJHJN">wooclap.com</a> and use the code ZCUJHJN.</p>
+</div></div>
+</section>
+<section id="why-do-we-construct-confidence-intervals" class="slide level2">
+<h2>Why do we construct confidence intervals?</h2>
+<p>To estimate plausible values of a parameter of interest, e.g.,</p>
+<ul>
+<li>a slope (<span class="math inline">\(\beta_1\)</span>)</li>
+<li>a mean (<span class="math inline">\(\mu\)</span>)</li>
+<li>a proportion (<span class="math inline">\(p\)</span>)</li>
+<li>etc.</li>
+</ul>
+</section>
+<section id="what-is-bootstrapping" class="slide level2">
+<h2>What is bootstrapping?</h2>
+<ul>
+<li><p>Bootstrapping is a statistical procedure that resamples(with replacement) a single data set to create many simulated samples.</p></li>
+<li><p>We then use these simulated samples to quantify the uncertainty around the sample statistic we’re interested in, e.g., a slope (<span class="math inline">\(b_1\)</span>), a mean (<span class="math inline">\(\bar{x}\)</span>), a proportion (<span class="math inline">\(\hat{p}\)</span>).</p></li>
+</ul>
+</section>
+<section id="setup" class="slide level2">
+<h2>Setup</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-2"><a aria-label="2"></a><span class="fu">library</span>(tidymodels)</span>
+<span id="cb1-3"><a aria-label="3"></a><span class="fu">library</span>(openintro)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="computing-the-ci-for-the-slope-i" class="slide level2">
+<h2>Computing the CI for the slope I</h2>
+<p>Calculate the observed slope:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a>observed_fit <span class="ot">&lt;-</span> duke_forest <span class="sc">|&gt;</span></span>
+<span id="cb2-2"><a aria-label="2"></a>  <span class="fu">specify</span>(price <span class="sc">~</span> area) <span class="sc">|&gt;</span></span>
+<span id="cb2-3"><a aria-label="3"></a>  <span class="fu">fit</span>()</span>
+<span id="cb2-4"><a aria-label="4"></a></span>
+<span id="cb2-5"><a aria-label="5"></a>observed_fit</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 2
+  term      estimate
+  &lt;chr&gt;        &lt;dbl&gt;
+1 intercept  116652.
+2 area          159.</code></pre>
+</div>
+</div>
+</section>
+<section id="computing-the-ci-for-the-slope-ii" class="slide level2 smaller">
+<h2>Computing the CI for the slope II</h2>
+<p>Take <code>1000</code> bootstrap samples and fit models to each one:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4" data-code-line-numbers="1,5,6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">1738</span>)</span>
+<span id="cb4-2"><a aria-label="2"></a></span>
+<span id="cb4-3"><a aria-label="3"></a>boot_fits <span class="ot">&lt;-</span> duke_forest <span class="sc">|&gt;</span></span>
+<span id="cb4-4"><a aria-label="4"></a>  <span class="fu">specify</span>(price <span class="sc">~</span> area) <span class="sc">|&gt;</span></span>
+<span id="cb4-5"><a aria-label="5"></a>  <span class="fu">generate</span>(<span class="at">reps =</span> <span class="dv">1000</span>, <span class="at">type =</span> <span class="st">"bootstrap"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb4-6"><a aria-label="6"></a>  <span class="fu">fit</span>()</span>
+<span id="cb4-7"><a aria-label="7"></a></span>
+<span id="cb4-8"><a aria-label="8"></a>boot_fits</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2,000 × 3
+# Groups:   replicate [1,000]
+   replicate term      estimate
+       &lt;int&gt; &lt;chr&gt;        &lt;dbl&gt;
+ 1         1 intercept   73046.
+ 2         1 area          177.
+ 3         2 intercept    7730.
+ 4         2 area          205.
+ 5         3 intercept  164620.
+ 6         3 area          135.
+ 7         4 intercept   90690.
+ 8         4 area          170.
+ 9         5 intercept  270437.
+10         5 area          100.
+# ℹ 1,990 more rows</code></pre>
+</div>
+</div>
+</section>
+<section id="what-does-each-observation-on-the-plot-represent" class="slide level2 smaller">
+<h2>What does each observation on the plot represent?</h2>
+<div class="columns">
+<div class="column">
+<ul>
+<li>Resample, with replacement, from the original data</li>
+<li>Do this <code>reps = 1000</code> times</li>
+<li>Calculate the summary statistic of interest in each of these samples</li>
+</ul>
+</div><div class="column">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="24-making-decisions_files/figure-revealjs/unnamed-chunk-4-1.png" width="960"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="computing-the-ci-for-the-slope-iii" class="slide level2">
+<h2>Computing the CI for the slope III</h2>
+<p><strong>Percentile method:</strong> Compute the 95% CI as the middle 95% of the bootstrap distribution:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6" data-code-line-numbers="5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a><span class="fu">get_confidence_interval</span>(</span>
+<span id="cb6-2"><a aria-label="2"></a>  boot_fits,</span>
+<span id="cb6-3"><a aria-label="3"></a>  <span class="at">point_estimate =</span> observed_fit,</span>
+<span id="cb6-4"><a aria-label="4"></a>  <span class="at">level =</span> <span class="fl">0.95</span>,</span>
+<span id="cb6-5"><a aria-label="5"></a>  <span class="at">type =</span> <span class="st">"percentile"</span> <span class="co"># default method</span></span>
+<span id="cb6-6"><a aria-label="6"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 3
+  term      lower_ci upper_ci
+  &lt;chr&gt;        &lt;dbl&gt;    &lt;dbl&gt;
+1 area          89.8     214.
+2 intercept -20938.   292202.</code></pre>
+</div>
+</div>
+</section>
+<section id="participate-1" class="slide level2 xsmall">
+<h2>Participate 📱💻</h2>
+<div class="columns">
+<div class="column" style="width:70%;">
+<div class="wooclap">
+<p>If you want to be very certain (i.e., more confident) that you capture the population parameter, should we use a wider or a narrower interval?</p>
+<div class="wooclap-choices">
+<ul>
+<li>Wider</li>
+<li>Narrower</li>
+<li>Depends on the situation</li>
+</ul>
+</div>
+</div>
+</div><div class="column" style="width:30%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/24/wooclap-qr.png" class="quarto-figure quarto-figure-center" alt="QR code for Wooclap" width="200"></p>
+</figure>
+</div>
+<p>Go to <a href="https://app.wooclap.com/ZCUJHJN">wooclap.com</a> and use the code ZCUJHJN.</p>
+</div></div>
+</section>
+<section id="precision-vs.-accuracy" class="slide level2 smaller">
+<h2>Precision vs.&nbsp;accuracy</h2>
+<div class="task">
+<p>What drawbacks are associated with using a wider interval?</p>
+</div>
+<div class="fragment">
+<p><img data-src="images/24/garfield.png"></p>
+</div>
+</section>
+<section id="precision-vs.-accuracy-1" class="slide level2 smaller">
+<h2>Precision vs.&nbsp;accuracy</h2>
+<div class="task">
+<p>How can we get best of both worlds – high precision and high accuracy?</p>
+</div>
+</section>
+<section id="recap" class="slide level2 xsmall">
+<h2>Recap</h2>
+<ul>
+<li class="fragment"><p><strong>Population:</strong> Complete set of observations of whatever we are studying, e.g., people, tweets, photographs, etc. – population size = <span class="math inline">\(N\)</span></p></li>
+<li class="fragment"><p><strong>Sample:</strong> Subset of the population, ideally random and representative – sample size = <span class="math inline">\(n\)</span></p></li>
+<li class="fragment"><p>Sample statistic <span class="math inline">\(\ne\)</span> population parameter, but if the sample is good, it can be a good estimate</p></li>
+<li class="fragment"><p><strong>Statistical inference:</strong> Discipline that concerns itself with the development of procedures, methods, and theorems that allow us to extract meaning and information from data that has been generated by stochastic (random) process</p></li>
+<li class="fragment"><p>We report the estimate with a confidence interval, and the width of this interval depends on the variability of sample statistics from different samples from the population</p></li>
+<li class="fragment"><p>Since we can’t continue sampling from the population, we bootstrap from the one sample we have to estimate sampling variability</p></li>
+</ul>
+</section>
+<section id="an-alternative-approach" class="slide level2">
+<h2>An alternative approach</h2>
+<p><strong>Standard error method:</strong> Compute the 95% CI as the observed slope plus/minus ~2 * standard error (the standard deviation of the bootstrap distribution):</p>
+<div class="cell columns column-output-location">
+<div class="column">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8" data-code-line-numbers="5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a><span class="fu">get_confidence_interval</span>(</span>
+<span id="cb8-2"><a aria-label="2"></a>  boot_fits,</span>
+<span id="cb8-3"><a aria-label="3"></a>  <span class="at">point_estimate =</span> observed_fit,</span>
+<span id="cb8-4"><a aria-label="4"></a>  <span class="at">level =</span> <span class="fl">0.95</span>,</span>
+<span id="cb8-5"><a aria-label="5"></a>  <span class="at">type =</span> <span class="st">"se"</span></span>
+<span id="cb8-6"><a aria-label="6"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div><div class="column">
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 3
+  term      lower_ci upper_ci
+  &lt;chr&gt;        &lt;dbl&gt;    &lt;dbl&gt;
+1 area          96.4     223.
+2 intercept -39976.   273281.</code></pre>
+</div>
+</div></div>
+</section>
+<section id="margin-of-error" class="slide level2">
+<h2>Margin of error</h2>
+<p>That quantity (~2 * standard error) is called the <strong>margin of error</strong>, e.g.,</p>
+<p><img data-src="images/24/cnn-poll.png"></p>
+
+<aside><div>
+<p>Source: <a href="https://www.cnn.com/polling/approval/trump-polls" class="uri">https://www.cnn.com/polling/approval/trump-polls</a></p>
+</div></aside></section>
+<section id="on-the-horizon" class="slide level2 smaller">
+<h2>On the horizon…</h2>
+<ul>
+<li class="fragment"><p>In this class you learned how to construct a confidence interval (i.e., calculate the margin of error) using a computational method called bootstrapping.</p></li>
+<li class="fragment"><p>The bootstrap distributions you constructed (given enough <code>reps</code> – repeated samples) were unimodal and symmetric around the observed statistic.</p></li>
+<li class="fragment"><p>This is not a happenstance! And there is theory behind it… It’s called the <strong>Central Limit Theorem</strong>!</p></li>
+<li class="fragment"><p>You can learn about the Central Limit Theorem and theory-based methods for constructing confidence intervals (and other inference procedures) in future stats courses.</p></li>
+</ul>
+</section>
+<section id="syntax-notes" class="slide level2 smaller">
+<h2>Syntax notes</h2>
+<ul>
+<li><p>Bootstrapping for categorical data</p>
+<ul>
+<li><p><code>specify(response = x, success = "success level")</code></p></li>
+<li><p><code>calculate(stat = "prop")</code></p></li>
+</ul></li>
+</ul>
+<div class="fragment">
+<ul>
+<li><p>Bootstrapping for other <code>stat</code>s</p>
+<ul>
+<li><p><code>calculate()</code> documentation: <a href="https://infer.tidymodels.org/reference/calculate.html">infer.tidymodels.org/reference/calculate.html</a></p></li>
+<li><p><strong>infer</strong> pipelines: <a href="https://infer.tidymodels.org/articles/observed_stat_examples.html">infer.tidymodels.org/articles/observed_stat_examples.html</a></p></li>
+</ul></li>
+</ul>
+</div>
+</section></section>
+<section>
+<section id="hypothesis-testing" class="title-slide slide level1 center">
+<h1>Hypothesis testing</h1>
+
+</section>
+<section id="hypothesis-testing-1" class="slide level2 smaller">
+<h2>Hypothesis testing</h2>
+<p>A hypothesis test is a statistical technique used to evaluate <em>competing claims</em> using data</p>
+<ul>
+<li class="fragment"><p><strong>Null hypothesis,</strong> <span class="math inline">\(H_0\)</span>: An assumption about the population. “There is nothing going on.”</p></li>
+<li class="fragment"><p><strong>Alternative hypothesis,</strong> <span class="math inline">\(H_A\)</span>: A research question about the population. “There is something going on”.</p></li>
+</ul>
+<div class="fragment">
+<div class="callout callout-note callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Note</strong></p>
+</div>
+<div class="callout-content">
+<p>Hypotheses are always at the population level!</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="hypothesis-testing-as-a-court-trial" class="slide level2 smaller">
+<h2>Hypothesis testing as a court trial</h2>
+<ul>
+<li><p><strong>Null hypothesis</strong>, <span class="math inline">\(H_0\)</span>: Defendant is innocent</p></li>
+<li><p><strong>Alternative hypothesis</strong>, <span class="math inline">\(H_A\)</span>: Defendant is guilty</p></li>
+</ul>
+<div class="fragment">
+<ul>
+<li><strong>Present the evidence:</strong> Collect data</li>
+</ul>
+</div>
+<div class="fragment">
+<ul>
+<li><strong>Judge the evidence:</strong> “Could these data plausibly have happened by chance if the null hypothesis were true?”
+<ul>
+<li>Yes: Fail to reject <span class="math inline">\(H_0\)</span></li>
+<li>No: Reject <span class="math inline">\(H_0\)</span></li>
+</ul></li>
+</ul>
+</div>
+</section>
+<section id="hypothesis-testing-framework" class="slide level2 smaller">
+<h2>Hypothesis testing framework</h2>
+<ul>
+<li class="fragment"><p>Start with a null hypothesis, <span class="math inline">\(H_0\)</span>, that represents the status quo</p></li>
+<li class="fragment"><p>Set an alternative hypothesis, <span class="math inline">\(H_A\)</span>, that represents the research question, i.e.&nbsp;what we’re testing for</p></li>
+<li class="fragment"><p>Conduct a hypothesis test under the assumption that the null hypothesis is true and calculate a <strong>p-value</strong> (probability of observed or more extreme outcome given that the null hypothesis is true)</p>
+<ul>
+<li class="fragment">if the test results suggest that the data do not provide convincing evidence for the alternative hypothesis, stick with the null hypothesis</li>
+<li class="fragment">if they do, then reject the null hypothesis in favor of the alternative</li>
+</ul></li>
+</ul>
+</section>
+<section id="two-examples" class="slide level2">
+<h2>Two examples</h2>
+<ol type="1">
+<li><p>Predicting sleep duration from screen time.</p></li>
+<li><p>Predicting the prices of houses in Duke Forest from their areas.</p></li>
+</ol>
+</section></section>
+<section>
+<section id="example-1-predicting-sleep-duration-from-screen-time" class="title-slide slide level1 center">
+<h1>Example 1: Predicting sleep duration from screen time</h1>
+
+</section>
+<section id="recap-the-data" class="slide level2 smaller">
+<h2>Recap: The data</h2>
+<p>15 randomly sampled students’ responses to an online, anonymous survey:</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a aria-label="1"></a><span class="fu">ggplot</span>(screen_sleep, <span class="fu">aes</span>(<span class="at">x =</span> screen, <span class="at">y =</span> sleep)) <span class="sc">+</span></span>
+<span id="cb10-2"><a aria-label="2"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.7</span>) <span class="sc">+</span></span>
+<span id="cb10-3"><a aria-label="3"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>, <span class="at">formula =</span> y <span class="sc">~</span> x, <span class="at">se =</span> <span class="cn">FALSE</span>, <span class="at">color =</span> <span class="st">"#8F2D56"</span>) <span class="sc">+</span></span>
+<span id="cb10-4"><a aria-label="4"></a>  <span class="fu">labs</span>(</span>
+<span id="cb10-5"><a aria-label="5"></a>    <span class="at">x =</span> <span class="st">"Screen time (hours per day)"</span>,</span>
+<span id="cb10-6"><a aria-label="6"></a>    <span class="at">y =</span> <span class="st">"Sleep (hours per night)"</span>,</span>
+<span id="cb10-7"><a aria-label="7"></a>    <span class="at">title =</span> <span class="st">"Screen time and sleep of STA 199 students"</span></span>
+<span id="cb10-8"><a aria-label="8"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+
+</div>
+<img data-src="24-making-decisions_files/figure-revealjs/screen-sleep-eda-1.png" width="960" class="r-stretch"></section>
+<section id="setting-hypotheses" class="slide level2">
+<h2>Setting hypotheses</h2>
+<ul>
+<li><p><strong>Null hypothesis,</strong> <span class="math inline">\(H_0\)</span>: “There is nothing going on.” The slope of the model for predicting the sleep duration of Duke undergrads from their screen time is 0, <span class="math inline">\(\beta_1 = 0\)</span>.</p></li>
+<li><p><strong>Alternative hypothesis,</strong> <span class="math inline">\(H_A\)</span>: “There is something going on”. The slope of the model for predicting the sleep duration of Duke undergrads from their screen time is different than 0, <span class="math inline">\(\beta_1 \ne 0\)</span>.</p></li>
+</ul>
+</section>
+<section id="calculate-observed-slope" class="slide level2">
+<h2>Calculate observed slope</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-label="1"></a>sleep_obs_fit <span class="ot">&lt;-</span> screen_sleep <span class="sc">|&gt;</span></span>
+<span id="cb11-2"><a aria-label="2"></a>  <span class="fu">specify</span>(sleep <span class="sc">~</span> screen) <span class="sc">|&gt;</span></span>
+<span id="cb11-3"><a aria-label="3"></a>  <span class="fu">fit</span>()</span>
+<span id="cb11-4"><a aria-label="4"></a></span>
+<span id="cb11-5"><a aria-label="5"></a>sleep_obs_fit</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 2
+  term      estimate
+  &lt;chr&gt;        &lt;dbl&gt;
+1 intercept    6.12 
+2 screen       0.151</code></pre>
+</div>
+</div>
+</section>
+<section id="hypothesis-testing-mindset" class="slide level2">
+<h2>Hypothesis testing “mindset”</h2>
+<ul>
+<li><p>Assume you live in a world where null hypothesis is true: <span class="math inline">\(\beta_1 = 0\)</span>.</p></li>
+<li><p>Ask yourself how likely you are to observe the sample statistic, or something even more extreme, in this world:</p></li>
+</ul>
+<p><span class="math display">\[
+P \big( b_1 \leq -0.15~or~ b_1 \geq 0.15 ~|~ \beta_1 = 0 \big)
+\]</span></p>
+</section>
+<section id="a-world-where-beta_1-0" class="slide level2 smaller">
+<h2>A world where <span class="math inline">\(\beta_1 = 0\)</span></h2>
+<ul>
+<li class="fragment"><p>If there is no relationship between screen time and sleep, then any student’s sleep duration could just as easily have been paired with any other student’s screen time.</p></li>
+<li class="fragment"><p>So, we can simulate a world where the null hypothesis is true by <strong>permuting</strong> (shuffling) the sleep durations across students, while keeping the screen times where they are.</p></li>
+<li class="fragment"><p>Fitting a model to each shuffled dataset gives us a slope we might observe <em>if the null hypothesis were true</em>.</p></li>
+<li class="fragment"><p>Doing this many times gives us the <strong>null distribution</strong> of the slope.</p></li>
+</ul>
+</section>
+<section id="permuting-a-single-sample" class="slide level2 smaller">
+<h2>Permuting a single sample</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb13" data-startfrom="454" data-source-offset="0"><pre class="sourceCode numberSource js number-lines code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 453;"><span id="cb13-454"><a aria-label="454"></a>permWidget <span class="op">=</span> {</span>
+<span id="cb13-455"><a aria-label="455"></a>  <span class="kw">const</span> data <span class="op">=</span> <span class="fu">transpose</span>(screen_sleep_data)<span class="op">.</span><span class="fu">map</span>((d<span class="op">,</span> i) <span class="kw">=&gt;</span> ({<span class="op">...</span>d<span class="op">,</span> <span class="dt">id</span><span class="op">:</span> i <span class="op">+</span> <span class="dv">1</span>}))<span class="op">;</span></span>
+<span id="cb13-456"><a aria-label="456"></a>  <span class="kw">const</span> n <span class="op">=</span> data<span class="op">.</span><span class="at">length</span><span class="op">;</span></span>
+<span id="cb13-457"><a aria-label="457"></a>  <span class="kw">const</span> navy <span class="op">=</span> <span class="st">"#133955"</span><span class="op">,</span> maroon <span class="op">=</span> <span class="st">"#8F2D56"</span><span class="op">,</span> blue <span class="op">=</span> <span class="st">"steelblue"</span><span class="op">;</span></span>
+<span id="cb13-458"><a aria-label="458"></a>  <span class="kw">const</span> wrap <span class="op">=</span> <span class="fu">html</span><span class="vs">`&lt;div style="font-size: 0.75em;"&gt;&lt;/div&gt;`</span><span class="op">;</span></span>
+<span id="cb13-459"><a aria-label="459"></a></span>
+<span id="cb13-460"><a aria-label="460"></a>  <span class="kw">const</span> fit <span class="op">=</span> (pts) <span class="kw">=&gt;</span> {</span>
+<span id="cb13-461"><a aria-label="461"></a>    <span class="kw">const</span> mx <span class="op">=</span> d3<span class="op">.</span><span class="fu">mean</span>(pts<span class="op">,</span> d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">screen</span>)<span class="op">,</span> my <span class="op">=</span> d3<span class="op">.</span><span class="fu">mean</span>(pts<span class="op">,</span> d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">sleep</span>)<span class="op">;</span></span>
+<span id="cb13-462"><a aria-label="462"></a>    <span class="kw">const</span> sxx <span class="op">=</span> d3<span class="op">.</span><span class="fu">sum</span>(pts<span class="op">,</span> d <span class="kw">=&gt;</span> (d<span class="op">.</span><span class="at">screen</span> <span class="op">-</span> mx) <span class="op">**</span> <span class="dv">2</span>)<span class="op">;</span></span>
+<span id="cb13-463"><a aria-label="463"></a>    <span class="cf">if</span> (sxx <span class="op">===</span> <span class="dv">0</span>) <span class="cf">return</span> <span class="kw">null</span><span class="op">;</span></span>
+<span id="cb13-464"><a aria-label="464"></a>    <span class="kw">const</span> b1 <span class="op">=</span> d3<span class="op">.</span><span class="fu">sum</span>(pts<span class="op">,</span> d <span class="kw">=&gt;</span> (d<span class="op">.</span><span class="at">screen</span> <span class="op">-</span> mx) <span class="op">*</span> (d<span class="op">.</span><span class="at">sleep</span> <span class="op">-</span> my)) <span class="op">/</span> sxx<span class="op">;</span></span>
+<span id="cb13-465"><a aria-label="465"></a>    <span class="cf">return</span> {<span class="dt">b0</span><span class="op">:</span> my <span class="op">-</span> b1 <span class="op">*</span> mx<span class="op">,</span> b1}<span class="op">;</span></span>
+<span id="cb13-466"><a aria-label="466"></a>  }<span class="op">;</span></span>
+<span id="cb13-467"><a aria-label="467"></a>  <span class="kw">const</span> obs <span class="op">=</span> <span class="fu">fit</span>(data)<span class="op">;</span></span>
+<span id="cb13-468"><a aria-label="468"></a>  <span class="kw">const</span> fmt <span class="op">=</span> d3<span class="op">.</span><span class="fu">format</span>(<span class="st">".1f"</span>)<span class="op">,</span> fmt2 <span class="op">=</span> d3<span class="op">.</span><span class="fu">format</span>(<span class="st">".2f"</span>)<span class="op">;</span></span>
+<span id="cb13-469"><a aria-label="469"></a></span>
+<span id="cb13-470"><a aria-label="470"></a>  <span class="co">// ---- layout ----</span></span>
+<span id="cb13-471"><a aria-label="471"></a>  <span class="kw">const</span> W <span class="op">=</span> <span class="dv">1000</span><span class="op">,</span> H <span class="op">=</span> <span class="dv">450</span><span class="op">;</span></span>
+<span id="cb13-472"><a aria-label="472"></a>  <span class="kw">const</span> svg <span class="op">=</span> d3<span class="op">.</span><span class="fu">create</span>(<span class="st">"svg"</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"viewBox"</span><span class="op">,</span> [<span class="dv">0</span><span class="op">,</span> <span class="dv">0</span><span class="op">,</span> W<span class="op">,</span> H])</span>
+<span id="cb13-473"><a aria-label="473"></a>    <span class="op">.</span><span class="fu">style</span>(<span class="st">"width"</span><span class="op">,</span> <span class="st">"100%"</span>)<span class="op">.</span><span class="fu">style</span>(<span class="st">"height"</span><span class="op">,</span> <span class="st">"auto"</span>)<span class="op">.</span><span class="fu">style</span>(<span class="st">"font-family"</span><span class="op">,</span> <span class="st">"inherit"</span>)<span class="op">;</span></span>
+<span id="cb13-474"><a aria-label="474"></a></span>
+<span id="cb13-475"><a aria-label="475"></a>  <span class="co">// table of students</span></span>
+<span id="cb13-476"><a aria-label="476"></a>  <span class="kw">const</span> rowH <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">min</span>(<span class="dv">26</span><span class="op">,</span> <span class="dv">340</span> <span class="op">/</span> n)<span class="op">,</span> top <span class="op">=</span> <span class="dv">85</span><span class="op">;</span></span>
+<span id="cb13-477"><a aria-label="477"></a>  <span class="kw">const</span> rowY <span class="op">=</span> (r) <span class="kw">=&gt;</span> top <span class="op">+</span> rowH <span class="op">*</span> (r <span class="op">+</span> <span class="fl">0.5</span>)<span class="op">;</span></span>
+<span id="cb13-478"><a aria-label="478"></a>  <span class="kw">const</span> fs <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">min</span>(<span class="dv">15</span><span class="op">,</span> rowH <span class="op">*</span> <span class="fl">0.62</span>)<span class="op">;</span></span>
+<span id="cb13-479"><a aria-label="479"></a>  <span class="kw">const</span> cols <span class="op">=</span> {<span class="dt">id</span><span class="op">:</span> <span class="dv">60</span><span class="op">,</span> <span class="dt">screen</span><span class="op">:</span> <span class="dv">160</span><span class="op">,</span> <span class="dt">sleep</span><span class="op">:</span> <span class="dv">270</span><span class="op">,</span> <span class="dt">shuffled</span><span class="op">:</span> <span class="dv">390</span>}<span class="op">;</span></span>
+<span id="cb13-480"><a aria-label="480"></a>  svg<span class="op">.</span><span class="fu">append</span>(<span class="st">"text"</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"x"</span><span class="op">,</span> <span class="dv">225</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"y"</span><span class="op">,</span> <span class="dv">40</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"text-anchor"</span><span class="op">,</span> <span class="st">"middle"</span>)</span>
+<span id="cb13-481"><a aria-label="481"></a>    <span class="op">.</span><span class="fu">attr</span>(<span class="st">"font-size"</span><span class="op">,</span> <span class="dv">20</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"font-weight"</span><span class="op">,</span> <span class="st">"bold"</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"fill"</span><span class="op">,</span> navy)<span class="op">.</span><span class="fu">text</span>(<span class="vs">`The data: </span><span class="sc">${</span>n<span class="sc">}</span><span class="vs"> students`</span>)<span class="op">;</span></span>
+<span id="cb13-482"><a aria-label="482"></a>  svg<span class="op">.</span><span class="fu">append</span>(<span class="st">"g"</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"font-size"</span><span class="op">,</span> <span class="dv">13</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"font-weight"</span><span class="op">,</span> <span class="st">"bold"</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"text-anchor"</span><span class="op">,</span> <span class="st">"middle"</span>)</span>
+<span id="cb13-483"><a aria-label="483"></a>    <span class="op">.</span><span class="fu">selectAll</span>(<span class="st">"text"</span>)<span class="op">.</span><span class="fu">data</span>([</span>
+<span id="cb13-484"><a aria-label="484"></a>      [<span class="st">"Student"</span><span class="op">,</span> cols<span class="op">.</span><span class="at">id</span><span class="op">,</span> <span class="st">"#222"</span>]<span class="op">,</span> [<span class="st">"Screen"</span><span class="op">,</span> cols<span class="op">.</span><span class="at">screen</span><span class="op">,</span> <span class="st">"#222"</span>]<span class="op">,</span></span>
+<span id="cb13-485"><a aria-label="485"></a>      [<span class="st">"Sleep"</span><span class="op">,</span> cols<span class="op">.</span><span class="at">sleep</span><span class="op">,</span> <span class="st">"#999"</span>]<span class="op">,</span> [<span class="st">"Shuffled sleep"</span><span class="op">,</span> cols<span class="op">.</span><span class="at">shuffled</span><span class="op">,</span> blue]</span>
+<span id="cb13-486"><a aria-label="486"></a>    ])<span class="op">.</span><span class="fu">join</span>(<span class="st">"text"</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"x"</span><span class="op">,</span> d <span class="kw">=&gt;</span> d[<span class="dv">1</span>])<span class="op">.</span><span class="fu">attr</span>(<span class="st">"y"</span><span class="op">,</span> top <span class="op">-</span> <span class="dv">10</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"fill"</span><span class="op">,</span> d <span class="kw">=&gt;</span> d[<span class="dv">2</span>])<span class="op">.</span><span class="fu">text</span>(d <span class="kw">=&gt;</span> d[<span class="dv">0</span>])<span class="op">;</span></span>
+<span id="cb13-487"><a aria-label="487"></a>  svg<span class="op">.</span><span class="fu">append</span>(<span class="st">"g"</span>)<span class="op">.</span><span class="fu">selectAll</span>(<span class="st">"rect"</span>)<span class="op">.</span><span class="fu">data</span>(d3<span class="op">.</span><span class="fu">range</span>(n))<span class="op">.</span><span class="fu">join</span>(<span class="st">"rect"</span>)</span>
+<span id="cb13-488"><a aria-label="488"></a>    <span class="op">.</span><span class="fu">attr</span>(<span class="st">"x"</span><span class="op">,</span> <span class="dv">20</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"y"</span><span class="op">,</span> r <span class="kw">=&gt;</span> top <span class="op">+</span> rowH <span class="op">*</span> r)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"width"</span><span class="op">,</span> <span class="dv">440</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"height"</span><span class="op">,</span> rowH)</span>
+<span id="cb13-489"><a aria-label="489"></a>    <span class="op">.</span><span class="fu">attr</span>(<span class="st">"fill"</span><span class="op">,</span> r <span class="kw">=&gt;</span> r <span class="op">%</span> <span class="dv">2</span> <span class="op">?</span> <span class="st">"#f6f6f6"</span> <span class="op">:</span> <span class="st">"none"</span>)<span class="op">;</span></span>
+<span id="cb13-490"><a aria-label="490"></a>  <span class="kw">const</span> gTable <span class="op">=</span> svg<span class="op">.</span><span class="fu">append</span>(<span class="st">"g"</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"font-size"</span><span class="op">,</span> fs)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"text-anchor"</span><span class="op">,</span> <span class="st">"middle"</span>)<span class="op">;</span></span>
+<span id="cb13-491"><a aria-label="491"></a>  gTable<span class="op">.</span><span class="fu">append</span>(<span class="st">"g"</span>)<span class="op">.</span><span class="fu">selectAll</span>(<span class="st">"text"</span>)<span class="op">.</span><span class="fu">data</span>(data)<span class="op">.</span><span class="fu">join</span>(<span class="st">"text"</span>)</span>
+<span id="cb13-492"><a aria-label="492"></a>    <span class="op">.</span><span class="fu">attr</span>(<span class="st">"x"</span><span class="op">,</span> cols<span class="op">.</span><span class="at">id</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"y"</span><span class="op">,</span> (d<span class="op">,</span> i) <span class="kw">=&gt;</span> <span class="fu">rowY</span>(i))<span class="op">.</span><span class="fu">attr</span>(<span class="st">"dy"</span><span class="op">,</span> <span class="st">"0.35em"</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"fill"</span><span class="op">,</span> navy)</span>
+<span id="cb13-493"><a aria-label="493"></a>    <span class="op">.</span><span class="fu">attr</span>(<span class="st">"font-weight"</span><span class="op">,</span> <span class="st">"bold"</span>)<span class="op">.</span><span class="fu">text</span>(d <span class="kw">=&gt;</span> <span class="vs">`#</span><span class="sc">${</span>d<span class="op">.</span><span class="at">id</span><span class="sc">}</span><span class="vs">`</span>)<span class="op">;</span></span>
+<span id="cb13-494"><a aria-label="494"></a>  gTable<span class="op">.</span><span class="fu">append</span>(<span class="st">"g"</span>)<span class="op">.</span><span class="fu">selectAll</span>(<span class="st">"text"</span>)<span class="op">.</span><span class="fu">data</span>(data)<span class="op">.</span><span class="fu">join</span>(<span class="st">"text"</span>)</span>
+<span id="cb13-495"><a aria-label="495"></a>    <span class="op">.</span><span class="fu">attr</span>(<span class="st">"x"</span><span class="op">,</span> cols<span class="op">.</span><span class="at">screen</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"y"</span><span class="op">,</span> (d<span class="op">,</span> i) <span class="kw">=&gt;</span> <span class="fu">rowY</span>(i))<span class="op">.</span><span class="fu">attr</span>(<span class="st">"dy"</span><span class="op">,</span> <span class="st">"0.35em"</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"fill"</span><span class="op">,</span> <span class="st">"#222"</span>)</span>
+<span id="cb13-496"><a aria-label="496"></a>    <span class="op">.</span><span class="fu">text</span>(d <span class="kw">=&gt;</span> <span class="fu">fmt</span>(d<span class="op">.</span><span class="at">screen</span>))<span class="op">;</span></span>
+<span id="cb13-497"><a aria-label="497"></a>  gTable<span class="op">.</span><span class="fu">append</span>(<span class="st">"g"</span>)<span class="op">.</span><span class="fu">selectAll</span>(<span class="st">"text"</span>)<span class="op">.</span><span class="fu">data</span>(data)<span class="op">.</span><span class="fu">join</span>(<span class="st">"text"</span>)</span>
+<span id="cb13-498"><a aria-label="498"></a>    <span class="op">.</span><span class="fu">attr</span>(<span class="st">"x"</span><span class="op">,</span> cols<span class="op">.</span><span class="at">sleep</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"y"</span><span class="op">,</span> (d<span class="op">,</span> i) <span class="kw">=&gt;</span> <span class="fu">rowY</span>(i))<span class="op">.</span><span class="fu">attr</span>(<span class="st">"dy"</span><span class="op">,</span> <span class="st">"0.35em"</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"fill"</span><span class="op">,</span> <span class="st">"#999"</span>)</span>
+<span id="cb13-499"><a aria-label="499"></a>    <span class="op">.</span><span class="fu">text</span>(d <span class="kw">=&gt;</span> <span class="fu">fmt</span>(d<span class="op">.</span><span class="at">sleep</span>))<span class="op">;</span></span>
+<span id="cb13-500"><a aria-label="500"></a>  <span class="co">// shuffled sleep values: one text per original student, moved to its new row</span></span>
+<span id="cb13-501"><a aria-label="501"></a>  <span class="kw">const</span> shuffled <span class="op">=</span> gTable<span class="op">.</span><span class="fu">append</span>(<span class="st">"g"</span>)<span class="op">.</span><span class="fu">selectAll</span>(<span class="st">"text"</span>)<span class="op">.</span><span class="fu">data</span>(data)<span class="op">.</span><span class="fu">join</span>(<span class="st">"text"</span>)</span>
+<span id="cb13-502"><a aria-label="502"></a>    <span class="op">.</span><span class="fu">attr</span>(<span class="st">"x"</span><span class="op">,</span> cols<span class="op">.</span><span class="at">shuffled</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"y"</span><span class="op">,</span> (d<span class="op">,</span> i) <span class="kw">=&gt;</span> <span class="fu">rowY</span>(i))<span class="op">.</span><span class="fu">attr</span>(<span class="st">"dy"</span><span class="op">,</span> <span class="st">"0.35em"</span>)</span>
+<span id="cb13-503"><a aria-label="503"></a>    <span class="op">.</span><span class="fu">attr</span>(<span class="st">"fill"</span><span class="op">,</span> blue)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"font-weight"</span><span class="op">,</span> <span class="st">"bold"</span>)<span class="op">.</span><span class="fu">text</span>(d <span class="kw">=&gt;</span> <span class="fu">fmt</span>(d<span class="op">.</span><span class="at">sleep</span>))<span class="op">;</span></span>
+<span id="cb13-504"><a aria-label="504"></a></span>
+<span id="cb13-505"><a aria-label="505"></a>  <span class="co">// scatterplot</span></span>
+<span id="cb13-506"><a aria-label="506"></a>  <span class="kw">const</span> pad <span class="op">=</span> ([lo<span class="op">,</span> hi]<span class="op">,</span> p <span class="op">=</span> <span class="fl">0.08</span>) <span class="kw">=&gt;</span> { <span class="kw">const</span> w <span class="op">=</span> (hi <span class="op">-</span> lo) <span class="op">||</span> <span class="dv">1</span><span class="op">;</span> <span class="cf">return</span> [lo <span class="op">-</span> p <span class="op">*</span> w<span class="op">,</span> hi <span class="op">+</span> p <span class="op">*</span> w]<span class="op">;</span> }<span class="op">;</span></span>
+<span id="cb13-507"><a aria-label="507"></a>  <span class="kw">const</span> sx <span class="op">=</span> d3<span class="op">.</span><span class="fu">scaleLinear</span>(<span class="fu">pad</span>(d3<span class="op">.</span><span class="fu">extent</span>(data<span class="op">,</span> d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">screen</span>))<span class="op">,</span> [<span class="dv">600</span><span class="op">,</span> <span class="dv">980</span>])<span class="op">;</span></span>
+<span id="cb13-508"><a aria-label="508"></a>  <span class="kw">const</span> sy <span class="op">=</span> d3<span class="op">.</span><span class="fu">scaleLinear</span>(<span class="fu">pad</span>(d3<span class="op">.</span><span class="fu">extent</span>(data<span class="op">,</span> d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">sleep</span>))<span class="op">,</span> [<span class="dv">385</span><span class="op">,</span> <span class="dv">85</span>])<span class="op">;</span></span>
+<span id="cb13-509"><a aria-label="509"></a>  svg<span class="op">.</span><span class="fu">append</span>(<span class="st">"text"</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"x"</span><span class="op">,</span> <span class="dv">790</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"y"</span><span class="op">,</span> <span class="dv">40</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"text-anchor"</span><span class="op">,</span> <span class="st">"middle"</span>)</span>
+<span id="cb13-510"><a aria-label="510"></a>    <span class="op">.</span><span class="fu">attr</span>(<span class="st">"font-size"</span><span class="op">,</span> <span class="dv">20</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"font-weight"</span><span class="op">,</span> <span class="st">"bold"</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"fill"</span><span class="op">,</span> navy)<span class="op">.</span><span class="fu">text</span>(<span class="st">"Fit to the shuffled data"</span>)<span class="op">;</span></span>
+<span id="cb13-511"><a aria-label="511"></a>  svg<span class="op">.</span><span class="fu">append</span>(<span class="st">"g"</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"transform"</span><span class="op">,</span> <span class="st">"translate(0,385)"</span>)<span class="op">.</span><span class="fu">call</span>(d3<span class="op">.</span><span class="fu">axisBottom</span>(sx)<span class="op">.</span><span class="fu">ticks</span>(<span class="dv">5</span>))</span>
+<span id="cb13-512"><a aria-label="512"></a>    <span class="op">.</span><span class="fu">call</span>(g <span class="kw">=&gt;</span> g<span class="op">.</span><span class="fu">selectAll</span>(<span class="st">"text"</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"font-size"</span><span class="op">,</span> <span class="dv">12</span>))<span class="op">;</span></span>
+<span id="cb13-513"><a aria-label="513"></a>  svg<span class="op">.</span><span class="fu">append</span>(<span class="st">"g"</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"transform"</span><span class="op">,</span> <span class="st">"translate(600,0)"</span>)<span class="op">.</span><span class="fu">call</span>(d3<span class="op">.</span><span class="fu">axisLeft</span>(sy)<span class="op">.</span><span class="fu">ticks</span>(<span class="dv">5</span>))</span>
+<span id="cb13-514"><a aria-label="514"></a>    <span class="op">.</span><span class="fu">call</span>(g <span class="kw">=&gt;</span> g<span class="op">.</span><span class="fu">selectAll</span>(<span class="st">"text"</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"font-size"</span><span class="op">,</span> <span class="dv">12</span>))<span class="op">;</span></span>
+<span id="cb13-515"><a aria-label="515"></a>  svg<span class="op">.</span><span class="fu">append</span>(<span class="st">"text"</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"x"</span><span class="op">,</span> <span class="dv">790</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"y"</span><span class="op">,</span> <span class="dv">420</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"text-anchor"</span><span class="op">,</span> <span class="st">"middle"</span>)</span>
+<span id="cb13-516"><a aria-label="516"></a>    <span class="op">.</span><span class="fu">attr</span>(<span class="st">"font-size"</span><span class="op">,</span> <span class="dv">13</span>)<span class="op">.</span><span class="fu">text</span>(<span class="st">"Screen time (hours/day)"</span>)<span class="op">;</span></span>
+<span id="cb13-517"><a aria-label="517"></a>  svg<span class="op">.</span><span class="fu">append</span>(<span class="st">"text"</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"transform"</span><span class="op">,</span> <span class="st">"translate(560,235) rotate(-90)"</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"text-anchor"</span><span class="op">,</span> <span class="st">"middle"</span>)</span>
+<span id="cb13-518"><a aria-label="518"></a>    <span class="op">.</span><span class="fu">attr</span>(<span class="st">"font-size"</span><span class="op">,</span> <span class="dv">13</span>)<span class="op">.</span><span class="fu">text</span>(<span class="st">"Sleep (hours/night)"</span>)<span class="op">;</span></span>
+<span id="cb13-519"><a aria-label="519"></a>  <span class="kw">const</span> clipId <span class="op">=</span> DOM<span class="op">.</span><span class="fu">uid</span>(<span class="st">"permclip"</span>)<span class="op">;</span></span>
+<span id="cb13-520"><a aria-label="520"></a>  svg<span class="op">.</span><span class="fu">append</span>(<span class="st">"clipPath"</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"id"</span><span class="op">,</span> clipId<span class="op">.</span><span class="at">id</span>)<span class="op">.</span><span class="fu">append</span>(<span class="st">"rect"</span>)</span>
+<span id="cb13-521"><a aria-label="521"></a>    <span class="op">.</span><span class="fu">attr</span>(<span class="st">"x"</span><span class="op">,</span> <span class="dv">600</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"y"</span><span class="op">,</span> <span class="dv">85</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"width"</span><span class="op">,</span> <span class="dv">380</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"height"</span><span class="op">,</span> <span class="dv">300</span>)<span class="op">;</span></span>
+<span id="cb13-522"><a aria-label="522"></a>  <span class="kw">const</span> gLines <span class="op">=</span> svg<span class="op">.</span><span class="fu">append</span>(<span class="st">"g"</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"clip-path"</span><span class="op">,</span> clipId)<span class="op">;</span></span>
+<span id="cb13-523"><a aria-label="523"></a>  <span class="kw">const</span> lineAt <span class="op">=</span> (sel<span class="op">,</span> f) <span class="kw">=&gt;</span> sel</span>
+<span id="cb13-524"><a aria-label="524"></a>    <span class="op">.</span><span class="fu">attr</span>(<span class="st">"x1"</span><span class="op">,</span> sx<span class="op">.</span><span class="fu">range</span>()[<span class="dv">0</span>])<span class="op">.</span><span class="fu">attr</span>(<span class="st">"x2"</span><span class="op">,</span> sx<span class="op">.</span><span class="fu">range</span>()[<span class="dv">1</span>])</span>
+<span id="cb13-525"><a aria-label="525"></a>    <span class="op">.</span><span class="fu">attr</span>(<span class="st">"y1"</span><span class="op">,</span> <span class="fu">sy</span>(f<span class="op">.</span><span class="at">b0</span> <span class="op">+</span> f<span class="op">.</span><span class="at">b1</span> <span class="op">*</span> sx<span class="op">.</span><span class="fu">domain</span>()[<span class="dv">0</span>]))<span class="op">.</span><span class="fu">attr</span>(<span class="st">"y2"</span><span class="op">,</span> <span class="fu">sy</span>(f<span class="op">.</span><span class="at">b0</span> <span class="op">+</span> f<span class="op">.</span><span class="at">b1</span> <span class="op">*</span> sx<span class="op">.</span><span class="fu">domain</span>()[<span class="dv">1</span>]))<span class="op">;</span></span>
+<span id="cb13-526"><a aria-label="526"></a>  <span class="fu">lineAt</span>(gLines<span class="op">.</span><span class="fu">append</span>(<span class="st">"line"</span>)<span class="op">,</span> obs)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"stroke"</span><span class="op">,</span> maroon)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"stroke-width"</span><span class="op">,</span> <span class="fl">2.5</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"stroke-dasharray"</span><span class="op">,</span> <span class="st">"6,4"</span>)<span class="op">;</span></span>
+<span id="cb13-527"><a aria-label="527"></a>  <span class="kw">const</span> permLine <span class="op">=</span> gLines<span class="op">.</span><span class="fu">append</span>(<span class="st">"line"</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"stroke"</span><span class="op">,</span> blue)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"stroke-width"</span><span class="op">,</span> <span class="dv">3</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"opacity"</span><span class="op">,</span> <span class="dv">0</span>)<span class="op">;</span></span>
+<span id="cb13-528"><a aria-label="528"></a>  <span class="kw">const</span> ghosts <span class="op">=</span> svg<span class="op">.</span><span class="fu">append</span>(<span class="st">"g"</span>)<span class="op">.</span><span class="fu">selectAll</span>(<span class="st">"circle"</span>)<span class="op">.</span><span class="fu">data</span>(data)<span class="op">.</span><span class="fu">join</span>(<span class="st">"circle"</span>)</span>
+<span id="cb13-529"><a aria-label="529"></a>    <span class="op">.</span><span class="fu">attr</span>(<span class="st">"cx"</span><span class="op">,</span> d <span class="kw">=&gt;</span> <span class="fu">sx</span>(d<span class="op">.</span><span class="at">screen</span>))<span class="op">.</span><span class="fu">attr</span>(<span class="st">"cy"</span><span class="op">,</span> d <span class="kw">=&gt;</span> <span class="fu">sy</span>(d<span class="op">.</span><span class="at">sleep</span>))<span class="op">.</span><span class="fu">attr</span>(<span class="st">"r"</span><span class="op">,</span> <span class="dv">5</span>)</span>
+<span id="cb13-530"><a aria-label="530"></a>    <span class="op">.</span><span class="fu">attr</span>(<span class="st">"fill"</span><span class="op">,</span> <span class="st">"none"</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"stroke"</span><span class="op">,</span> <span class="st">"#bbb"</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"stroke-width"</span><span class="op">,</span> <span class="fl">1.5</span>)<span class="op">;</span></span>
+<span id="cb13-531"><a aria-label="531"></a>  <span class="kw">const</span> dots <span class="op">=</span> svg<span class="op">.</span><span class="fu">append</span>(<span class="st">"g"</span>)<span class="op">.</span><span class="fu">selectAll</span>(<span class="st">"circle"</span>)<span class="op">.</span><span class="fu">data</span>(data)<span class="op">.</span><span class="fu">join</span>(<span class="st">"circle"</span>)</span>
+<span id="cb13-532"><a aria-label="532"></a>    <span class="op">.</span><span class="fu">attr</span>(<span class="st">"cx"</span><span class="op">,</span> d <span class="kw">=&gt;</span> <span class="fu">sx</span>(d<span class="op">.</span><span class="at">screen</span>))<span class="op">.</span><span class="fu">attr</span>(<span class="st">"cy"</span><span class="op">,</span> d <span class="kw">=&gt;</span> <span class="fu">sy</span>(d<span class="op">.</span><span class="at">sleep</span>))<span class="op">.</span><span class="fu">attr</span>(<span class="st">"r"</span><span class="op">,</span> <span class="dv">6</span>)</span>
+<span id="cb13-533"><a aria-label="533"></a>    <span class="op">.</span><span class="fu">attr</span>(<span class="st">"fill"</span><span class="op">,</span> blue)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"fill-opacity"</span><span class="op">,</span> <span class="fl">0.6</span>)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"stroke"</span><span class="op">,</span> navy)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"stroke-width"</span><span class="op">,</span> <span class="fl">1.5</span>)<span class="op">;</span></span>
+<span id="cb13-534"><a aria-label="534"></a></span>
+<span id="cb13-535"><a aria-label="535"></a>  <span class="co">// ---- controls ----</span></span>
+<span id="cb13-536"><a aria-label="536"></a>  <span class="kw">const</span> btn <span class="op">=</span> (label) <span class="kw">=&gt;</span> <span class="fu">html</span><span class="vs">`&lt;button style="font-size: 1em; margin-right: 0.3em; padding: 0.15em 0.6em; cursor: pointer;"&gt;</span><span class="sc">${</span>label<span class="sc">}</span><span class="vs">&lt;/button&gt;`</span><span class="op">;</span></span>
+<span id="cb13-537"><a aria-label="537"></a>  <span class="kw">const</span> bShuffle <span class="op">=</span> <span class="fu">btn</span>(<span class="st">"Shuffle"</span>)<span class="op">,</span> bReset <span class="op">=</span> <span class="fu">btn</span>(<span class="st">"Reset"</span>)<span class="op">;</span></span>
+<span id="cb13-538"><a aria-label="538"></a>  <span class="kw">const</span> status <span class="op">=</span> <span class="fu">html</span><span class="vs">`&lt;div style="margin-top: 0.3em; font-size: 0.9em; min-height: 1.4em;"&gt;&lt;/div&gt;`</span><span class="op">;</span></span>
+<span id="cb13-539"><a aria-label="539"></a>  <span class="kw">const</span> history <span class="op">=</span> <span class="fu">html</span><span class="vs">`&lt;div style="font-size: 0.85em; color: #555;"&gt;&lt;/div&gt;`</span><span class="op">;</span></span>
+<span id="cb13-540"><a aria-label="540"></a>  <span class="kw">const</span> legend <span class="op">=</span> <span class="fu">html</span><span class="vs">`&lt;div style="font-size: 0.85em; color: #555;"&gt;</span></span>
+<span id="cb13-541"><a aria-label="541"></a><span class="vs">    &lt;span style="color: </span><span class="sc">${</span>maroon<span class="sc">}</span><span class="vs">;"&gt;━ ━&lt;/span&gt; observed fit &amp;nbsp;</span></span>
+<span id="cb13-542"><a aria-label="542"></a><span class="vs">    &lt;span style="color: </span><span class="sc">${</span>blue<span class="sc">}</span><span class="vs">;"&gt;━━&lt;/span&gt; fit to shuffled data &amp;nbsp;</span></span>
+<span id="cb13-543"><a aria-label="543"></a><span class="vs">    &lt;span style="color: #999;"&gt;○&lt;/span&gt; observed data &amp;nbsp;</span></span>
+<span id="cb13-544"><a aria-label="544"></a><span class="vs">    &lt;span style="color: </span><span class="sc">${</span>blue<span class="sc">}</span><span class="vs">;"&gt;●&lt;/span&gt; shuffled data</span></span>
+<span id="cb13-545"><a aria-label="545"></a><span class="vs">  &lt;/div&gt;`</span><span class="op">;</span></span>
+<span id="cb13-546"><a aria-label="546"></a>  wrap<span class="op">.</span><span class="fu">append</span>(<span class="fu">html</span><span class="vs">`&lt;div&gt;</span><span class="sc">${</span>[bShuffle<span class="op">,</span> bReset]<span class="sc">}</span><span class="vs">&lt;/div&gt;`</span><span class="op">,</span> status<span class="op">,</span> svg<span class="op">.</span><span class="fu">node</span>()<span class="op">,</span> legend<span class="op">,</span> history)<span class="op">;</span></span>
+<span id="cb13-547"><a aria-label="547"></a></span>
+<span id="cb13-548"><a aria-label="548"></a>  <span class="co">// ---- state ----</span></span>
+<span id="cb13-549"><a aria-label="549"></a>  <span class="co">// perm[r] = index of the student whose sleep value now sits in row r</span></span>
+<span id="cb13-550"><a aria-label="550"></a>  <span class="kw">let</span> perm <span class="op">=</span> d3<span class="op">.</span><span class="fu">range</span>(n)<span class="op">,</span> slopes <span class="op">=</span> []<span class="op">;</span></span>
+<span id="cb13-551"><a aria-label="551"></a>  <span class="kw">const</span> dur <span class="op">=</span> <span class="dv">900</span><span class="op">;</span></span>
+<span id="cb13-552"><a aria-label="552"></a></span>
+<span id="cb13-553"><a aria-label="553"></a>  <span class="kw">function</span> <span class="fu">render</span>(animate) {</span>
+<span id="cb13-554"><a aria-label="554"></a>    <span class="kw">const</span> rowOf <span class="op">=</span> <span class="kw">new</span> <span class="bu">Array</span>(n)<span class="op">;</span></span>
+<span id="cb13-555"><a aria-label="555"></a>    perm<span class="op">.</span><span class="fu">forEach</span>((j<span class="op">,</span> r) <span class="kw">=&gt;</span> { rowOf[j] <span class="op">=</span> r<span class="op">;</span> })<span class="op">;</span></span>
+<span id="cb13-556"><a aria-label="556"></a>    <span class="kw">const</span> pts <span class="op">=</span> data<span class="op">.</span><span class="fu">map</span>((d<span class="op">,</span> r) <span class="kw">=&gt;</span> ({<span class="dt">screen</span><span class="op">:</span> d<span class="op">.</span><span class="at">screen</span><span class="op">,</span> <span class="dt">sleep</span><span class="op">:</span> data[perm[r]]<span class="op">.</span><span class="at">sleep</span>}))<span class="op">;</span></span>
+<span id="cb13-557"><a aria-label="557"></a>    <span class="kw">const</span> t <span class="op">=</span> (sel) <span class="kw">=&gt;</span> animate <span class="op">?</span> sel<span class="op">.</span><span class="fu">transition</span>()<span class="op">.</span><span class="fu">duration</span>(dur)<span class="op">.</span><span class="fu">ease</span>(d3<span class="op">.</span><span class="at">easeCubicInOut</span>) <span class="op">:</span> sel<span class="op">;</span></span>
+<span id="cb13-558"><a aria-label="558"></a>    <span class="fu">t</span>(shuffled)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"y"</span><span class="op">,</span> (d<span class="op">,</span> j) <span class="kw">=&gt;</span> <span class="fu">rowY</span>(rowOf[j]))<span class="op">;</span></span>
+<span id="cb13-559"><a aria-label="559"></a>    <span class="fu">t</span>(dots)<span class="op">.</span><span class="fu">attr</span>(<span class="st">"cy"</span><span class="op">,</span> (d<span class="op">,</span> r) <span class="kw">=&gt;</span> <span class="fu">sy</span>(pts[r]<span class="op">.</span><span class="at">sleep</span>))<span class="op">;</span></span>
+<span id="cb13-560"><a aria-label="560"></a>    <span class="kw">const</span> f <span class="op">=</span> <span class="fu">fit</span>(pts)<span class="op">;</span></span>
+<span id="cb13-561"><a aria-label="561"></a>    <span class="kw">const</span> isObs <span class="op">=</span> perm<span class="op">.</span><span class="fu">every</span>((j<span class="op">,</span> r) <span class="kw">=&gt;</span> j <span class="op">===</span> r)<span class="op">;</span></span>
+<span id="cb13-562"><a aria-label="562"></a>    ghosts<span class="op">.</span><span class="fu">attr</span>(<span class="st">"opacity"</span><span class="op">,</span> isObs <span class="op">?</span> <span class="dv">0</span> <span class="op">:</span> <span class="dv">1</span>)<span class="op">;</span></span>
+<span id="cb13-563"><a aria-label="563"></a>    <span class="cf">if</span> (isObs) {</span>
+<span id="cb13-564"><a aria-label="564"></a>      permLine<span class="op">.</span><span class="fu">attr</span>(<span class="st">"opacity"</span><span class="op">,</span> <span class="dv">0</span>)<span class="op">;</span></span>
+<span id="cb13-565"><a aria-label="565"></a>      status<span class="op">.</span><span class="at">innerHTML</span> <span class="op">=</span> <span class="vs">`Observed data. Click &lt;b&gt;Shuffle&lt;/b&gt; to randomly reassign the sleep values to students.`</span><span class="op">;</span></span>
+<span id="cb13-566"><a aria-label="566"></a>    } <span class="cf">else</span> {</span>
+<span id="cb13-567"><a aria-label="567"></a>      <span class="fu">lineAt</span>(<span class="fu">t</span>(permLine<span class="op">.</span><span class="fu">attr</span>(<span class="st">"opacity"</span><span class="op">,</span> <span class="dv">1</span>))<span class="op">,</span> f)<span class="op">;</span></span>
+<span id="cb13-568"><a aria-label="568"></a>      status<span class="op">.</span><span class="at">innerHTML</span> <span class="op">=</span> <span class="vs">`Slope of the shuffled data: &lt;b style="color: </span><span class="sc">${</span>blue<span class="sc">}</span><span class="vs">;"&gt;</span><span class="sc">${</span><span class="fu">fmt2</span>(f<span class="op">.</span><span class="at">b1</span>)<span class="sc">}</span><span class="vs">&lt;/b&gt;`</span> <span class="op">+</span></span>
+<span id="cb13-569"><a aria-label="569"></a>        <span class="vs">` &amp;nbsp;(observed: &lt;span style="color: </span><span class="sc">${</span>maroon<span class="sc">}</span><span class="vs">;"&gt;</span><span class="sc">${</span><span class="fu">fmt2</span>(obs<span class="op">.</span><span class="at">b1</span>)<span class="sc">}</span><span class="vs">&lt;/span&gt;)`</span><span class="op">;</span></span>
+<span id="cb13-570"><a aria-label="570"></a>    }</span>
+<span id="cb13-571"><a aria-label="571"></a>    history<span class="op">.</span><span class="at">innerHTML</span> <span class="op">=</span> slopes<span class="op">.</span><span class="at">length</span></span>
+<span id="cb13-572"><a aria-label="572"></a>      <span class="op">?</span> <span class="vs">`Slopes from shuffled data so far (</span><span class="sc">${</span>slopes<span class="op">.</span><span class="at">length</span><span class="sc">}</span><span class="vs">): </span><span class="sc">${</span>slopes<span class="op">.</span><span class="fu">map</span>(fmt2)<span class="op">.</span><span class="fu">join</span>(<span class="st">", "</span>)<span class="sc">}</span><span class="vs">`</span></span>
+<span id="cb13-573"><a aria-label="573"></a>      <span class="op">:</span> <span class="vs">`Observed slope (all </span><span class="sc">${</span>n<span class="sc">}</span><span class="vs"> students): &lt;b style="color: </span><span class="sc">${</span>maroon<span class="sc">}</span><span class="vs">;"&gt;</span><span class="sc">${</span><span class="fu">fmt2</span>(obs<span class="op">.</span><span class="at">b1</span>)<span class="sc">}</span><span class="vs">&lt;/b&gt;`</span><span class="op">;</span></span>
+<span id="cb13-574"><a aria-label="574"></a>  }</span>
+<span id="cb13-575"><a aria-label="575"></a></span>
+<span id="cb13-576"><a aria-label="576"></a>  bShuffle<span class="op">.</span><span class="at">onclick</span> <span class="op">=</span> () <span class="kw">=&gt;</span> {</span>
+<span id="cb13-577"><a aria-label="577"></a>    perm <span class="op">=</span> d3<span class="op">.</span><span class="fu">shuffle</span>(d3<span class="op">.</span><span class="fu">range</span>(n))<span class="op">;</span></span>
+<span id="cb13-578"><a aria-label="578"></a>    <span class="kw">const</span> pts <span class="op">=</span> data<span class="op">.</span><span class="fu">map</span>((d<span class="op">,</span> r) <span class="kw">=&gt;</span> ({<span class="dt">screen</span><span class="op">:</span> d<span class="op">.</span><span class="at">screen</span><span class="op">,</span> <span class="dt">sleep</span><span class="op">:</span> data[perm[r]]<span class="op">.</span><span class="at">sleep</span>}))<span class="op">;</span></span>
+<span id="cb13-579"><a aria-label="579"></a>    slopes<span class="op">.</span><span class="fu">push</span>(<span class="fu">fit</span>(pts)<span class="op">.</span><span class="at">b1</span>)<span class="op">;</span></span>
+<span id="cb13-580"><a aria-label="580"></a>    <span class="fu">render</span>(<span class="kw">true</span>)<span class="op">;</span></span>
+<span id="cb13-581"><a aria-label="581"></a>  }<span class="op">;</span></span>
+<span id="cb13-582"><a aria-label="582"></a>  bReset<span class="op">.</span><span class="at">onclick</span> <span class="op">=</span> () <span class="kw">=&gt;</span> { perm <span class="op">=</span> d3<span class="op">.</span><span class="fu">range</span>(n)<span class="op">;</span> slopes <span class="op">=</span> []<span class="op">;</span> <span class="fu">render</span>(<span class="kw">true</span>)<span class="op">;</span> }<span class="op">;</span></span>
+<span id="cb13-583"><a aria-label="583"></a>  invalidation<span class="op">.</span><span class="fu">then</span>(() <span class="kw">=&gt;</span> { shuffled<span class="op">.</span><span class="fu">interrupt</span>()<span class="op">;</span> dots<span class="op">.</span><span class="fu">interrupt</span>()<span class="op">;</span> permLine<span class="op">.</span><span class="fu">interrupt</span>()<span class="op">;</span> })<span class="op">;</span></span>
+<span id="cb13-584"><a aria-label="584"></a></span>
+<span id="cb13-585"><a aria-label="585"></a>  <span class="fu">render</span>(<span class="kw">false</span>)<span class="op">;</span></span>
+<span id="cb13-586"><a aria-label="586"></a>  <span class="cf">return</span> wrap<span class="op">;</span></span>
+<span id="cb13-587"><a aria-label="587"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+</section>
+<section id="permuting-many-samples" class="slide level2 smaller">
+<h2>Permuting many samples</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb14" data-startfrom="594" data-source-offset="0"><pre class="sourceCode numberSource js number-lines code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 593;"><span id="cb14-594"><a aria-label="594"></a>nullWidget <span class="op">=</span> {</span>
+<span id="cb14-595"><a aria-label="595"></a>  <span class="kw">const</span> data <span class="op">=</span> <span class="fu">transpose</span>(screen_sleep_data)<span class="op">;</span></span>
+<span id="cb14-596"><a aria-label="596"></a>  <span class="kw">const</span> n <span class="op">=</span> data<span class="op">.</span><span class="at">length</span><span class="op">;</span></span>
+<span id="cb14-597"><a aria-label="597"></a>  <span class="kw">const</span> navy <span class="op">=</span> <span class="st">"#133955"</span><span class="op">,</span> maroon <span class="op">=</span> <span class="st">"#8F2D56"</span><span class="op">,</span> blue <span class="op">=</span> <span class="st">"steelblue"</span><span class="op">;</span></span>
+<span id="cb14-598"><a aria-label="598"></a>  <span class="kw">const</span> wrap <span class="op">=</span> <span class="fu">html</span><span class="vs">`&lt;div style="font-size: 0.75em;"&gt;&lt;/div&gt;`</span><span class="op">;</span></span>
+<span id="cb14-599"><a aria-label="599"></a></span>
+<span id="cb14-600"><a aria-label="600"></a>  <span class="kw">const</span> fit <span class="op">=</span> (pts) <span class="kw">=&gt;</span> {</span>
+<span id="cb14-601"><a aria-label="601"></a>    <span class="kw">const</span> mx <span class="op">=</span> d3<span class="op">.</span><span class="fu">mean</span>(pts<span class="op">,</span> d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">screen</span>)<span class="op">,</span> my <span class="op">=</span> d3<span class="op">.</span><span class="fu">mean</span>(pts<span class="op">,</span> d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">sleep</span>)<span class="op">;</span></span>
+<span id="cb14-602"><a aria-label="602"></a>    <span class="kw">const</span> sxx <span class="op">=</span> d3<span class="op">.</span><span class="fu">sum</span>(pts<span class="op">,</span> d <span class="kw">=&gt;</span> (d<span class="op">.</span><span class="at">screen</span> <span class="op">-</span> mx) <span class="op">**</span> <span class="dv">2</span>)<span class="op">;</span></span>
+<span id="cb14-603"><a aria-label="603"></a>    <span class="cf">if</span> (sxx <span class="op">===</span> <span class="dv">0</span>) <span class="cf">return</span> <span class="kw">null</span><span class="op">;</span></span>
+<span id="cb14-604"><a aria-label="604"></a>    <span class="kw">const</span> b1 <span class="op">=</span> d3<span class="op">.</span><span class="fu">sum</span>(pts<span class="op">,</span> d <span class="kw">=&gt;</span> (d<span class="op">.</span><span class="at">screen</span> <span class="op">-</span> mx) <span class="op">*</span> (d<span class="op">.</span><span class="at">sleep</span> <span class="op">-</span> my)) <span class="op">/</span> sxx<span class="op">;</span></span>
+<span id="cb14-605"><a aria-label="605"></a>    <span class="cf">return</span> {<span class="dt">b0</span><span class="op">:</span> my <span class="op">-</span> b1 <span class="op">*</span> mx<span class="op">,</span> b1}<span class="op">;</span></span>
+<span id="cb14-606"><a aria-label="606"></a>  }<span class="op">;</span></span>
+<span id="cb14-607"><a aria-label="607"></a></span>
+<span id="cb14-608"><a aria-label="608"></a>  <span class="co">// one permutation: shuffle sleep across students, keep screen time in place</span></span>
+<span id="cb14-609"><a aria-label="609"></a>  <span class="kw">const</span> permute <span class="op">=</span> () <span class="kw">=&gt;</span> {</span>
+<span id="cb14-610"><a aria-label="610"></a>    <span class="kw">const</span> s <span class="op">=</span> d3<span class="op">.</span><span class="fu">shuffle</span>(data<span class="op">.</span><span class="fu">map</span>(d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">sleep</span>))<span class="op">;</span></span>
+<span id="cb14-611"><a aria-label="611"></a>    <span class="kw">const</span> pts <span class="op">=</span> data<span class="op">.</span><span class="fu">map</span>((d<span class="op">,</span> i) <span class="kw">=&gt;</span> ({<span class="dt">screen</span><span class="op">:</span> d<span class="op">.</span><span class="at">screen</span><span class="op">,</span> <span class="dt">sleep</span><span class="op">:</span> s[i]}))<span class="op">;</span></span>
+<span id="cb14-612"><a aria-label="612"></a>    <span class="cf">return</span> {pts<span class="op">,</span> <span class="op">...</span><span class="fu">fit</span>(pts)}<span class="op">;</span></span>
+<span id="cb14-613"><a aria-label="613"></a>  }<span class="op">;</span></span>
+<span id="cb14-614"><a aria-label="614"></a></span>
+<span id="cb14-615"><a aria-label="615"></a>  <span class="kw">const</span> obs <span class="op">=</span> <span class="fu">fit</span>(data)<span class="op">;</span></span>
+<span id="cb14-616"><a aria-label="616"></a>  <span class="kw">const</span> cut <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">abs</span>(obs<span class="op">.</span><span class="at">b1</span>) <span class="op">-</span> <span class="fl">1e-9</span><span class="op">;</span></span>
+<span id="cb14-617"><a aria-label="617"></a>  <span class="kw">const</span> isExtreme <span class="op">=</span> (b) <span class="kw">=&gt;</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">abs</span>(b) <span class="op">&gt;=</span> cut<span class="op">;</span></span>
+<span id="cb14-618"><a aria-label="618"></a>  <span class="kw">const</span> pad <span class="op">=</span> ([lo<span class="op">,</span> hi]<span class="op">,</span> p <span class="op">=</span> <span class="fl">0.05</span>) <span class="kw">=&gt;</span> { <span class="kw">const</span> w <span class="op">=</span> (hi <span class="op">-</span> lo) <span class="op">||</span> <span class="dv">1</span><span class="op">;</span> <span class="cf">return</span> [lo <span class="op">-</span> p <span class="op">*</span> w<span class="op">,</span> hi <span class="op">+</span> p <span class="op">*</span> w]<span class="op">;</span> }<span class="op">;</span></span>
+<span id="cb14-619"><a aria-label="619"></a>  <span class="kw">const</span> xDom <span class="op">=</span> <span class="fu">pad</span>(d3<span class="op">.</span><span class="fu">extent</span>(data<span class="op">,</span> d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">screen</span>))<span class="op">;</span></span>
+<span id="cb14-620"><a aria-label="620"></a>  <span class="kw">const</span> yDom <span class="op">=</span> <span class="fu">pad</span>(d3<span class="op">.</span><span class="fu">extent</span>(data<span class="op">,</span> d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">sleep</span>))<span class="op">;</span></span>
+<span id="cb14-621"><a aria-label="621"></a>  <span class="co">// fix the slope axis up front (symmetric around 0) so it doesn't jump around</span></span>
+<span id="cb14-622"><a aria-label="622"></a>  <span class="kw">const</span> preview <span class="op">=</span> d3<span class="op">.</span><span class="fu">range</span>(<span class="dv">1000</span>)<span class="op">.</span><span class="fu">map</span>(() <span class="kw">=&gt;</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">abs</span>(<span class="fu">permute</span>()<span class="op">.</span><span class="at">b1</span>))<span class="op">;</span></span>
+<span id="cb14-623"><a aria-label="623"></a>  <span class="kw">const</span> sLim <span class="op">=</span> <span class="fl">1.15</span> <span class="op">*</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">max</span>(<span class="bu">Math</span><span class="op">.</span><span class="fu">abs</span>(obs<span class="op">.</span><span class="at">b1</span>)<span class="op">,</span> d3<span class="op">.</span><span class="fu">quantile</span>(preview<span class="op">,</span> <span class="fl">0.999</span>))<span class="op">;</span></span>
+<span id="cb14-624"><a aria-label="624"></a>  <span class="co">// bins of ~1/30 of the axis, with edges at 0 and at ± the observed slope,</span></span>
+<span id="cb14-625"><a aria-label="625"></a>  <span class="co">// so no bin mixes "as or more extreme" dots with the rest</span></span>
+<span id="cb14-626"><a aria-label="626"></a>  <span class="kw">const</span> m <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">max</span>(<span class="dv">1</span><span class="op">,</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">round</span>(<span class="dv">15</span> <span class="op">*</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">abs</span>(obs<span class="op">.</span><span class="at">b1</span>) <span class="op">/</span> sLim))<span class="op">;</span></span>
+<span id="cb14-627"><a aria-label="627"></a>  <span class="kw">const</span> sStep <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">abs</span>(obs<span class="op">.</span><span class="at">b1</span>) <span class="op">/</span> m <span class="op">||</span> sLim <span class="op">/</span> <span class="dv">15</span><span class="op">;</span></span>
+<span id="cb14-628"><a aria-label="628"></a>  <span class="kw">const</span> nBins <span class="op">=</span> <span class="dv">2</span> <span class="op">*</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">ceil</span>(sLim <span class="op">/</span> sStep)<span class="op">,</span> sMax <span class="op">=</span> (nBins <span class="op">/</span> <span class="dv">2</span>) <span class="op">*</span> sStep<span class="op">;</span></span>
+<span id="cb14-629"><a aria-label="629"></a>  <span class="kw">const</span> sDom <span class="op">=</span> [<span class="op">-</span>sMax<span class="op">,</span> sMax]<span class="op">;</span></span>
+<span id="cb14-630"><a aria-label="630"></a>  <span class="co">// negative values round toward 0's side so that exactly -|observed| lands in the extreme bin</span></span>
+<span id="cb14-631"><a aria-label="631"></a>  <span class="kw">const</span> binOf <span class="op">=</span> (b) <span class="kw">=&gt;</span> {</span>
+<span id="cb14-632"><a aria-label="632"></a>    <span class="kw">const</span> u <span class="op">=</span> (b <span class="op">+</span> sMax) <span class="op">/</span> sStep<span class="op">;</span></span>
+<span id="cb14-633"><a aria-label="633"></a>    <span class="cf">return</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">min</span>(nBins <span class="op">-</span> <span class="dv">1</span><span class="op">,</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">max</span>(<span class="dv">0</span><span class="op">,</span> b <span class="op">&lt;</span> <span class="dv">0</span> <span class="op">?</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">ceil</span>(u) <span class="op">-</span> <span class="dv">1</span> <span class="op">:</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">floor</span>(u)))<span class="op">;</span></span>
+<span id="cb14-634"><a aria-label="634"></a>  }<span class="op">;</span></span>
+<span id="cb14-635"><a aria-label="635"></a>  <span class="co">// dot plot geometry (pixels), used to size the dots so the stacks fit</span></span>
+<span id="cb14-636"><a aria-label="636"></a>  <span class="kw">const</span> dpW <span class="op">=</span> <span class="dv">460</span><span class="op">,</span> dpH <span class="op">=</span> <span class="dv">360</span><span class="op">,</span> dpM <span class="op">=</span> {<span class="dt">top</span><span class="op">:</span> <span class="dv">20</span><span class="op">,</span> <span class="dt">right</span><span class="op">:</span> <span class="dv">15</span><span class="op">,</span> <span class="dt">bottom</span><span class="op">:</span> <span class="dv">40</span><span class="op">,</span> <span class="dt">left</span><span class="op">:</span> <span class="dv">45</span>}<span class="op">;</span></span>
+<span id="cb14-637"><a aria-label="637"></a>  <span class="kw">const</span> binPx <span class="op">=</span> (dpW <span class="op">-</span> dpM<span class="op">.</span><span class="at">left</span> <span class="op">-</span> dpM<span class="op">.</span><span class="at">right</span>) <span class="op">/</span> nBins<span class="op">;</span></span>
+<span id="cb14-638"><a aria-label="638"></a></span>
+<span id="cb14-639"><a aria-label="639"></a>  <span class="kw">let</span> current <span class="op">=</span> <span class="kw">null</span><span class="op">,</span> slopes <span class="op">=</span> []<span class="op">,</span> lines <span class="op">=</span> []<span class="op">,</span> timer <span class="op">=</span> <span class="kw">null</span><span class="op">;</span></span>
+<span id="cb14-640"><a aria-label="640"></a></span>
+<span id="cb14-641"><a aria-label="641"></a>  <span class="kw">const</span> btn <span class="op">=</span> (label) <span class="kw">=&gt;</span> <span class="fu">html</span><span class="vs">`&lt;button style="font-size: 1em; margin-right: 0.3em; padding: 0.15em 0.6em; cursor: pointer;"&gt;</span><span class="sc">${</span>label<span class="sc">}</span><span class="vs">&lt;/button&gt;`</span><span class="op">;</span></span>
+<span id="cb14-642"><a aria-label="642"></a>  <span class="kw">const</span> bOne <span class="op">=</span> <span class="fu">btn</span>(<span class="st">"Shuffle 1"</span>)<span class="op">,</span> bTen <span class="op">=</span> <span class="fu">btn</span>(<span class="st">"+ 10"</span>)<span class="op">,</span> bHundred <span class="op">=</span> <span class="fu">btn</span>(<span class="st">"+ 100"</span>)<span class="op">,</span></span>
+<span id="cb14-643"><a aria-label="643"></a>        bPlay <span class="op">=</span> <span class="fu">btn</span>(<span class="st">"▶ Play"</span>)<span class="op">,</span> bReset <span class="op">=</span> <span class="fu">btn</span>(<span class="st">"Reset"</span>)<span class="op">;</span></span>
+<span id="cb14-644"><a aria-label="644"></a>  <span class="kw">const</span> speed <span class="op">=</span> <span class="fu">html</span><span class="vs">`&lt;input type="range" min="10" max="1000" value="500" style="width: 7em; vertical-align: middle;"&gt;`</span><span class="op">;</span></span>
+<span id="cb14-645"><a aria-label="645"></a>  <span class="kw">const</span> status <span class="op">=</span> <span class="fu">html</span><span class="vs">`&lt;div style="margin-top: 0.3em; font-size: 0.85em;"&gt;&lt;/div&gt;`</span><span class="op">;</span></span>
+<span id="cb14-646"><a aria-label="646"></a>  <span class="kw">const</span> plots <span class="op">=</span> <span class="fu">html</span><span class="vs">`&lt;div style="display: flex; gap: 1em; flex-wrap: wrap;"&gt;&lt;/div&gt;`</span><span class="op">;</span></span>
+<span id="cb14-647"><a aria-label="647"></a>  <span class="kw">const</span> legend <span class="op">=</span> <span class="fu">html</span><span class="vs">`&lt;div style="font-size: 0.85em; color: #555;"&gt;</span></span>
+<span id="cb14-648"><a aria-label="648"></a><span class="vs">    &lt;span style="color: </span><span class="sc">${</span>maroon<span class="sc">}</span><span class="vs">;"&gt;━ ━&lt;/span&gt; observed fit &amp;nbsp;</span></span>
+<span id="cb14-649"><a aria-label="649"></a><span class="vs">    &lt;span style="color: </span><span class="sc">${</span>blue<span class="sc">}</span><span class="vs">;"&gt;━━&lt;/span&gt; current shuffled fit &amp;nbsp;</span></span>
+<span id="cb14-650"><a aria-label="650"></a><span class="vs">    &lt;span style="color: #999;"&gt;━━&lt;/span&gt; previous shuffled fits &amp;nbsp;</span></span>
+<span id="cb14-651"><a aria-label="651"></a><span class="vs">    &lt;span style="color: </span><span class="sc">${</span>maroon<span class="sc">}</span><span class="vs">;"&gt;┃&lt;/span&gt; ± observed slope &amp;nbsp;</span></span>
+<span id="cb14-652"><a aria-label="652"></a><span class="vs">    &lt;span style="color: </span><span class="sc">${</span>maroon<span class="sc">}</span><span class="vs">;"&gt;●&lt;/span&gt; = as or more extreme than observed &amp;nbsp;</span></span>
+<span id="cb14-653"><a aria-label="653"></a><span class="vs">    &lt;span style="color: #999;"&gt;●&lt;/span&gt; &lt;span style="color: </span><span class="sc">${</span>blue<span class="sc">}</span><span class="vs">;"&gt;◯&lt;/span&gt; = current shuffle</span></span>
+<span id="cb14-654"><a aria-label="654"></a><span class="vs">  &lt;/div&gt;`</span><span class="op">;</span></span>
+<span id="cb14-655"><a aria-label="655"></a>  wrap<span class="op">.</span><span class="fu">append</span>(</span>
+<span id="cb14-656"><a aria-label="656"></a>    <span class="fu">html</span><span class="vs">`&lt;div&gt;</span><span class="sc">${</span>[bOne<span class="op">,</span> bTen<span class="op">,</span> bHundred<span class="op">,</span> bPlay<span class="op">,</span> bReset]<span class="sc">}</span><span class="vs"> &lt;span style="margin-left: 0.5em;"&gt;slow&lt;/span&gt; </span><span class="sc">${</span>speed<span class="sc">}</span><span class="vs"> &lt;span&gt;fast&lt;/span&gt;&lt;/div&gt;`</span><span class="op">,</span></span>
+<span id="cb14-657"><a aria-label="657"></a>    status<span class="op">,</span> plots<span class="op">,</span> legend</span>
+<span id="cb14-658"><a aria-label="658"></a>  )<span class="op">;</span></span>
+<span id="cb14-659"><a aria-label="659"></a></span>
+<span id="cb14-660"><a aria-label="660"></a>  <span class="kw">const</span> lineMark <span class="op">=</span> (arr<span class="op">,</span> opts) <span class="kw">=&gt;</span> Plot<span class="op">.</span><span class="fu">link</span>(arr<span class="op">,</span> {</span>
+<span id="cb14-661"><a aria-label="661"></a>    <span class="dt">x1</span><span class="op">:</span> () <span class="kw">=&gt;</span> xDom[<span class="dv">0</span>]<span class="op">,</span> <span class="dt">x2</span><span class="op">:</span> () <span class="kw">=&gt;</span> xDom[<span class="dv">1</span>]<span class="op">,</span></span>
+<span id="cb14-662"><a aria-label="662"></a>    <span class="dt">y1</span><span class="op">:</span> d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">b0</span> <span class="op">+</span> d<span class="op">.</span><span class="at">b1</span> <span class="op">*</span> xDom[<span class="dv">0</span>]<span class="op">,</span> <span class="dt">y2</span><span class="op">:</span> d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">b0</span> <span class="op">+</span> d<span class="op">.</span><span class="at">b1</span> <span class="op">*</span> xDom[<span class="dv">1</span>]<span class="op">,</span></span>
+<span id="cb14-663"><a aria-label="663"></a>    <span class="dt">clip</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span> <span class="op">...</span>opts</span>
+<span id="cb14-664"><a aria-label="664"></a>  })<span class="op">;</span></span>
+<span id="cb14-665"><a aria-label="665"></a></span>
+<span id="cb14-666"><a aria-label="666"></a>  <span class="kw">function</span> <span class="fu">draw</span>() {</span>
+<span id="cb14-667"><a aria-label="667"></a>    <span class="kw">const</span> pts <span class="op">=</span> current <span class="op">?</span> current<span class="op">.</span><span class="at">pts</span> <span class="op">:</span> data<span class="op">;</span></span>
+<span id="cb14-668"><a aria-label="668"></a></span>
+<span id="cb14-669"><a aria-label="669"></a>    <span class="kw">const</span> scatter <span class="op">=</span> Plot<span class="op">.</span><span class="fu">plot</span>({</span>
+<span id="cb14-670"><a aria-label="670"></a>      <span class="dt">width</span><span class="op">:</span> <span class="dv">460</span><span class="op">,</span> <span class="dt">height</span><span class="op">:</span> <span class="dv">360</span><span class="op">,</span> <span class="dt">style</span><span class="op">:</span> {<span class="dt">fontSize</span><span class="op">:</span> <span class="st">"13px"</span>}<span class="op">,</span></span>
+<span id="cb14-671"><a aria-label="671"></a>      <span class="dt">x</span><span class="op">:</span> {<span class="dt">domain</span><span class="op">:</span> xDom<span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"Screen time (hours/day)"</span>}<span class="op">,</span></span>
+<span id="cb14-672"><a aria-label="672"></a>      <span class="dt">y</span><span class="op">:</span> {<span class="dt">domain</span><span class="op">:</span> yDom<span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"Sleep (hours/night)"</span>}<span class="op">,</span></span>
+<span id="cb14-673"><a aria-label="673"></a>      <span class="dt">marks</span><span class="op">:</span> [</span>
+<span id="cb14-674"><a aria-label="674"></a>        Plot<span class="op">.</span><span class="fu">frame</span>({<span class="dt">stroke</span><span class="op">:</span> <span class="st">"#ddd"</span>})<span class="op">,</span></span>
+<span id="cb14-675"><a aria-label="675"></a>        <span class="fu">lineMark</span>(lines<span class="op">.</span><span class="fu">slice</span>(<span class="dv">0</span><span class="op">,</span> <span class="op">-</span><span class="dv">1</span>)<span class="op">,</span> {<span class="dt">stroke</span><span class="op">:</span> <span class="st">"#999"</span><span class="op">,</span> <span class="dt">strokeOpacity</span><span class="op">:</span> <span class="fl">0.2</span>})<span class="op">,</span></span>
+<span id="cb14-676"><a aria-label="676"></a>        Plot<span class="op">.</span><span class="fu">dot</span>(pts<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"screen"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"sleep"</span><span class="op">,</span> <span class="dt">r</span><span class="op">:</span> <span class="dv">5</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> current <span class="op">?</span> blue <span class="op">:</span> navy<span class="op">,</span> <span class="dt">fillOpacity</span><span class="op">:</span> <span class="fl">0.6</span><span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> navy})<span class="op">,</span></span>
+<span id="cb14-677"><a aria-label="677"></a>        <span class="fu">lineMark</span>([obs]<span class="op">,</span> {<span class="dt">stroke</span><span class="op">:</span> maroon<span class="op">,</span> <span class="dt">strokeWidth</span><span class="op">:</span> <span class="fl">2.5</span><span class="op">,</span> <span class="dt">strokeDasharray</span><span class="op">:</span> <span class="st">"6,4"</span>})<span class="op">,</span></span>
+<span id="cb14-678"><a aria-label="678"></a>        current <span class="op">?</span> <span class="fu">lineMark</span>([current]<span class="op">,</span> {<span class="dt">stroke</span><span class="op">:</span> blue<span class="op">,</span> <span class="dt">strokeWidth</span><span class="op">:</span> <span class="dv">3</span>}) <span class="op">:</span> <span class="kw">null</span></span>
+<span id="cb14-679"><a aria-label="679"></a>      ]<span class="op">.</span><span class="fu">filter</span>(<span class="bu">Boolean</span>)</span>
+<span id="cb14-680"><a aria-label="680"></a>    })<span class="op">;</span></span>
+<span id="cb14-681"><a aria-label="681"></a></span>
+<span id="cb14-682"><a aria-label="682"></a>    <span class="co">// stacked dot plot: one dot per shuffle, stacked within bins of the slope</span></span>
+<span id="cb14-683"><a aria-label="683"></a>    <span class="kw">const</span> heights <span class="op">=</span> <span class="kw">new</span> <span class="bu">Array</span>(nBins)<span class="op">.</span><span class="fu">fill</span>(<span class="dv">0</span>)<span class="op">;</span></span>
+<span id="cb14-684"><a aria-label="684"></a>    <span class="kw">const</span> dots <span class="op">=</span> slopes<span class="op">.</span><span class="fu">map</span>((b<span class="op">,</span> i) <span class="kw">=&gt;</span> {</span>
+<span id="cb14-685"><a aria-label="685"></a>      <span class="kw">const</span> bin <span class="op">=</span> <span class="fu">binOf</span>(b)<span class="op">;</span></span>
+<span id="cb14-686"><a aria-label="686"></a>      <span class="kw">const</span> k <span class="op">=</span> heights[bin]<span class="op">++;</span></span>
+<span id="cb14-687"><a aria-label="687"></a>      <span class="cf">return</span> {<span class="dt">x</span><span class="op">:</span> <span class="op">-</span>sMax <span class="op">+</span> sStep <span class="op">*</span> (bin <span class="op">+</span> <span class="fl">0.5</span>)<span class="op">,</span> <span class="dt">y</span><span class="op">:</span> k <span class="op">+</span> <span class="fl">0.5</span><span class="op">,</span> <span class="dt">extreme</span><span class="op">:</span> <span class="fu">isExtreme</span>(b)<span class="op">,</span> <span class="dt">last</span><span class="op">:</span> i <span class="op">===</span> slopes<span class="op">.</span><span class="at">length</span> <span class="op">-</span> <span class="dv">1</span>}<span class="op">;</span></span>
+<span id="cb14-688"><a aria-label="688"></a>    })<span class="op">;</span></span>
+<span id="cb14-689"><a aria-label="689"></a>    <span class="kw">const</span> yMax <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">max</span>(<span class="dv">10</span><span class="op">,</span> d3<span class="op">.</span><span class="fu">max</span>(heights))<span class="op">;</span></span>
+<span id="cb14-690"><a aria-label="690"></a>    <span class="kw">const</span> r <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">max</span>(<span class="fl">0.8</span><span class="op">,</span> <span class="fl">0.45</span> <span class="op">*</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">min</span>(binPx<span class="op">,</span> (dpH <span class="op">-</span> dpM<span class="op">.</span><span class="at">top</span> <span class="op">-</span> dpM<span class="op">.</span><span class="at">bottom</span>) <span class="op">/</span> yMax))<span class="op">;</span></span>
+<span id="cb14-691"><a aria-label="691"></a></span>
+<span id="cb14-692"><a aria-label="692"></a>    <span class="kw">const</span> dotplot <span class="op">=</span> Plot<span class="op">.</span><span class="fu">plot</span>({</span>
+<span id="cb14-693"><a aria-label="693"></a>      <span class="dt">width</span><span class="op">:</span> dpW<span class="op">,</span> <span class="dt">height</span><span class="op">:</span> dpH<span class="op">,</span> <span class="dt">style</span><span class="op">:</span> {<span class="dt">fontSize</span><span class="op">:</span> <span class="st">"13px"</span>}<span class="op">,</span></span>
+<span id="cb14-694"><a aria-label="694"></a>      <span class="dt">marginTop</span><span class="op">:</span> dpM<span class="op">.</span><span class="at">top</span><span class="op">,</span> <span class="dt">marginRight</span><span class="op">:</span> dpM<span class="op">.</span><span class="at">right</span><span class="op">,</span> <span class="dt">marginBottom</span><span class="op">:</span> dpM<span class="op">.</span><span class="at">bottom</span><span class="op">,</span> <span class="dt">marginLeft</span><span class="op">:</span> dpM<span class="op">.</span><span class="at">left</span><span class="op">,</span></span>
+<span id="cb14-695"><a aria-label="695"></a>      <span class="dt">x</span><span class="op">:</span> {<span class="dt">domain</span><span class="op">:</span> sDom<span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"Slope from shuffled data"</span>}<span class="op">,</span></span>
+<span id="cb14-696"><a aria-label="696"></a>      <span class="dt">y</span><span class="op">:</span> {<span class="dt">domain</span><span class="op">:</span> [<span class="dv">0</span><span class="op">,</span> yMax]<span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"Count"</span><span class="op">,</span> <span class="dt">grid</span><span class="op">:</span> <span class="kw">true</span>}<span class="op">,</span></span>
+<span id="cb14-697"><a aria-label="697"></a>      <span class="dt">color</span><span class="op">:</span> {<span class="dt">type</span><span class="op">:</span> <span class="st">"identity"</span>}<span class="op">,</span></span>
+<span id="cb14-698"><a aria-label="698"></a>      <span class="dt">marks</span><span class="op">:</span> [</span>
+<span id="cb14-699"><a aria-label="699"></a>        Plot<span class="op">.</span><span class="fu">dot</span>(dots<span class="op">,</span> {</span>
+<span id="cb14-700"><a aria-label="700"></a>          <span class="dt">x</span><span class="op">:</span> <span class="st">"x"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"y"</span><span class="op">,</span> r<span class="op">,</span></span>
+<span id="cb14-701"><a aria-label="701"></a>          <span class="dt">fill</span><span class="op">:</span> d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">extreme</span> <span class="op">?</span> maroon <span class="op">:</span> <span class="st">"#999"</span><span class="op">,</span></span>
+<span id="cb14-702"><a aria-label="702"></a>          <span class="dt">stroke</span><span class="op">:</span> d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">last</span> <span class="op">?</span> blue <span class="op">:</span> <span class="st">"none"</span><span class="op">,</span> <span class="dt">strokeWidth</span><span class="op">:</span> <span class="dv">2</span></span>
+<span id="cb14-703"><a aria-label="703"></a>        })<span class="op">,</span></span>
+<span id="cb14-704"><a aria-label="704"></a>        Plot<span class="op">.</span><span class="fu">ruleY</span>([<span class="dv">0</span>])<span class="op">,</span></span>
+<span id="cb14-705"><a aria-label="705"></a>        Plot<span class="op">.</span><span class="fu">ruleX</span>([<span class="op">-</span>obs<span class="op">.</span><span class="at">b1</span><span class="op">,</span> obs<span class="op">.</span><span class="at">b1</span>]<span class="op">,</span> {<span class="dt">stroke</span><span class="op">:</span> maroon<span class="op">,</span> <span class="dt">strokeWidth</span><span class="op">:</span> <span class="fl">2.5</span>})<span class="op">,</span></span>
+<span id="cb14-706"><a aria-label="706"></a>        current <span class="op">?</span> Plot<span class="op">.</span><span class="fu">ruleX</span>([current<span class="op">.</span><span class="at">b1</span>]<span class="op">,</span> {<span class="dt">stroke</span><span class="op">:</span> blue<span class="op">,</span> <span class="dt">strokeWidth</span><span class="op">:</span> <span class="dv">2</span><span class="op">,</span> <span class="dt">strokeOpacity</span><span class="op">:</span> <span class="fl">0.7</span>}) <span class="op">:</span> <span class="kw">null</span></span>
+<span id="cb14-707"><a aria-label="707"></a>      ]<span class="op">.</span><span class="fu">filter</span>(<span class="bu">Boolean</span>)</span>
+<span id="cb14-708"><a aria-label="708"></a>    })<span class="op">;</span></span>
+<span id="cb14-709"><a aria-label="709"></a></span>
+<span id="cb14-710"><a aria-label="710"></a>    plots<span class="op">.</span><span class="fu">replaceChildren</span>(scatter<span class="op">,</span> dotplot)<span class="op">;</span></span>
+<span id="cb14-711"><a aria-label="711"></a>    <span class="kw">const</span> k <span class="op">=</span> slopes<span class="op">.</span><span class="fu">filter</span>(isExtreme)<span class="op">.</span><span class="at">length</span><span class="op">;</span></span>
+<span id="cb14-712"><a aria-label="712"></a>    status<span class="op">.</span><span class="at">innerHTML</span> <span class="op">=</span></span>
+<span id="cb14-713"><a aria-label="713"></a>      <span class="vs">`n = </span><span class="sc">${</span>n<span class="sc">}</span><span class="vs"> · &lt;b&gt;</span><span class="sc">${</span>slopes<span class="op">.</span><span class="at">length</span><span class="sc">}</span><span class="vs">&lt;/b&gt; shuffles · observed slope = </span><span class="sc">${</span>obs<span class="op">.</span><span class="at">b1</span><span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">2</span>)<span class="sc">}</span><span class="vs">`</span> <span class="op">+</span></span>
+<span id="cb14-714"><a aria-label="714"></a>      (current <span class="op">?</span> <span class="vs">` · current slope = </span><span class="sc">${</span>current<span class="op">.</span><span class="at">b1</span><span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">2</span>)<span class="sc">}</span><span class="vs">`</span> <span class="op">:</span> <span class="st">""</span>) <span class="op">+</span></span>
+<span id="cb14-715"><a aria-label="715"></a>      (slopes<span class="op">.</span><span class="at">length</span> <span class="op">?</span> <span class="vs">` · as or more extreme: </span><span class="sc">${</span>k<span class="sc">}</span><span class="vs"> / </span><span class="sc">${</span>slopes<span class="op">.</span><span class="at">length</span><span class="sc">}</span><span class="vs"> = &lt;b&gt;</span><span class="sc">${</span>(k <span class="op">/</span> slopes<span class="op">.</span><span class="at">length</span>)<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">3</span>)<span class="sc">}</span><span class="vs">&lt;/b&gt;`</span> <span class="op">:</span> <span class="st">""</span>)<span class="op">;</span></span>
+<span id="cb14-716"><a aria-label="716"></a>  }</span>
+<span id="cb14-717"><a aria-label="717"></a></span>
+<span id="cb14-718"><a aria-label="718"></a>  <span class="kw">const</span> add <span class="op">=</span> (k) <span class="kw">=&gt;</span> {</span>
+<span id="cb14-719"><a aria-label="719"></a>    <span class="cf">for</span> (<span class="kw">let</span> j <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> j <span class="op">&lt;</span> k<span class="op">;</span> j<span class="op">++</span>) {</span>
+<span id="cb14-720"><a aria-label="720"></a>      current <span class="op">=</span> <span class="fu">permute</span>()<span class="op">;</span></span>
+<span id="cb14-721"><a aria-label="721"></a>      slopes<span class="op">.</span><span class="fu">push</span>(current<span class="op">.</span><span class="at">b1</span>)<span class="op">;</span></span>
+<span id="cb14-722"><a aria-label="722"></a>      lines<span class="op">.</span><span class="fu">push</span>(current)<span class="op">;</span></span>
+<span id="cb14-723"><a aria-label="723"></a>    }</span>
+<span id="cb14-724"><a aria-label="724"></a>    <span class="cf">if</span> (lines<span class="op">.</span><span class="at">length</span> <span class="op">&gt;</span> <span class="dv">200</span>) lines <span class="op">=</span> lines<span class="op">.</span><span class="fu">slice</span>(<span class="op">-</span><span class="dv">200</span>)<span class="op">;</span></span>
+<span id="cb14-725"><a aria-label="725"></a>    <span class="fu">draw</span>()<span class="op">;</span></span>
+<span id="cb14-726"><a aria-label="726"></a>  }<span class="op">;</span></span>
+<span id="cb14-727"><a aria-label="727"></a>  <span class="kw">const</span> stop <span class="op">=</span> () <span class="kw">=&gt;</span> { <span class="pp">clearTimeout</span>(timer)<span class="op">;</span> timer <span class="op">=</span> <span class="kw">null</span><span class="op">;</span> bPlay<span class="op">.</span><span class="at">textContent</span> <span class="op">=</span> <span class="st">"▶ Play"</span><span class="op">;</span> }<span class="op">;</span></span>
+<span id="cb14-728"><a aria-label="728"></a>  <span class="kw">const</span> tick <span class="op">=</span> () <span class="kw">=&gt;</span> { <span class="fu">add</span>(<span class="dv">1</span>)<span class="op">;</span> timer <span class="op">=</span> <span class="pp">setTimeout</span>(tick<span class="op">,</span> <span class="dv">1010</span> <span class="op">-</span> speed<span class="op">.</span><span class="at">value</span>)<span class="op">;</span> }<span class="op">;</span></span>
+<span id="cb14-729"><a aria-label="729"></a></span>
+<span id="cb14-730"><a aria-label="730"></a>  bOne<span class="op">.</span><span class="at">onclick</span> <span class="op">=</span> () <span class="kw">=&gt;</span> <span class="fu">add</span>(<span class="dv">1</span>)<span class="op">;</span></span>
+<span id="cb14-731"><a aria-label="731"></a>  bTen<span class="op">.</span><span class="at">onclick</span> <span class="op">=</span> () <span class="kw">=&gt;</span> <span class="fu">add</span>(<span class="dv">10</span>)<span class="op">;</span></span>
+<span id="cb14-732"><a aria-label="732"></a>  bHundred<span class="op">.</span><span class="at">onclick</span> <span class="op">=</span> () <span class="kw">=&gt;</span> <span class="fu">add</span>(<span class="dv">100</span>)<span class="op">;</span></span>
+<span id="cb14-733"><a aria-label="733"></a>  bPlay<span class="op">.</span><span class="at">onclick</span> <span class="op">=</span> () <span class="kw">=&gt;</span> {</span>
+<span id="cb14-734"><a aria-label="734"></a>    <span class="cf">if</span> (timer) <span class="fu">stop</span>()<span class="op">;</span></span>
+<span id="cb14-735"><a aria-label="735"></a>    <span class="cf">else</span> { bPlay<span class="op">.</span><span class="at">textContent</span> <span class="op">=</span> <span class="st">"⏸ Pause"</span><span class="op">;</span> <span class="fu">tick</span>()<span class="op">;</span> }</span>
+<span id="cb14-736"><a aria-label="736"></a>  }<span class="op">;</span></span>
+<span id="cb14-737"><a aria-label="737"></a>  bReset<span class="op">.</span><span class="at">onclick</span> <span class="op">=</span> () <span class="kw">=&gt;</span> { <span class="fu">stop</span>()<span class="op">;</span> current <span class="op">=</span> <span class="kw">null</span><span class="op">;</span> slopes <span class="op">=</span> []<span class="op">;</span> lines <span class="op">=</span> []<span class="op">;</span> <span class="fu">draw</span>()<span class="op">;</span> }<span class="op">;</span></span>
+<span id="cb14-738"><a aria-label="738"></a>  invalidation<span class="op">.</span><span class="fu">then</span>(stop)<span class="op">;</span></span>
+<span id="cb14-739"><a aria-label="739"></a></span>
+<span id="cb14-740"><a aria-label="740"></a>  <span class="fu">draw</span>()<span class="op">;</span></span>
+<span id="cb14-741"><a aria-label="741"></a>  <span class="cf">return</span> wrap<span class="op">;</span></span>
+<span id="cb14-742"><a aria-label="742"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+</section>
+<section id="simulate-null-specify" class="slide level2 smaller">
+<h2>Simulate null: <code>specify()</code></h2>
+<p>Specify the response and explanatory variables:</p>
+<div class="cell columns column-output-location">
+<div class="column">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a aria-label="1"></a>screen_sleep <span class="sc">|&gt;</span></span>
+<span id="cb15-2"><a aria-label="2"></a>  <span class="fu">specify</span>(sleep <span class="sc">~</span> screen)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div><div class="column">
+<div class="cell-output cell-output-stdout">
+<pre><code>Response: sleep (numeric)
+Explanatory: screen (numeric)
+# A tibble: 15 × 2
+   sleep screen
+   &lt;dbl&gt;  &lt;dbl&gt;
+ 1  6      6   
+ 2  5      2.5 
+ 3  7.5    8.7 
+ 4  8.12   2.75
+ 5  6.5   11.9 
+ 6  8.63   7.8 
+ 7  7      5.8 
+ 8  8.5    6   
+ 9  8.5   10.4 
+10  7      5.5 
+11  6      5.3 
+12  7      5.9 
+13  8.32   6.23
+14  6.15   5.6 
+15  6      5   </code></pre>
+</div>
+</div></div>
+</section>
+<section id="simulate-null-hypothesize" class="slide level2 smaller">
+<h2>Simulate null: <code>hypothesize()</code></h2>
+<p>Declare the null hypothesis – <code>sleep</code> and <code>screen</code> are independent:</p>
+<div class="cell columns column-output-location">
+<div class="column">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17" data-code-line-numbers="3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a aria-label="1"></a>screen_sleep <span class="sc">|&gt;</span></span>
+<span id="cb17-2"><a aria-label="2"></a>  <span class="fu">specify</span>(sleep <span class="sc">~</span> screen) <span class="sc">|&gt;</span></span>
+<span id="cb17-3"><a aria-label="3"></a>  <span class="fu">hypothesize</span>(<span class="at">null =</span> <span class="st">"independence"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div><div class="column">
+<div class="cell-output cell-output-stdout">
+<pre><code>Response: sleep (numeric)
+Explanatory: screen (numeric)
+Null Hypothesis: inde...
+# A tibble: 15 × 2
+   sleep screen
+   &lt;dbl&gt;  &lt;dbl&gt;
+ 1  6      6   
+ 2  5      2.5 
+ 3  7.5    8.7 
+ 4  8.12   2.75
+ 5  6.5   11.9 
+ 6  8.63   7.8 
+ 7  7      5.8 
+ 8  8.5    6   
+ 9  8.5   10.4 
+10  7      5.5 
+11  6      5.3 
+12  7      5.9 
+13  8.32   6.23
+14  6.15   5.6 
+15  6      5   </code></pre>
+</div>
+</div></div>
+</section>
+<section id="simulate-null-generate" class="slide level2 smaller">
+<h2>Simulate null: <code>generate()</code></h2>
+<p>Generate 1000 permuted datasets by shuffling <code>sleep</code> across students:</p>
+<div class="cell columns column-output-location">
+<div class="column">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19" data-code-line-numbers="1,5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">1738</span>)</span>
+<span id="cb19-2"><a aria-label="2"></a>screen_sleep <span class="sc">|&gt;</span></span>
+<span id="cb19-3"><a aria-label="3"></a>  <span class="fu">specify</span>(sleep <span class="sc">~</span> screen) <span class="sc">|&gt;</span></span>
+<span id="cb19-4"><a aria-label="4"></a>  <span class="fu">hypothesize</span>(<span class="at">null =</span> <span class="st">"independence"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb19-5"><a aria-label="5"></a>  <span class="fu">generate</span>(<span class="at">reps =</span> <span class="dv">1000</span>, <span class="at">type =</span> <span class="st">"permute"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div><div class="column">
+<div class="cell-output cell-output-stdout">
+<pre><code>Response: sleep (numeric)
+Explanatory: screen (numeric)
+Null Hypothesis: inde...
+# A tibble: 15,000 × 3
+# Groups:   replicate [1,000]
+   sleep screen replicate
+   &lt;dbl&gt;  &lt;dbl&gt;     &lt;int&gt;
+ 1  6.5    6            1
+ 2  6      2.5          1
+ 3  5      8.7          1
+ 4  8.5    2.75         1
+ 5  7     11.9          1
+ 6  7      7.8          1
+ 7  7.5    5.8          1
+ 8  8.63   6            1
+ 9  6     10.4          1
+10  8.12   5.5          1
+# ℹ 14,990 more rows</code></pre>
+</div>
+</div></div>
+</section>
+<section id="simulate-null-fit" class="slide level2 smaller">
+<h2>Simulate null: <code>fit()</code></h2>
+<p>Fit a model to each permuted dataset, and save the result:</p>
+<div class="cell columns column-output-location">
+<div class="column">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21" data-code-line-numbers="2,6,8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">1738</span>)</span>
+<span id="cb21-2"><a aria-label="2"></a>sleep_null_dist <span class="ot">&lt;-</span> screen_sleep <span class="sc">|&gt;</span></span>
+<span id="cb21-3"><a aria-label="3"></a>  <span class="fu">specify</span>(sleep <span class="sc">~</span> screen) <span class="sc">|&gt;</span></span>
+<span id="cb21-4"><a aria-label="4"></a>  <span class="fu">hypothesize</span>(<span class="at">null =</span> <span class="st">"independence"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb21-5"><a aria-label="5"></a>  <span class="fu">generate</span>(<span class="at">reps =</span> <span class="dv">1000</span>, <span class="at">type =</span> <span class="st">"permute"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb21-6"><a aria-label="6"></a>  <span class="fu">fit</span>()</span>
+<span id="cb21-7"><a aria-label="7"></a></span>
+<span id="cb21-8"><a aria-label="8"></a>sleep_null_dist</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div><div class="column">
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2,000 × 3
+# Groups:   replicate [1,000]
+   replicate term      estimate
+       &lt;int&gt; &lt;chr&gt;        &lt;dbl&gt;
+ 1         1 intercept   8.02  
+ 2         1 screen     -0.147 
+ 3         2 intercept   6.84  
+ 4         2 screen      0.0380
+ 5         3 intercept   6.66  
+ 6         3 screen      0.0666
+ 7         4 intercept   6.91  
+ 8         4 screen      0.0262
+ 9         5 intercept   6.01  
+10         5 screen      0.168 
+# ℹ 1,990 more rows</code></pre>
+</div>
+</div></div>
+</section>
+<section id="visualize-null-distribution-p-value" class="slide level2 smaller">
+<h2>Visualize null distribution + p-value</h2>
+<div class="cell columns column-output-location">
+<div class="column">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a aria-label="1"></a><span class="fu">visualize</span>(sleep_null_dist) <span class="sc">+</span></span>
+<span id="cb23-2"><a aria-label="2"></a>  <span class="fu">shade_p_value</span>(</span>
+<span id="cb23-3"><a aria-label="3"></a>    <span class="at">obs_stat =</span> sleep_obs_fit,</span>
+<span id="cb23-4"><a aria-label="4"></a>    <span class="at">direction =</span> <span class="st">"two-sided"</span></span>
+<span id="cb23-5"><a aria-label="5"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div><div class="column">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="24-making-decisions_files/figure-revealjs/screen-sleep-null-dist-viz-1.png" width="960"></p>
+</figure>
+</div>
+</div>
+</div></div>
+</section>
+<section id="get-p-value" class="slide level2 smaller">
+<h2>Get p-value</h2>
+<div class="cell columns column-output-location">
+<div class="column">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a aria-label="1"></a>sleep_null_dist <span class="sc">|&gt;</span></span>
+<span id="cb24-2"><a aria-label="2"></a>  <span class="fu">get_p_value</span>(</span>
+<span id="cb24-3"><a aria-label="3"></a>    <span class="at">obs_stat =</span> sleep_obs_fit,</span>
+<span id="cb24-4"><a aria-label="4"></a>    <span class="at">direction =</span> <span class="st">"two-sided"</span></span>
+<span id="cb24-5"><a aria-label="5"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div><div class="column">
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 2
+  term      p_value
+  &lt;chr&gt;       &lt;dbl&gt;
+1 intercept   0.206
+2 screen      0.206</code></pre>
+</div>
+</div></div>
+</section>
+<section id="make-a-decision" class="slide level2">
+<h2>Make a decision</h2>
+<div class="task">
+<p>Based on the p-value calculated, what is the conclusion of the hypothesis test? Interpret it in the context of screen time and sleep.</p>
+</div>
+</section></section>
+<section>
+<section id="example-2-predicting-the-prices-of-houses-in-duke-forest-from-their-areas" class="title-slide slide level1 center">
+<h1>Example 2: Predicting the prices of houses in Duke Forest from their areas</h1>
+
+</section>
+<section id="setting-hypotheses-1" class="slide level2">
+<h2>Setting hypotheses</h2>
+<ul>
+<li><p><strong>Null hypothesis,</strong> <span class="math inline">\(H_0\)</span>: “There is nothing going on.” The slope of the model for predicting the prices of houses in Duke Forest from their areas is 0, <span class="math inline">\(\beta_1 = 0\)</span>.</p></li>
+<li><p><strong>Alternative hypothesis,</strong> <span class="math inline">\(H_A\)</span>: “There is something going on”. The slope of the model for predicting the prices of houses in Duke Forest from their areas is different than, <span class="math inline">\(\beta_1 \ne 0\)</span>.</p></li>
+</ul>
+</section>
+<section id="hypothesis-testing-mindset-1" class="slide level2">
+<h2>Hypothesis testing “mindset”</h2>
+<ul>
+<li><p>Assume you live in a world where null hypothesis is true: <span class="math inline">\(\beta_1 = 0\)</span>.</p></li>
+<li><p>Ask yourself how likely you are to observe the sample statistic, or something even more extreme, in this world:</p></li>
+</ul>
+<p><span class="math display">\[P \big( b_1 \leq -159~or~b_1 \geq 159 ~|~ \beta_1 = 0 \big)\]</span></p>
+</section>
+<section id="calculate-observed-slope-1" class="slide level2">
+<h2>Calculate observed slope</h2>
+<p>… which we have already done:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a aria-label="1"></a>observed_fit <span class="ot">&lt;-</span> duke_forest <span class="sc">|&gt;</span></span>
+<span id="cb26-2"><a aria-label="2"></a>  <span class="fu">specify</span>(price <span class="sc">~</span> area) <span class="sc">|&gt;</span></span>
+<span id="cb26-3"><a aria-label="3"></a>  <span class="fu">fit</span>()</span>
+<span id="cb26-4"><a aria-label="4"></a></span>
+<span id="cb26-5"><a aria-label="5"></a>observed_fit</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 2
+  term      estimate
+  &lt;chr&gt;        &lt;dbl&gt;
+1 intercept  116652.
+2 area          159.</code></pre>
+</div>
+</div>
+</section>
+<section id="simulate-null-distribution" class="slide level2">
+<h2>Simulate null distribution</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28" data-code-line-numbers="|1|2|3|4|5|6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">1738</span>)</span>
+<span id="cb28-2"><a aria-label="2"></a>null_dist <span class="ot">&lt;-</span> duke_forest <span class="sc">|&gt;</span></span>
+<span id="cb28-3"><a aria-label="3"></a>  <span class="fu">specify</span>(price <span class="sc">~</span> area) <span class="sc">|&gt;</span></span>
+<span id="cb28-4"><a aria-label="4"></a>  <span class="fu">hypothesize</span>(<span class="at">null =</span> <span class="st">"independence"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb28-5"><a aria-label="5"></a>  <span class="fu">generate</span>(<span class="at">reps =</span> <span class="dv">1000</span>, <span class="at">type =</span> <span class="st">"permute"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb28-6"><a aria-label="6"></a>  <span class="fu">fit</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="view-null-distribution" class="slide level2 smaller">
+<h2>View null distribution</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a aria-label="1"></a>null_dist</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2,000 × 3
+# Groups:   replicate [1,000]
+   replicate term        estimate
+       &lt;int&gt; &lt;chr&gt;          &lt;dbl&gt;
+ 1         1 intercept 568295.   
+ 2         1 area          -3.02 
+ 3         2 intercept 597577.   
+ 4         2 area         -13.6  
+ 5         3 intercept 560760.   
+ 6         3 area          -0.310
+ 7         4 intercept 556322.   
+ 8         4 area           1.29 
+ 9         5 intercept 588234.   
+10         5 area         -10.2  
+# ℹ 1,990 more rows</code></pre>
+</div>
+</div>
+</section>
+<section id="visualize-null-distribution" class="slide level2 smaller">
+<h2>Visualize null distribution</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a aria-label="1"></a><span class="fu">visualize</span>(null_dist)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+
+</div>
+<img data-src="24-making-decisions_files/figure-revealjs/unnamed-chunk-12-1.png" width="960" class="r-stretch"></section>
+<section id="visualize-null-distribution-p-value-1" class="slide level2 smaller">
+<h2>Visualize null distribution + p-value</h2>
+<div class="cell columns column-output-location">
+<div class="column">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a aria-label="1"></a><span class="fu">visualize</span>(null_dist) <span class="sc">+</span></span>
+<span id="cb32-2"><a aria-label="2"></a>  <span class="fu">shade_p_value</span>(</span>
+<span id="cb32-3"><a aria-label="3"></a>    <span class="at">obs_stat =</span> observed_fit,</span>
+<span id="cb32-4"><a aria-label="4"></a>    <span class="at">direction =</span> <span class="st">"two-sided"</span></span>
+<span id="cb32-5"><a aria-label="5"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div><div class="column">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="24-making-decisions_files/figure-revealjs/unnamed-chunk-13-1.png" width="960"></p>
+</figure>
+</div>
+</div>
+</div></div>
+</section>
+<section id="get-p-value-1" class="slide level2 smaller">
+<h2>Get p-value</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a aria-label="1"></a>null_dist <span class="sc">|&gt;</span></span>
+<span id="cb33-2"><a aria-label="2"></a>  <span class="fu">get_p_value</span>(<span class="at">obs_stat =</span> observed_fit, <span class="at">direction =</span> <span class="st">"two-sided"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: Please be cautious in reporting a p-value of 0. This result is an approximation
+based on the number of `reps` chosen in the `generate()` step.
+ℹ See `get_p_value()` (`?infer::get_p_value()`) for more information.
+Please be cautious in reporting a p-value of 0. This result is an approximation
+based on the number of `reps` chosen in the `generate()` step.
+ℹ See `get_p_value()` (`?infer::get_p_value()`) for more information.</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 2
+  term      p_value
+  &lt;chr&gt;       &lt;dbl&gt;
+1 area            0
+2 intercept       0</code></pre>
+</div>
+</div>
+</section>
+<section id="make-a-decision-1" class="slide level2">
+<h2>Make a decision</h2>
+<div class="task">
+<p>Based on the p-value calculated, what is the conclusion of the hypothesis test?</p>
+</div>
+
+
+</section></section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<p><img src="../slides/images/logo.png" class="slide-logo"></p>
+<div class="footer footer-default">
+<p><a href="https://sta199-f26.github.io/">🔗 sta199-f26.github.io</a></p>
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="../site_libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="../site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="../site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="../site_libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="../site_libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="../site_libs/revealjs/plugin/search/search.js"></script>
+  <script src="../site_libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="../site_libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'fade',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1050,
+
+        height: 700,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 0.1,
+
+        math: {
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script type="ojs-module-contents">
+    eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InBlcm1XaWRnZXQgPSB7XG4gIGNvbnN0IGRhdGEgPSB0cmFuc3Bvc2Uoc2NyZWVuX3NsZWVwX2RhdGEpLm1hcCgoZCwgaSkgPT4gKHsuLi5kLCBpZDogaSArIDF9KSk7XG4gIGNvbnN0IG4gPSBkYXRhLmxlbmd0aDtcbiAgY29uc3QgbmF2eSA9IFwiIzEzMzk1NVwiLCBtYXJvb24gPSBcIiM4RjJENTZcIiwgYmx1ZSA9IFwic3RlZWxibHVlXCI7XG4gIGNvbnN0IHdyYXAgPSBodG1sYDxkaXYgc3R5bGU9XCJmb250LXNpemU6IDAuNzVlbTtcIj48L2Rpdj5gO1xuXG4gIGNvbnN0IGZpdCA9IChwdHMpID0+IHtcbiAgICBjb25zdCBteCA9IGQzLm1lYW4ocHRzLCBkID0+IGQuc2NyZWVuKSwgbXkgPSBkMy5tZWFuKHB0cywgZCA9PiBkLnNsZWVwKTtcbiAgICBjb25zdCBzeHggPSBkMy5zdW0ocHRzLCBkID0+IChkLnNjcmVlbiAtIG14KSAqKiAyKTtcbiAgICBpZiAoc3h4ID09PSAwKSByZXR1cm4gbnVsbDtcbiAgICBjb25zdCBiMSA9IGQzLnN1bShwdHMsIGQgPT4gKGQuc2NyZWVuIC0gbXgpICogKGQuc2xlZXAgLSBteSkpIC8gc3h4O1xuICAgIHJldHVybiB7YjA6IG15IC0gYjEgKiBteCwgYjF9O1xuICB9O1xuICBjb25zdCBvYnMgPSBmaXQoZGF0YSk7XG4gIGNvbnN0IGZtdCA9IGQzLmZvcm1hdChcIi4xZlwiKSwgZm10MiA9IGQzLmZvcm1hdChcIi4yZlwiKTtcblxuICAvLyAtLS0tIGxheW91dCAtLS0tXG4gIGNvbnN0IFcgPSAxMDAwLCBIID0gNDUwO1xuICBjb25zdCBzdmcgPSBkMy5jcmVhdGUoXCJzdmdcIikuYXR0cihcInZpZXdCb3hcIiwgWzAsIDAsIFcsIEhdKVxuICAgIC5zdHlsZShcIndpZHRoXCIsIFwiMTAwJVwiKS5zdHlsZShcImhlaWdodFwiLCBcImF1dG9cIikuc3R5bGUoXCJmb250LWZhbWlseVwiLCBcImluaGVyaXRcIik7XG5cbiAgLy8gdGFibGUgb2Ygc3R1ZGVudHNcbiAgY29uc3Qgcm93SCA9IE1hdGgubWluKDI2LCAzNDAgLyBuKSwgdG9wID0gODU7XG4gIGNvbnN0IHJvd1kgPSAocikgPT4gdG9wICsgcm93SCAqIChyICsgMC41KTtcbiAgY29uc3QgZnMgPSBNYXRoLm1pbigxNSwgcm93SCAqIDAuNjIpO1xuICBjb25zdCBjb2xzID0ge2lkOiA2MCwgc2NyZWVuOiAxNjAsIHNsZWVwOiAyNzAsIHNodWZmbGVkOiAzOTB9O1xuICBzdmcuYXBwZW5kKFwidGV4dFwiKS5hdHRyKFwieFwiLCAyMjUpLmF0dHIoXCJ5XCIsIDQwKS5hdHRyKFwidGV4dC1hbmNob3JcIiwgXCJtaWRkbGVcIilcbiAgICAuYXR0cihcImZvbnQtc2l6ZVwiLCAyMCkuYXR0cihcImZvbnQtd2VpZ2h0XCIsIFwiYm9sZFwiKS5hdHRyKFwiZmlsbFwiLCBuYXZ5KS50ZXh0KGBUaGUgZGF0YTogJHtufSBzdHVkZW50c2ApO1xuICBzdmcuYXBwZW5kKFwiZ1wiKS5hdHRyKFwiZm9udC1zaXplXCIsIDEzKS5hdHRyKFwiZm9udC13ZWlnaHRcIiwgXCJib2xkXCIpLmF0dHIoXCJ0ZXh0LWFuY2hvclwiLCBcIm1pZGRsZVwiKVxuICAgIC5zZWxlY3RBbGwoXCJ0ZXh0XCIpLmRhdGEoW1xuICAgICAgW1wiU3R1ZGVudFwiLCBjb2xzLmlkLCBcIiMyMjJcIl0sIFtcIlNjcmVlblwiLCBjb2xzLnNjcmVlbiwgXCIjMjIyXCJdLFxuICAgICAgW1wiU2xlZXBcIiwgY29scy5zbGVlcCwgXCIjOTk5XCJdLCBbXCJTaHVmZmxlZCBzbGVlcFwiLCBjb2xzLnNodWZmbGVkLCBibHVlXVxuICAgIF0pLmpvaW4oXCJ0ZXh0XCIpLmF0dHIoXCJ4XCIsIGQgPT4gZFsxXSkuYXR0cihcInlcIiwgdG9wIC0gMTApLmF0dHIoXCJmaWxsXCIsIGQgPT4gZFsyXSkudGV4dChkID0+IGRbMF0pO1xuICBzdmcuYXBwZW5kKFwiZ1wiKS5zZWxlY3RBbGwoXCJyZWN0XCIpLmRhdGEoZDMucmFuZ2UobikpLmpvaW4oXCJyZWN0XCIpXG4gICAgLmF0dHIoXCJ4XCIsIDIwKS5hdHRyKFwieVwiLCByID0+IHRvcCArIHJvd0ggKiByKS5hdHRyKFwid2lkdGhcIiwgNDQwKS5hdHRyKFwiaGVpZ2h0XCIsIHJvd0gpXG4gICAgLmF0dHIoXCJmaWxsXCIsIHIgPT4gciAlIDIgPyBcIiNmNmY2ZjZcIiA6IFwibm9uZVwiKTtcbiAgY29uc3QgZ1RhYmxlID0gc3ZnLmFwcGVuZChcImdcIikuYXR0cihcImZvbnQtc2l6ZVwiLCBmcykuYXR0cihcInRleHQtYW5jaG9yXCIsIFwibWlkZGxlXCIpO1xuICBnVGFibGUuYXBwZW5kKFwiZ1wiKS5zZWxlY3RBbGwoXCJ0ZXh0XCIpLmRhdGEoZGF0YSkuam9pbihcInRleHRcIilcbiAgICAuYXR0cihcInhcIiwgY29scy5pZCkuYXR0cihcInlcIiwgKGQsIGkpID0+IHJvd1koaSkpLmF0dHIoXCJkeVwiLCBcIjAuMzVlbVwiKS5hdHRyKFwiZmlsbFwiLCBuYXZ5KVxuICAgIC5hdHRyKFwiZm9udC13ZWlnaHRcIiwgXCJib2xkXCIpLnRleHQoZCA9PiBgIyR7ZC5pZH1gKTtcbiAgZ1RhYmxlLmFwcGVuZChcImdcIikuc2VsZWN0QWxsKFwidGV4dFwiKS5kYXRhKGRhdGEpLmpvaW4oXCJ0ZXh0XCIpXG4gICAgLmF0dHIoXCJ4XCIsIGNvbHMuc2NyZWVuKS5hdHRyKFwieVwiLCAoZCwgaSkgPT4gcm93WShpKSkuYXR0cihcImR5XCIsIFwiMC4zNWVtXCIpLmF0dHIoXCJmaWxsXCIsIFwiIzIyMlwiKVxuICAgIC50ZXh0KGQgPT4gZm10KGQuc2NyZWVuKSk7XG4gIGdUYWJsZS5hcHBlbmQoXCJnXCIpLnNlbGVjdEFsbChcInRleHRcIikuZGF0YShkYXRhKS5qb2luKFwidGV4dFwiKVxuICAgIC5hdHRyKFwieFwiLCBjb2xzLnNsZWVwKS5hdHRyKFwieVwiLCAoZCwgaSkgPT4gcm93WShpKSkuYXR0cihcImR5XCIsIFwiMC4zNWVtXCIpLmF0dHIoXCJmaWxsXCIsIFwiIzk5OVwiKVxuICAgIC50ZXh0KGQgPT4gZm10KGQuc2xlZXApKTtcbiAgLy8gc2h1ZmZsZWQgc2xlZXAgdmFsdWVzOiBvbmUgdGV4dCBwZXIgb3JpZ2luYWwgc3R1ZGVudCwgbW92ZWQgdG8gaXRzIG5ldyByb3dcbiAgY29uc3Qgc2h1ZmZsZWQgPSBnVGFibGUuYXBwZW5kKFwiZ1wiKS5zZWxlY3RBbGwoXCJ0ZXh0XCIpLmRhdGEoZGF0YSkuam9pbihcInRleHRcIilcbiAgICAuYXR0cihcInhcIiwgY29scy5zaHVmZmxlZCkuYXR0cihcInlcIiwgKGQsIGkpID0+IHJvd1koaSkpLmF0dHIoXCJkeVwiLCBcIjAuMzVlbVwiKVxuICAgIC5hdHRyKFwiZmlsbFwiLCBibHVlKS5hdHRyKFwiZm9udC13ZWlnaHRcIiwgXCJib2xkXCIpLnRleHQoZCA9PiBmbXQoZC5zbGVlcCkpO1xuXG4gIC8vIHNjYXR0ZXJwbG90XG4gIGNvbnN0IHBhZCA9IChbbG8sIGhpXSwgcCA9IDAuMDgpID0+IHsgY29uc3QgdyA9IChoaSAtIGxvKSB8fCAxOyByZXR1cm4gW2xvIC0gcCAqIHcsIGhpICsgcCAqIHddOyB9O1xuICBjb25zdCBzeCA9IGQzLnNjYWxlTGluZWFyKHBhZChkMy5leHRlbnQoZGF0YSwgZCA9PiBkLnNjcmVlbikpLCBbNjAwLCA5ODBdKTtcbiAgY29uc3Qgc3kgPSBkMy5zY2FsZUxpbmVhcihwYWQoZDMuZXh0ZW50KGRhdGEsIGQgPT4gZC5zbGVlcCkpLCBbMzg1LCA4NV0pO1xuICBzdmcuYXBwZW5kKFwidGV4dFwiKS5hdHRyKFwieFwiLCA3OTApLmF0dHIoXCJ5XCIsIDQwKS5hdHRyKFwidGV4dC1hbmNob3JcIiwgXCJtaWRkbGVcIilcbiAgICAuYXR0cihcImZvbnQtc2l6ZVwiLCAyMCkuYXR0cihcImZvbnQtd2VpZ2h0XCIsIFwiYm9sZFwiKS5hdHRyKFwiZmlsbFwiLCBuYXZ5KS50ZXh0KFwiRml0IHRvIHRoZSBzaHVmZmxlZCBkYXRhXCIpO1xuICBzdmcuYXBwZW5kKFwiZ1wiKS5hdHRyKFwidHJhbnNmb3JtXCIsIFwidHJhbnNsYXRlKDAsMzg1KVwiKS5jYWxsKGQzLmF4aXNCb3R0b20oc3gpLnRpY2tzKDUpKVxuICAgIC5jYWxsKGcgPT4gZy5zZWxlY3RBbGwoXCJ0ZXh0XCIpLmF0dHIoXCJmb250LXNpemVcIiwgMTIpKTtcbiAgc3ZnLmFwcGVuZChcImdcIikuYXR0cihcInRyYW5zZm9ybVwiLCBcInRyYW5zbGF0ZSg2MDAsMClcIikuY2FsbChkMy5heGlzTGVmdChzeSkudGlja3MoNSkpXG4gICAgLmNhbGwoZyA9PiBnLnNlbGVjdEFsbChcInRleHRcIikuYXR0cihcImZvbnQtc2l6ZVwiLCAxMikpO1xuICBzdmcuYXBwZW5kKFwidGV4dFwiKS5hdHRyKFwieFwiLCA3OTApLmF0dHIoXCJ5XCIsIDQyMCkuYXR0cihcInRleHQtYW5jaG9yXCIsIFwibWlkZGxlXCIpXG4gICAgLmF0dHIoXCJmb250LXNpemVcIiwgMTMpLnRleHQoXCJTY3JlZW4gdGltZSAoaG91cnMvZGF5KVwiKTtcbiAgc3ZnLmFwcGVuZChcInRleHRcIikuYXR0cihcInRyYW5zZm9ybVwiLCBcInRyYW5zbGF0ZSg1NjAsMjM1KSByb3RhdGUoLTkwKVwiKS5hdHRyKFwidGV4dC1hbmNob3JcIiwgXCJtaWRkbGVcIilcbiAgICAuYXR0cihcImZvbnQtc2l6ZVwiLCAxMykudGV4dChcIlNsZWVwIChob3Vycy9uaWdodClcIik7XG4gIGNvbnN0IGNsaXBJZCA9IERPTS51aWQoXCJwZXJtY2xpcFwiKTtcbiAgc3ZnLmFwcGVuZChcImNsaXBQYXRoXCIpLmF0dHIoXCJpZFwiLCBjbGlwSWQuaWQpLmFwcGVuZChcInJlY3RcIilcbiAgICAuYXR0cihcInhcIiwgNjAwKS5hdHRyKFwieVwiLCA4NSkuYXR0cihcIndpZHRoXCIsIDM4MCkuYXR0cihcImhlaWdodFwiLCAzMDApO1xuICBjb25zdCBnTGluZXMgPSBzdmcuYXBwZW5kKFwiZ1wiKS5hdHRyKFwiY2xpcC1wYXRoXCIsIGNsaXBJZCk7XG4gIGNvbnN0IGxpbmVBdCA9IChzZWwsIGYpID0+IHNlbFxuICAgIC5hdHRyKFwieDFcIiwgc3gucmFuZ2UoKVswXSkuYXR0cihcIngyXCIsIHN4LnJhbmdlKClbMV0pXG4gICAgLmF0dHIoXCJ5MVwiLCBzeShmLmIwICsgZi5iMSAqIHN4LmRvbWFpbigpWzBdKSkuYXR0cihcInkyXCIsIHN5KGYuYjAgKyBmLmIxICogc3guZG9tYWluKClbMV0pKTtcbiAgbGluZUF0KGdMaW5lcy5hcHBlbmQoXCJsaW5lXCIpLCBvYnMpLmF0dHIoXCJzdHJva2VcIiwgbWFyb29uKS5hdHRyKFwic3Ryb2tlLXdpZHRoXCIsIDIuNSkuYXR0cihcInN0cm9rZS1kYXNoYXJyYXlcIiwgXCI2LDRcIik7XG4gIGNvbnN0IHBlcm1MaW5lID0gZ0xpbmVzLmFwcGVuZChcImxpbmVcIikuYXR0cihcInN0cm9rZVwiLCBibHVlKS5hdHRyKFwic3Ryb2tlLXdpZHRoXCIsIDMpLmF0dHIoXCJvcGFjaXR5XCIsIDApO1xuICBjb25zdCBnaG9zdHMgPSBzdmcuYXBwZW5kKFwiZ1wiKS5zZWxlY3RBbGwoXCJjaXJjbGVcIikuZGF0YShkYXRhKS5qb2luKFwiY2lyY2xlXCIpXG4gICAgLmF0dHIoXCJjeFwiLCBkID0+IHN4KGQuc2NyZWVuKSkuYXR0cihcImN5XCIsIGQgPT4gc3koZC5zbGVlcCkpLmF0dHIoXCJyXCIsIDUpXG4gICAgLmF0dHIoXCJmaWxsXCIsIFwibm9uZVwiKS5hdHRyKFwic3Ryb2tlXCIsIFwiI2JiYlwiKS5hdHRyKFwic3Ryb2tlLXdpZHRoXCIsIDEuNSk7XG4gIGNvbnN0IGRvdHMgPSBzdmcuYXBwZW5kKFwiZ1wiKS5zZWxlY3RBbGwoXCJjaXJjbGVcIikuZGF0YShkYXRhKS5qb2luKFwiY2lyY2xlXCIpXG4gICAgLmF0dHIoXCJjeFwiLCBkID0+IHN4KGQuc2NyZWVuKSkuYXR0cihcImN5XCIsIGQgPT4gc3koZC5zbGVlcCkpLmF0dHIoXCJyXCIsIDYpXG4gICAgLmF0dHIoXCJmaWxsXCIsIGJsdWUpLmF0dHIoXCJmaWxsLW9wYWNpdHlcIiwgMC42KS5hdHRyKFwic3Ryb2tlXCIsIG5hdnkpLmF0dHIoXCJzdHJva2Utd2lkdGhcIiwgMS41KTtcblxuICAvLyAtLS0tIGNvbnRyb2xzIC0tLS1cbiAgY29uc3QgYnRuID0gKGxhYmVsKSA9PiBodG1sYDxidXR0b24gc3R5bGU9XCJmb250LXNpemU6IDFlbTsgbWFyZ2luLXJpZ2h0OiAwLjNlbTsgcGFkZGluZzogMC4xNWVtIDAuNmVtOyBjdXJzb3I6IHBvaW50ZXI7XCI+JHtsYWJlbH08L2J1dHRvbj5gO1xuICBjb25zdCBiU2h1ZmZsZSA9IGJ0bihcIlNodWZmbGVcIiksIGJSZXNldCA9IGJ0bihcIlJlc2V0XCIpO1xuICBjb25zdCBzdGF0dXMgPSBodG1sYDxkaXYgc3R5bGU9XCJtYXJnaW4tdG9wOiAwLjNlbTsgZm9udC1zaXplOiAwLjllbTsgbWluLWhlaWdodDogMS40ZW07XCI+PC9kaXY+YDtcbiAgY29uc3QgaGlzdG9yeSA9IGh0bWxgPGRpdiBzdHlsZT1cImZvbnQtc2l6ZTogMC44NWVtOyBjb2xvcjogIzU1NTtcIj48L2Rpdj5gO1xuICBjb25zdCBsZWdlbmQgPSBodG1sYDxkaXYgc3R5bGU9XCJmb250LXNpemU6IDAuODVlbTsgY29sb3I6ICM1NTU7XCI+XG4gICAgPHNwYW4gc3R5bGU9XCJjb2xvcjogJHttYXJvb259O1wiPuKUgSDilIE8L3NwYW4+IG9ic2VydmVkIGZpdCAmbmJzcDtcbiAgICA8c3BhbiBzdHlsZT1cImNvbG9yOiAke2JsdWV9O1wiPuKUgeKUgTwvc3Bhbj4gZml0IHRvIHNodWZmbGVkIGRhdGEgJm5ic3A7XG4gICAgPHNwYW4gc3R5bGU9XCJjb2xvcjogIzk5OTtcIj7il4s8L3NwYW4+IG9ic2VydmVkIGRhdGEgJm5ic3A7XG4gICAgPHNwYW4gc3R5bGU9XCJjb2xvcjogJHtibHVlfTtcIj7il488L3NwYW4+IHNodWZmbGVkIGRhdGFcbiAgPC9kaXY+YDtcbiAgd3JhcC5hcHBlbmQoaHRtbGA8ZGl2PiR7W2JTaHVmZmxlLCBiUmVzZXRdfTwvZGl2PmAsIHN0YXR1cywgc3ZnLm5vZGUoKSwgbGVnZW5kLCBoaXN0b3J5KTtcblxuICAvLyAtLS0tIHN0YXRlIC0tLS1cbiAgLy8gcGVybVtyXSA9IGluZGV4IG9mIHRoZSBzdHVkZW50IHdob3NlIHNsZWVwIHZhbHVlIG5vdyBzaXRzIGluIHJvdyByXG4gIGxldCBwZXJtID0gZDMucmFuZ2UobiksIHNsb3BlcyA9IFtdO1xuICBjb25zdCBkdXIgPSA5MDA7XG5cbiAgZnVuY3Rpb24gcmVuZGVyKGFuaW1hdGUpIHtcbiAgICBjb25zdCByb3dPZiA9IG5ldyBBcnJheShuKTtcbiAgICBwZXJtLmZvckVhY2goKGosIHIpID0+IHsgcm93T2Zbal0gPSByOyB9KTtcbiAgICBjb25zdCBwdHMgPSBkYXRhLm1hcCgoZCwgcikgPT4gKHtzY3JlZW46IGQuc2NyZWVuLCBzbGVlcDogZGF0YVtwZXJtW3JdXS5zbGVlcH0pKTtcbiAgICBjb25zdCB0ID0gKHNlbCkgPT4gYW5pbWF0ZSA/IHNlbC50cmFuc2l0aW9uKCkuZHVyYXRpb24oZHVyKS5lYXNlKGQzLmVhc2VDdWJpY0luT3V0KSA6IHNlbDtcbiAgICB0KHNodWZmbGVkKS5hdHRyKFwieVwiLCAoZCwgaikgPT4gcm93WShyb3dPZltqXSkpO1xuICAgIHQoZG90cykuYXR0cihcImN5XCIsIChkLCByKSA9PiBzeShwdHNbcl0uc2xlZXApKTtcbiAgICBjb25zdCBmID0gZml0KHB0cyk7XG4gICAgY29uc3QgaXNPYnMgPSBwZXJtLmV2ZXJ5KChqLCByKSA9PiBqID09PSByKTtcbiAgICBnaG9zdHMuYXR0cihcIm9wYWNpdHlcIiwgaXNPYnMgPyAwIDogMSk7XG4gICAgaWYgKGlzT2JzKSB7XG4gICAgICBwZXJtTGluZS5hdHRyKFwib3BhY2l0eVwiLCAwKTtcbiAgICAgIHN0YXR1cy5pbm5lckhUTUwgPSBgT2JzZXJ2ZWQgZGF0YS4gQ2xpY2sgPGI+U2h1ZmZsZTwvYj4gdG8gcmFuZG9tbHkgcmVhc3NpZ24gdGhlIHNsZWVwIHZhbHVlcyB0byBzdHVkZW50cy5gO1xuICAgIH0gZWxzZSB7XG4gICAgICBsaW5lQXQodChwZXJtTGluZS5hdHRyKFwib3BhY2l0eVwiLCAxKSksIGYpO1xuICAgICAgc3RhdHVzLmlubmVySFRNTCA9IGBTbG9wZSBvZiB0aGUgc2h1ZmZsZWQgZGF0YTogPGIgc3R5bGU9XCJjb2xvcjogJHtibHVlfTtcIj4ke2ZtdDIoZi5iMSl9PC9iPmAgK1xuICAgICAgICBgICZuYnNwOyhvYnNlcnZlZDogPHNwYW4gc3R5bGU9XCJjb2xvcjogJHttYXJvb259O1wiPiR7Zm10MihvYnMuYjEpfTwvc3Bhbj4pYDtcbiAgICB9XG4gICAgaGlzdG9yeS5pbm5lckhUTUwgPSBzbG9wZXMubGVuZ3RoXG4gICAgICA/IGBTbG9wZXMgZnJvbSBzaHVmZmxlZCBkYXRhIHNvIGZhciAoJHtzbG9wZXMubGVuZ3RofSk6ICR7c2xvcGVzLm1hcChmbXQyKS5qb2luKFwiLCBcIil9YFxuICAgICAgOiBgT2JzZXJ2ZWQgc2xvcGUgKGFsbCAke259IHN0dWRlbnRzKTogPGIgc3R5bGU9XCJjb2xvcjogJHttYXJvb259O1wiPiR7Zm10MihvYnMuYjEpfTwvYj5gO1xuICB9XG5cbiAgYlNodWZmbGUub25jbGljayA9ICgpID0+IHtcbiAgICBwZXJtID0gZDMuc2h1ZmZsZShkMy5yYW5nZShuKSk7XG4gICAgY29uc3QgcHRzID0gZGF0YS5tYXAoKGQsIHIpID0+ICh7c2NyZWVuOiBkLnNjcmVlbiwgc2xlZXA6IGRhdGFbcGVybVtyXV0uc2xlZXB9KSk7XG4gICAgc2xvcGVzLnB1c2goZml0KHB0cykuYjEpO1xuICAgIHJlbmRlcih0cnVlKTtcbiAgfTtcbiAgYlJlc2V0Lm9uY2xpY2sgPSAoKSA9PiB7IHBlcm0gPSBkMy5yYW5nZShuKTsgc2xvcGVzID0gW107IHJlbmRlcih0cnVlKTsgfTtcbiAgaW52YWxpZGF0aW9uLnRoZW4oKCkgPT4geyBzaHVmZmxlZC5pbnRlcnJ1cHQoKTsgZG90cy5pbnRlcnJ1cHQoKTsgcGVybUxpbmUuaW50ZXJydXB0KCk7IH0pO1xuXG4gIHJlbmRlcihmYWxzZSk7XG4gIHJldHVybiB3cmFwO1xufVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0yIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoibnVsbFdpZGdldCA9IHtcbiAgY29uc3QgZGF0YSA9IHRyYW5zcG9zZShzY3JlZW5fc2xlZXBfZGF0YSk7XG4gIGNvbnN0IG4gPSBkYXRhLmxlbmd0aDtcbiAgY29uc3QgbmF2eSA9IFwiIzEzMzk1NVwiLCBtYXJvb24gPSBcIiM4RjJENTZcIiwgYmx1ZSA9IFwic3RlZWxibHVlXCI7XG4gIGNvbnN0IHdyYXAgPSBodG1sYDxkaXYgc3R5bGU9XCJmb250LXNpemU6IDAuNzVlbTtcIj48L2Rpdj5gO1xuXG4gIGNvbnN0IGZpdCA9IChwdHMpID0+IHtcbiAgICBjb25zdCBteCA9IGQzLm1lYW4ocHRzLCBkID0+IGQuc2NyZWVuKSwgbXkgPSBkMy5tZWFuKHB0cywgZCA9PiBkLnNsZWVwKTtcbiAgICBjb25zdCBzeHggPSBkMy5zdW0ocHRzLCBkID0+IChkLnNjcmVlbiAtIG14KSAqKiAyKTtcbiAgICBpZiAoc3h4ID09PSAwKSByZXR1cm4gbnVsbDtcbiAgICBjb25zdCBiMSA9IGQzLnN1bShwdHMsIGQgPT4gKGQuc2NyZWVuIC0gbXgpICogKGQuc2xlZXAgLSBteSkpIC8gc3h4O1xuICAgIHJldHVybiB7YjA6IG15IC0gYjEgKiBteCwgYjF9O1xuICB9O1xuXG4gIC8vIG9uZSBwZXJtdXRhdGlvbjogc2h1ZmZsZSBzbGVlcCBhY3Jvc3Mgc3R1ZGVudHMsIGtlZXAgc2NyZWVuIHRpbWUgaW4gcGxhY2VcbiAgY29uc3QgcGVybXV0ZSA9ICgpID0+IHtcbiAgICBjb25zdCBzID0gZDMuc2h1ZmZsZShkYXRhLm1hcChkID0+IGQuc2xlZXApKTtcbiAgICBjb25zdCBwdHMgPSBkYXRhLm1hcCgoZCwgaSkgPT4gKHtzY3JlZW46IGQuc2NyZWVuLCBzbGVlcDogc1tpXX0pKTtcbiAgICByZXR1cm4ge3B0cywgLi4uZml0KHB0cyl9O1xuICB9O1xuXG4gIGNvbnN0IG9icyA9IGZpdChkYXRhKTtcbiAgY29uc3QgY3V0ID0gTWF0aC5hYnMob2JzLmIxKSAtIDFlLTk7XG4gIGNvbnN0IGlzRXh0cmVtZSA9IChiKSA9PiBNYXRoLmFicyhiKSA+PSBjdXQ7XG4gIGNvbnN0IHBhZCA9IChbbG8sIGhpXSwgcCA9IDAuMDUpID0+IHsgY29uc3QgdyA9IChoaSAtIGxvKSB8fCAxOyByZXR1cm4gW2xvIC0gcCAqIHcsIGhpICsgcCAqIHddOyB9O1xuICBjb25zdCB4RG9tID0gcGFkKGQzLmV4dGVudChkYXRhLCBkID0+IGQuc2NyZWVuKSk7XG4gIGNvbnN0IHlEb20gPSBwYWQoZDMuZXh0ZW50KGRhdGEsIGQgPT4gZC5zbGVlcCkpO1xuICAvLyBmaXggdGhlIHNsb3BlIGF4aXMgdXAgZnJvbnQgKHN5bW1ldHJpYyBhcm91bmQgMCkgc28gaXQgZG9lc24ndCBqdW1wIGFyb3VuZFxuICBjb25zdCBwcmV2aWV3ID0gZDMucmFuZ2UoMTAwMCkubWFwKCgpID0+IE1hdGguYWJzKHBlcm11dGUoKS5iMSkpO1xuICBjb25zdCBzTGltID0gMS4xNSAqIE1hdGgubWF4KE1hdGguYWJzKG9icy5iMSksIGQzLnF1YW50aWxlKHByZXZpZXcsIDAuOTk5KSk7XG4gIC8vIGJpbnMgb2YgfjEvMzAgb2YgdGhlIGF4aXMsIHdpdGggZWRnZXMgYXQgMCBhbmQgYXQgwrEgdGhlIG9ic2VydmVkIHNsb3BlLFxuICAvLyBzbyBubyBiaW4gbWl4ZXMgXCJhcyBvciBtb3JlIGV4dHJlbWVcIiBkb3RzIHdpdGggdGhlIHJlc3RcbiAgY29uc3QgbSA9IE1hdGgubWF4KDEsIE1hdGgucm91bmQoMTUgKiBNYXRoLmFicyhvYnMuYjEpIC8gc0xpbSkpO1xuICBjb25zdCBzU3RlcCA9IE1hdGguYWJzKG9icy5iMSkgLyBtIHx8IHNMaW0gLyAxNTtcbiAgY29uc3QgbkJpbnMgPSAyICogTWF0aC5jZWlsKHNMaW0gLyBzU3RlcCksIHNNYXggPSAobkJpbnMgLyAyKSAqIHNTdGVwO1xuICBjb25zdCBzRG9tID0gWy1zTWF4LCBzTWF4XTtcbiAgLy8gbmVnYXRpdmUgdmFsdWVzIHJvdW5kIHRvd2FyZCAwJ3Mgc2lkZSBzbyB0aGF0IGV4YWN0bHkgLXxvYnNlcnZlZHwgbGFuZHMgaW4gdGhlIGV4dHJlbWUgYmluXG4gIGNvbnN0IGJpbk9mID0gKGIpID0+IHtcbiAgICBjb25zdCB1ID0gKGIgKyBzTWF4KSAvIHNTdGVwO1xuICAgIHJldHVybiBNYXRoLm1pbihuQmlucyAtIDEsIE1hdGgubWF4KDAsIGIgPCAwID8gTWF0aC5jZWlsKHUpIC0gMSA6IE1hdGguZmxvb3IodSkpKTtcbiAgfTtcbiAgLy8gZG90IHBsb3QgZ2VvbWV0cnkgKHBpeGVscyksIHVzZWQgdG8gc2l6ZSB0aGUgZG90cyBzbyB0aGUgc3RhY2tzIGZpdFxuICBjb25zdCBkcFcgPSA0NjAsIGRwSCA9IDM2MCwgZHBNID0ge3RvcDogMjAsIHJpZ2h0OiAxNSwgYm90dG9tOiA0MCwgbGVmdDogNDV9O1xuICBjb25zdCBiaW5QeCA9IChkcFcgLSBkcE0ubGVmdCAtIGRwTS5yaWdodCkgLyBuQmlucztcblxuICBsZXQgY3VycmVudCA9IG51bGwsIHNsb3BlcyA9IFtdLCBsaW5lcyA9IFtdLCB0aW1lciA9IG51bGw7XG5cbiAgY29uc3QgYnRuID0gKGxhYmVsKSA9PiBodG1sYDxidXR0b24gc3R5bGU9XCJmb250LXNpemU6IDFlbTsgbWFyZ2luLXJpZ2h0OiAwLjNlbTsgcGFkZGluZzogMC4xNWVtIDAuNmVtOyBjdXJzb3I6IHBvaW50ZXI7XCI+JHtsYWJlbH08L2J1dHRvbj5gO1xuICBjb25zdCBiT25lID0gYnRuKFwiU2h1ZmZsZSAxXCIpLCBiVGVuID0gYnRuKFwiKyAxMFwiKSwgYkh1bmRyZWQgPSBidG4oXCIrIDEwMFwiKSxcbiAgICAgICAgYlBsYXkgPSBidG4oXCLilrYgUGxheVwiKSwgYlJlc2V0ID0gYnRuKFwiUmVzZXRcIik7XG4gIGNvbnN0IHNwZWVkID0gaHRtbGA8aW5wdXQgdHlwZT1cInJhbmdlXCIgbWluPVwiMTBcIiBtYXg9XCIxMDAwXCIgdmFsdWU9XCI1MDBcIiBzdHlsZT1cIndpZHRoOiA3ZW07IHZlcnRpY2FsLWFsaWduOiBtaWRkbGU7XCI+YDtcbiAgY29uc3Qgc3RhdHVzID0gaHRtbGA8ZGl2IHN0eWxlPVwibWFyZ2luLXRvcDogMC4zZW07IGZvbnQtc2l6ZTogMC44NWVtO1wiPjwvZGl2PmA7XG4gIGNvbnN0IHBsb3RzID0gaHRtbGA8ZGl2IHN0eWxlPVwiZGlzcGxheTogZmxleDsgZ2FwOiAxZW07IGZsZXgtd3JhcDogd3JhcDtcIj48L2Rpdj5gO1xuICBjb25zdCBsZWdlbmQgPSBodG1sYDxkaXYgc3R5bGU9XCJmb250LXNpemU6IDAuODVlbTsgY29sb3I6ICM1NTU7XCI+XG4gICAgPHNwYW4gc3R5bGU9XCJjb2xvcjogJHttYXJvb259O1wiPuKUgSDilIE8L3NwYW4+IG9ic2VydmVkIGZpdCAmbmJzcDtcbiAgICA8c3BhbiBzdHlsZT1cImNvbG9yOiAke2JsdWV9O1wiPuKUgeKUgTwvc3Bhbj4gY3VycmVudCBzaHVmZmxlZCBmaXQgJm5ic3A7XG4gICAgPHNwYW4gc3R5bGU9XCJjb2xvcjogIzk5OTtcIj7ilIHilIE8L3NwYW4+IHByZXZpb3VzIHNodWZmbGVkIGZpdHMgJm5ic3A7XG4gICAgPHNwYW4gc3R5bGU9XCJjb2xvcjogJHttYXJvb259O1wiPuKUgzwvc3Bhbj4gwrEgb2JzZXJ2ZWQgc2xvcGUgJm5ic3A7XG4gICAgPHNwYW4gc3R5bGU9XCJjb2xvcjogJHttYXJvb259O1wiPuKXjzwvc3Bhbj4gPSBhcyBvciBtb3JlIGV4dHJlbWUgdGhhbiBvYnNlcnZlZCAmbmJzcDtcbiAgICA8c3BhbiBzdHlsZT1cImNvbG9yOiAjOTk5O1wiPuKXjzwvc3Bhbj4gPHNwYW4gc3R5bGU9XCJjb2xvcjogJHtibHVlfTtcIj7il688L3NwYW4+ID0gY3VycmVudCBzaHVmZmxlXG4gIDwvZGl2PmA7XG4gIHdyYXAuYXBwZW5kKFxuICAgIGh0bWxgPGRpdj4ke1tiT25lLCBiVGVuLCBiSHVuZHJlZCwgYlBsYXksIGJSZXNldF19IDxzcGFuIHN0eWxlPVwibWFyZ2luLWxlZnQ6IDAuNWVtO1wiPnNsb3c8L3NwYW4+ICR7c3BlZWR9IDxzcGFuPmZhc3Q8L3NwYW4+PC9kaXY+YCxcbiAgICBzdGF0dXMsIHBsb3RzLCBsZWdlbmRcbiAgKTtcblxuICBjb25zdCBsaW5lTWFyayA9IChhcnIsIG9wdHMpID0+IFBsb3QubGluayhhcnIsIHtcbiAgICB4MTogKCkgPT4geERvbVswXSwgeDI6ICgpID0+IHhEb21bMV0sXG4gICAgeTE6IGQgPT4gZC5iMCArIGQuYjEgKiB4RG9tWzBdLCB5MjogZCA9PiBkLmIwICsgZC5iMSAqIHhEb21bMV0sXG4gICAgY2xpcDogdHJ1ZSwgLi4ub3B0c1xuICB9KTtcblxuICBmdW5jdGlvbiBkcmF3KCkge1xuICAgIGNvbnN0IHB0cyA9IGN1cnJlbnQgPyBjdXJyZW50LnB0cyA6IGRhdGE7XG5cbiAgICBjb25zdCBzY2F0dGVyID0gUGxvdC5wbG90KHtcbiAgICAgIHdpZHRoOiA0NjAsIGhlaWdodDogMzYwLCBzdHlsZToge2ZvbnRTaXplOiBcIjEzcHhcIn0sXG4gICAgICB4OiB7ZG9tYWluOiB4RG9tLCBsYWJlbDogXCJTY3JlZW4gdGltZSAoaG91cnMvZGF5KVwifSxcbiAgICAgIHk6IHtkb21haW46IHlEb20sIGxhYmVsOiBcIlNsZWVwIChob3Vycy9uaWdodClcIn0sXG4gICAgICBtYXJrczogW1xuICAgICAgICBQbG90LmZyYW1lKHtzdHJva2U6IFwiI2RkZFwifSksXG4gICAgICAgIGxpbmVNYXJrKGxpbmVzLnNsaWNlKDAsIC0xKSwge3N0cm9rZTogXCIjOTk5XCIsIHN0cm9rZU9wYWNpdHk6IDAuMn0pLFxuICAgICAgICBQbG90LmRvdChwdHMsIHt4OiBcInNjcmVlblwiLCB5OiBcInNsZWVwXCIsIHI6IDUsIGZpbGw6IGN1cnJlbnQgPyBibHVlIDogbmF2eSwgZmlsbE9wYWNpdHk6IDAuNiwgc3Ryb2tlOiBuYXZ5fSksXG4gICAgICAgIGxpbmVNYXJrKFtvYnNdLCB7c3Ryb2tlOiBtYXJvb24sIHN0cm9rZVdpZHRoOiAyLjUsIHN0cm9rZURhc2hhcnJheTogXCI2LDRcIn0pLFxuICAgICAgICBjdXJyZW50ID8gbGluZU1hcmsoW2N1cnJlbnRdLCB7c3Ryb2tlOiBibHVlLCBzdHJva2VXaWR0aDogM30pIDogbnVsbFxuICAgICAgXS5maWx0ZXIoQm9vbGVhbilcbiAgICB9KTtcblxuICAgIC8vIHN0YWNrZWQgZG90IHBsb3Q6IG9uZSBkb3QgcGVyIHNodWZmbGUsIHN0YWNrZWQgd2l0aGluIGJpbnMgb2YgdGhlIHNsb3BlXG4gICAgY29uc3QgaGVpZ2h0cyA9IG5ldyBBcnJheShuQmlucykuZmlsbCgwKTtcbiAgICBjb25zdCBkb3RzID0gc2xvcGVzLm1hcCgoYiwgaSkgPT4ge1xuICAgICAgY29uc3QgYmluID0gYmluT2YoYik7XG4gICAgICBjb25zdCBrID0gaGVpZ2h0c1tiaW5dKys7XG4gICAgICByZXR1cm4ge3g6IC1zTWF4ICsgc1N0ZXAgKiAoYmluICsgMC41KSwgeTogayArIDAuNSwgZXh0cmVtZTogaXNFeHRyZW1lKGIpLCBsYXN0OiBpID09PSBzbG9wZXMubGVuZ3RoIC0gMX07XG4gICAgfSk7XG4gICAgY29uc3QgeU1heCA9IE1hdGgubWF4KDEwLCBkMy5tYXgoaGVpZ2h0cykpO1xuICAgIGNvbnN0IHIgPSBNYXRoLm1heCgwLjgsIDAuNDUgKiBNYXRoLm1pbihiaW5QeCwgKGRwSCAtIGRwTS50b3AgLSBkcE0uYm90dG9tKSAvIHlNYXgpKTtcblxuICAgIGNvbnN0IGRvdHBsb3QgPSBQbG90LnBsb3Qoe1xuICAgICAgd2lkdGg6IGRwVywgaGVpZ2h0OiBkcEgsIHN0eWxlOiB7Zm9udFNpemU6IFwiMTNweFwifSxcbiAgICAgIG1hcmdpblRvcDogZHBNLnRvcCwgbWFyZ2luUmlnaHQ6IGRwTS5yaWdodCwgbWFyZ2luQm90dG9tOiBkcE0uYm90dG9tLCBtYXJnaW5MZWZ0OiBkcE0ubGVmdCxcbiAgICAgIHg6IHtkb21haW46IHNEb20sIGxhYmVsOiBcIlNsb3BlIGZyb20gc2h1ZmZsZWQgZGF0YVwifSxcbiAgICAgIHk6IHtkb21haW46IFswLCB5TWF4XSwgbGFiZWw6IFwiQ291bnRcIiwgZ3JpZDogdHJ1ZX0sXG4gICAgICBjb2xvcjoge3R5cGU6IFwiaWRlbnRpdHlcIn0sXG4gICAgICBtYXJrczogW1xuICAgICAgICBQbG90LmRvdChkb3RzLCB7XG4gICAgICAgICAgeDogXCJ4XCIsIHk6IFwieVwiLCByLFxuICAgICAgICAgIGZpbGw6IGQgPT4gZC5leHRyZW1lID8gbWFyb29uIDogXCIjOTk5XCIsXG4gICAgICAgICAgc3Ryb2tlOiBkID0+IGQubGFzdCA/IGJsdWUgOiBcIm5vbmVcIiwgc3Ryb2tlV2lkdGg6IDJcbiAgICAgICAgfSksXG4gICAgICAgIFBsb3QucnVsZVkoWzBdKSxcbiAgICAgICAgUGxvdC5ydWxlWChbLW9icy5iMSwgb2JzLmIxXSwge3N0cm9rZTogbWFyb29uLCBzdHJva2VXaWR0aDogMi41fSksXG4gICAgICAgIGN1cnJlbnQgPyBQbG90LnJ1bGVYKFtjdXJyZW50LmIxXSwge3N0cm9rZTogYmx1ZSwgc3Ryb2tlV2lkdGg6IDIsIHN0cm9rZU9wYWNpdHk6IDAuN30pIDogbnVsbFxuICAgICAgXS5maWx0ZXIoQm9vbGVhbilcbiAgICB9KTtcblxuICAgIHBsb3RzLnJlcGxhY2VDaGlsZHJlbihzY2F0dGVyLCBkb3RwbG90KTtcbiAgICBjb25zdCBrID0gc2xvcGVzLmZpbHRlcihpc0V4dHJlbWUpLmxlbmd0aDtcbiAgICBzdGF0dXMuaW5uZXJIVE1MID1cbiAgICAgIGBuID0gJHtufSDCtyA8Yj4ke3Nsb3Blcy5sZW5ndGh9PC9iPiBzaHVmZmxlcyDCtyBvYnNlcnZlZCBzbG9wZSA9ICR7b2JzLmIxLnRvRml4ZWQoMil9YCArXG4gICAgICAoY3VycmVudCA/IGAgwrcgY3VycmVudCBzbG9wZSA9ICR7Y3VycmVudC5iMS50b0ZpeGVkKDIpfWAgOiBcIlwiKSArXG4gICAgICAoc2xvcGVzLmxlbmd0aCA/IGAgwrcgYXMgb3IgbW9yZSBleHRyZW1lOiAke2t9IC8gJHtzbG9wZXMubGVuZ3RofSA9IDxiPiR7KGsgLyBzbG9wZXMubGVuZ3RoKS50b0ZpeGVkKDMpfTwvYj5gIDogXCJcIik7XG4gIH1cblxuICBjb25zdCBhZGQgPSAoaykgPT4ge1xuICAgIGZvciAobGV0IGogPSAwOyBqIDwgazsgaisrKSB7XG4gICAgICBjdXJyZW50ID0gcGVybXV0ZSgpO1xuICAgICAgc2xvcGVzLnB1c2goY3VycmVudC5iMSk7XG4gICAgICBsaW5lcy5wdXNoKGN1cnJlbnQpO1xuICAgIH1cbiAgICBpZiAobGluZXMubGVuZ3RoID4gMjAwKSBsaW5lcyA9IGxpbmVzLnNsaWNlKC0yMDApO1xuICAgIGRyYXcoKTtcbiAgfTtcbiAgY29uc3Qgc3RvcCA9ICgpID0+IHsgY2xlYXJUaW1lb3V0KHRpbWVyKTsgdGltZXIgPSBudWxsOyBiUGxheS50ZXh0Q29udGVudCA9IFwi4pa2IFBsYXlcIjsgfTtcbiAgY29uc3QgdGljayA9ICgpID0+IHsgYWRkKDEpOyB0aW1lciA9IHNldFRpbWVvdXQodGljaywgMTAxMCAtIHNwZWVkLnZhbHVlKTsgfTtcblxuICBiT25lLm9uY2xpY2sgPSAoKSA9PiBhZGQoMSk7XG4gIGJUZW4ub25jbGljayA9ICgpID0+IGFkZCgxMCk7XG4gIGJIdW5kcmVkLm9uY2xpY2sgPSAoKSA9PiBhZGQoMTAwKTtcbiAgYlBsYXkub25jbGljayA9ICgpID0+IHtcbiAgICBpZiAodGltZXIpIHN0b3AoKTtcbiAgICBlbHNlIHsgYlBsYXkudGV4dENvbnRlbnQgPSBcIuKPuCBQYXVzZVwiOyB0aWNrKCk7IH1cbiAgfTtcbiAgYlJlc2V0Lm9uY2xpY2sgPSAoKSA9PiB7IHN0b3AoKTsgY3VycmVudCA9IG51bGw7IHNsb3BlcyA9IFtdOyBsaW5lcyA9IFtdOyBkcmF3KCk7IH07XG4gIGludmFsaWRhdGlvbi50aGVuKHN0b3ApO1xuXG4gIGRyYXcoKTtcbiAgcmV0dXJuIHdyYXA7XG59XG4ifV19
+    </script>
+    <script type="module">
+    if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }
+    window._ojs.paths.runtimeToDoc = "../../slides";
+    window._ojs.paths.runtimeToRoot = "../..";
+    window._ojs.paths.docToRoot = "..";
+    window._ojs.selfContained = false;
+    window._ojs.runtime.interpretFromScriptTags();
+    </script>
+    
+    <script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
+    </script>
+
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp("https:\/\/sta199-f26\.github\.io\/");
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+            }
+          }
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>
