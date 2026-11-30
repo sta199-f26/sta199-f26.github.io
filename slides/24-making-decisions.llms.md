@@ -77,6 +77,15 @@ To estimate plausible values of a parameter of interest, e.g.,
 ``` downlit
 library(tidyverse)
 library(tidymodels)
+```
+
+    Warning: package 'dials' was built under R version 4.6.2
+
+    Warning: package 'parsnip' was built under R version 4.6.2
+
+    Warning: package 'yardstick' was built under R version 4.6.2
+
+``` downlit
 library(openintro)
 ```
 
@@ -808,19 +817,37 @@ Based on the p-value calculated, what is the conclusion of the hypothesis test? 
 
 # Example 2: Predicting the prices of houses in Duke Forest from their areas
 
+## Participate 📱💻
+
+Which pair of hypotheses is correct for testing whether area is a useful predictor of price for houses in Duke Forest?
+
+- \\H_0: b_1 = 0\\, \\H_A: b_1 \ne 0\\
+- \\H_0: \beta_1 = 0\\, \\H_A: \beta_1 \ne 0\\
+- \\H_0: \beta_1 = 159\\, \\H_A: \beta_1 \ne 159\\
+- \\H_0: \beta_1 \ne 0\\, \\H_A: \beta_1 = 0\\
+
+[![QR code for Wooclap](images/24/wooclap-qr.png)](images/24/wooclap-qr.png)
+
+Go to [wooclap.com](https://app.wooclap.com/ZCUJHJN) and use the code ZCUJHJN.
+
 ## Setting hypotheses
 
 - **Null hypothesis,** \\H_0\\: “There is nothing going on.” The slope of the model for predicting the prices of houses in Duke Forest from their areas is 0, \\\beta_1 = 0\\.
 
 - **Alternative hypothesis,** \\H_A\\: “There is something going on”. The slope of the model for predicting the prices of houses in Duke Forest from their areas is different than, \\\beta_1 \ne 0\\.
 
-## Hypothesis testing “mindset”
+## Participate 📱💻
 
-- Assume you live in a world where null hypothesis is true: \\\beta_1 = 0\\.
+The p-value for this test is the probability of…
 
-- Ask yourself how likely you are to observe the sample statistic, or something even more extreme, in this world:
+- observing a sample slope of 159 or more extreme, if \\\beta_1 = 0\\
+- \\\beta_1\\ being 0, given that we observed a sample slope of 159
+- observing a sample slope of exactly 159, if \\\beta_1 = 0\\
+- the alternative hypothesis being true, given the data
 
-\\P \big( b_1 \leq -159~or~b_1 \geq 159 ~\|~ \beta_1 = 0 \big)\\
+[![QR code for Wooclap](images/24/wooclap-qr.png)](images/24/wooclap-qr.png)
+
+Go to [wooclap.com](https://app.wooclap.com/ZCUJHJN) and use the code ZCUJHJN.
 
 ## Calculate observed slope
 
@@ -873,6 +900,20 @@ null_dist
     10         5 area         -10.2  
     # ℹ 1,990 more rows
 
+## Participate 📱💻
+
+Before we plot it: where do you expect the null distribution of slopes to be centered?
+
+- Around 0
+- Around 159, the observed slope
+- Around 1738, the seed
+- Around the average house price
+- It depends on the seed, so we can’t know ahead of time
+
+[![QR code for Wooclap](images/24/wooclap-qr.png)](images/24/wooclap-qr.png)
+
+Go to [wooclap.com](https://app.wooclap.com/ZCUJHJN) and use the code ZCUJHJN.
+
 ## Visualize null distribution
 
 ``` downlit
@@ -880,6 +921,19 @@ visualize(null_dist)
 ```
 
 [![](24-making-decisions_files/figure-revealjs/unnamed-chunk-12-1.png)](24-making-decisions_files/figure-revealjs/unnamed-chunk-12-1.png)
+
+## Participate 📱💻
+
+If we shade the area beyond \\\pm 159\\ on the null distribution, what will the shaded area look like?
+
+- Essentially nothing will be shaded, because 159 is far out in the tails
+- About 5% of the distribution will be shaded
+- About half of the distribution will be shaded
+- All of it will be shaded, because 159 \> 0
+
+[![QR code for Wooclap](images/24/wooclap-qr.png)](images/24/wooclap-qr.png)
+
+Go to [wooclap.com](https://app.wooclap.com/ZCUJHJN) and use the code ZCUJHJN.
 
 ## Visualize null distribution + p-value
 
@@ -913,6 +967,41 @@ null_dist |>
     1 area            0
     2 intercept       0
 
-## Make a decision
+## Participate 📱💻
 
-Based on the p-value calculated, what is the conclusion of the hypothesis test?
+R reports a p-value of 0. What’s the best interpretation?
+
+- It is impossible to observe a slope of 159 if \\\beta_1 = 0\\
+- None of the 1000 shuffled slopes were as or more extreme than 159, so the p-value is very small (less than 1/1000)
+- We have proven that \\\beta_1 \ne 0\\
+- Something went wrong with the simulation
+
+[![QR code for Wooclap](images/24/wooclap-qr.png)](images/24/wooclap-qr.png)
+
+Go to [wooclap.com](https://app.wooclap.com/ZCUJHJN) and use the code ZCUJHJN.
+
+## Participate 📱💻
+
+Which conclusion is best supported by this hypothesis test?
+
+- Reject \\H_0\\: the data provide convincing evidence of a linear relationship between area and price for houses in Duke Forest
+- Reject \\H_0\\: we’ve shown that \\\beta_1 = 159\\
+- Reject \\H_0\\: larger area causes houses in Duke Forest to be more expensive
+- Fail to reject \\H_0\\: the p-value is 0, which is less than any reasonable cutoff
+
+[![QR code for Wooclap](images/24/wooclap-qr.png)](images/24/wooclap-qr.png)
+
+Go to [wooclap.com](https://app.wooclap.com/ZCUJHJN) and use the code ZCUJHJN.
+
+## Participate 📱💻
+
+In Example 1 (screen time and sleep), the p-value was about 0.23, so we fail to reject \\H_0\\. What does that mean?
+
+- There is no relationship between screen time and sleep
+- These data don’t provide convincing evidence of a relationship between screen time and sleep
+- Screen time has no effect on sleep
+- We’ve proven \\H_0\\ is true
+
+[![QR code for Wooclap](images/24/wooclap-qr.png)](images/24/wooclap-qr.png)
+
+Go to [wooclap.com](https://app.wooclap.com/ZCUJHJN) and use the code ZCUJHJN.

@@ -53,7 +53,7 @@
     "href": "slides/24-making-decisions-slides.html#setup",
     "title": "Making decisions",
     "section": "Setup",
-    "text": "Setup\n\nlibrary(tidyverse)\nlibrary(tidymodels)\nlibrary(openintro)"
+    "text": "Setup\n\nlibrary(tidyverse)\nlibrary(tidymodels)\n\nWarning: package 'dials' was built under R version 4.6.2\n\n\nWarning: package 'parsnip' was built under R version 4.6.2\n\n\nWarning: package 'yardstick' was built under R version 4.6.2\n\nlibrary(openintro)"
   },
   {
     "objectID": "slides/24-making-decisions-slides.html#computing-the-ci-for-the-slope-i",
@@ -266,6 +266,13 @@
     "text": "Make a decision\n\nBased on the p-value calculated, what is the conclusion of the hypothesis test? Interpret it in the context of screen time and sleep."
   },
   {
+    "objectID": "slides/24-making-decisions-slides.html#participate-2",
+    "href": "slides/24-making-decisions-slides.html#participate-2",
+    "title": "Making decisions",
+    "section": "Participate 📱💻",
+    "text": "Participate 📱💻\n\n\n\nWhich pair of hypotheses is correct for testing whether area is a useful predictor of price for houses in Duke Forest?\n\n\n\\(H_0: b_1 = 0\\), \\(H_A: b_1 \\ne 0\\)\n\\(H_0: \\beta_1 = 0\\), \\(H_A: \\beta_1 \\ne 0\\)\n\\(H_0: \\beta_1 = 159\\), \\(H_A: \\beta_1 \\ne 159\\)\n\\(H_0: \\beta_1 \\ne 0\\), \\(H_A: \\beta_1 = 0\\)\n\n\n\n\n\n\n\n\n\nGo to wooclap.com and use the code ZCUJHJN."
+  },
+  {
     "objectID": "slides/24-making-decisions-slides.html#setting-hypotheses-1",
     "href": "slides/24-making-decisions-slides.html#setting-hypotheses-1",
     "title": "Making decisions",
@@ -273,11 +280,11 @@
     "text": "Setting hypotheses\n\nNull hypothesis, \\(H_0\\): “There is nothing going on.” The slope of the model for predicting the prices of houses in Duke Forest from their areas is 0, \\(\\beta_1 = 0\\).\nAlternative hypothesis, \\(H_A\\): “There is something going on”. The slope of the model for predicting the prices of houses in Duke Forest from their areas is different than, \\(\\beta_1 \\ne 0\\)."
   },
   {
-    "objectID": "slides/24-making-decisions-slides.html#hypothesis-testing-mindset-1",
-    "href": "slides/24-making-decisions-slides.html#hypothesis-testing-mindset-1",
+    "objectID": "slides/24-making-decisions-slides.html#participate-3",
+    "href": "slides/24-making-decisions-slides.html#participate-3",
     "title": "Making decisions",
-    "section": "Hypothesis testing “mindset”",
-    "text": "Hypothesis testing “mindset”\n\nAssume you live in a world where null hypothesis is true: \\(\\beta_1 = 0\\).\nAsk yourself how likely you are to observe the sample statistic, or something even more extreme, in this world:\n\n\\[P \\big( b_1 \\leq -159~or~b_1 \\geq 159 ~|~ \\beta_1 = 0 \\big)\\]"
+    "section": "Participate 📱💻",
+    "text": "Participate 📱💻\n\n\n\nThe p-value for this test is the probability of…\n\n\nobserving a sample slope of 159 or more extreme, if \\(\\beta_1 = 0\\)\n\\(\\beta_1\\) being 0, given that we observed a sample slope of 159\nobserving a sample slope of exactly 159, if \\(\\beta_1 = 0\\)\nthe alternative hypothesis being true, given the data\n\n\n\n\n\n\n\n\n\nGo to wooclap.com and use the code ZCUJHJN."
   },
   {
     "objectID": "slides/24-making-decisions-slides.html#calculate-observed-slope-1",
@@ -301,11 +308,25 @@
     "text": "View null distribution\n\nnull_dist\n\n# A tibble: 2,000 × 3\n# Groups:   replicate [1,000]\n   replicate term        estimate\n       &lt;int&gt; &lt;chr&gt;          &lt;dbl&gt;\n 1         1 intercept 568295.   \n 2         1 area          -3.02 \n 3         2 intercept 597577.   \n 4         2 area         -13.6  \n 5         3 intercept 560760.   \n 6         3 area          -0.310\n 7         4 intercept 556322.   \n 8         4 area           1.29 \n 9         5 intercept 588234.   \n10         5 area         -10.2  \n# ℹ 1,990 more rows"
   },
   {
+    "objectID": "slides/24-making-decisions-slides.html#participate-4",
+    "href": "slides/24-making-decisions-slides.html#participate-4",
+    "title": "Making decisions",
+    "section": "Participate 📱💻",
+    "text": "Participate 📱💻\n\n\n\nBefore we plot it: where do you expect the null distribution of slopes to be centered?\n\n\nAround 0\nAround 159, the observed slope\nAround 1738, the seed\nAround the average house price\nIt depends on the seed, so we can’t know ahead of time\n\n\n\n\n\n\n\n\n\nGo to wooclap.com and use the code ZCUJHJN."
+  },
+  {
     "objectID": "slides/24-making-decisions-slides.html#visualize-null-distribution",
     "href": "slides/24-making-decisions-slides.html#visualize-null-distribution",
     "title": "Making decisions",
     "section": "Visualize null distribution",
     "text": "Visualize null distribution\n\nvisualize(null_dist)"
+  },
+  {
+    "objectID": "slides/24-making-decisions-slides.html#participate-5",
+    "href": "slides/24-making-decisions-slides.html#participate-5",
+    "title": "Making decisions",
+    "section": "Participate 📱💻",
+    "text": "Participate 📱💻\n\n\n\nIf we shade the area beyond \\(\\pm 159\\) on the null distribution, what will the shaded area look like?\n\n\nEssentially nothing will be shaded, because 159 is far out in the tails\nAbout 5% of the distribution will be shaded\nAbout half of the distribution will be shaded\nAll of it will be shaded, because 159 &gt; 0\n\n\n\n\n\n\n\n\n\nGo to wooclap.com and use the code ZCUJHJN."
   },
   {
     "objectID": "slides/24-making-decisions-slides.html#visualize-null-distribution-p-value-1",
@@ -322,11 +343,25 @@
     "text": "Get p-value\n\nnull_dist |&gt;\n  get_p_value(obs_stat = observed_fit, direction = \"two-sided\")\n\nWarning: Please be cautious in reporting a p-value of 0. This result is an approximation\nbased on the number of `reps` chosen in the `generate()` step.\nℹ See `get_p_value()` (`?infer::get_p_value()`) for more information.\nPlease be cautious in reporting a p-value of 0. This result is an approximation\nbased on the number of `reps` chosen in the `generate()` step.\nℹ See `get_p_value()` (`?infer::get_p_value()`) for more information.\n\n\n# A tibble: 2 × 2\n  term      p_value\n  &lt;chr&gt;       &lt;dbl&gt;\n1 area            0\n2 intercept       0"
   },
   {
-    "objectID": "slides/24-making-decisions-slides.html#make-a-decision-1",
-    "href": "slides/24-making-decisions-slides.html#make-a-decision-1",
+    "objectID": "slides/24-making-decisions-slides.html#participate-6",
+    "href": "slides/24-making-decisions-slides.html#participate-6",
     "title": "Making decisions",
-    "section": "Make a decision",
-    "text": "Make a decision\n\nBased on the p-value calculated, what is the conclusion of the hypothesis test?"
+    "section": "Participate 📱💻",
+    "text": "Participate 📱💻\n\n\n\nR reports a p-value of 0. What’s the best interpretation?\n\n\nIt is impossible to observe a slope of 159 if \\(\\beta_1 = 0\\)\nNone of the 1000 shuffled slopes were as or more extreme than 159, so the p-value is very small (less than 1/1000)\nWe have proven that \\(\\beta_1 \\ne 0\\)\nSomething went wrong with the simulation\n\n\n\n\n\n\n\n\n\nGo to wooclap.com and use the code ZCUJHJN."
+  },
+  {
+    "objectID": "slides/24-making-decisions-slides.html#participate-7",
+    "href": "slides/24-making-decisions-slides.html#participate-7",
+    "title": "Making decisions",
+    "section": "Participate 📱💻",
+    "text": "Participate 📱💻\n\n\n\nWhich conclusion is best supported by this hypothesis test?\n\n\nReject \\(H_0\\): the data provide convincing evidence of a linear relationship between area and price for houses in Duke Forest\nReject \\(H_0\\): we’ve shown that \\(\\beta_1 = 159\\)\nReject \\(H_0\\): larger area causes houses in Duke Forest to be more expensive\nFail to reject \\(H_0\\): the p-value is 0, which is less than any reasonable cutoff\n\n\n\n\n\n\n\n\n\nGo to wooclap.com and use the code ZCUJHJN."
+  },
+  {
+    "objectID": "slides/24-making-decisions-slides.html#participate-8",
+    "href": "slides/24-making-decisions-slides.html#participate-8",
+    "title": "Making decisions",
+    "section": "Participate 📱💻",
+    "text": "Participate 📱💻\n\n\n\nIn Example 1 (screen time and sleep), the p-value was about 0.23, so we fail to reject \\(H_0\\). What does that mean?\n\n\nThere is no relationship between screen time and sleep\nThese data don’t provide convincing evidence of a relationship between screen time and sleep\nScreen time has no effect on sleep\nWe’ve proven \\(H_0\\) is true\n\n\n\n\n\n\n\n\n\nGo to wooclap.com and use the code ZCUJHJN."
   },
   {
     "objectID": "slides/24-making-decisions.html",
@@ -375,7 +410,7 @@
     "href": "slides/24-making-decisions.html#setup",
     "title": "Making decisions",
     "section": "Setup",
-    "text": "Setup\n\nlibrary(tidyverse)\nlibrary(tidymodels)\nlibrary(openintro)"
+    "text": "Setup\n\nlibrary(tidyverse)\nlibrary(tidymodels)\n\nWarning: package 'dials' was built under R version 4.6.2\n\n\nWarning: package 'parsnip' was built under R version 4.6.2\n\n\nWarning: package 'yardstick' was built under R version 4.6.2\n\nlibrary(openintro)"
   },
   {
     "objectID": "slides/24-making-decisions.html#computing-the-ci-for-the-slope-i",
@@ -588,6 +623,13 @@
     "text": "Make a decision\n\nBased on the p-value calculated, what is the conclusion of the hypothesis test? Interpret it in the context of screen time and sleep."
   },
   {
+    "objectID": "slides/24-making-decisions.html#participate-2",
+    "href": "slides/24-making-decisions.html#participate-2",
+    "title": "Making decisions",
+    "section": "Participate 📱💻",
+    "text": "Participate 📱💻\n\n\n\nWhich pair of hypotheses is correct for testing whether area is a useful predictor of price for houses in Duke Forest?\n\n\n\n\\(H_0: b_1 = 0\\), \\(H_A: b_1 \\ne 0\\)\n\n\n\\(H_0: \\beta_1 = 0\\), \\(H_A: \\beta_1 \\ne 0\\)\n\n\n\\(H_0: \\beta_1 = 159\\), \\(H_A: \\beta_1 \\ne 159\\)\n\n\n\\(H_0: \\beta_1 \\ne 0\\), \\(H_A: \\beta_1 = 0\\)\n\n\n\n\n\n\n\n\n\nGo to wooclap.com and use the code ZCUJHJN."
+  },
+  {
     "objectID": "slides/24-making-decisions.html#setting-hypotheses-1",
     "href": "slides/24-making-decisions.html#setting-hypotheses-1",
     "title": "Making decisions",
@@ -595,11 +637,11 @@
     "text": "Setting hypotheses\n\nNull hypothesis, \\(H_0\\): “There is nothing going on.” The slope of the model for predicting the prices of houses in Duke Forest from their areas is 0, \\(\\beta_1 = 0\\).\nAlternative hypothesis, \\(H_A\\): “There is something going on”. The slope of the model for predicting the prices of houses in Duke Forest from their areas is different than, \\(\\beta_1 \\ne 0\\)."
   },
   {
-    "objectID": "slides/24-making-decisions.html#hypothesis-testing-mindset-1",
-    "href": "slides/24-making-decisions.html#hypothesis-testing-mindset-1",
+    "objectID": "slides/24-making-decisions.html#participate-3",
+    "href": "slides/24-making-decisions.html#participate-3",
     "title": "Making decisions",
-    "section": "Hypothesis testing “mindset”",
-    "text": "Hypothesis testing “mindset”\n\nAssume you live in a world where null hypothesis is true: \\(\\beta_1 = 0\\).\nAsk yourself how likely you are to observe the sample statistic, or something even more extreme, in this world:\n\n\\[P \\big( b_1 \\leq -159~or~b_1 \\geq 159 ~|~ \\beta_1 = 0 \\big)\\]"
+    "section": "Participate 📱💻",
+    "text": "Participate 📱💻\n\n\n\nThe p-value for this test is the probability of…\n\n\nobserving a sample slope of 159 or more extreme, if \\(\\beta_1 = 0\\)\n\n\n\\(\\beta_1\\) being 0, given that we observed a sample slope of 159\nobserving a sample slope of exactly 159, if \\(\\beta_1 = 0\\)\n\nthe alternative hypothesis being true, given the data\n\n\n\n\n\n\n\n\nGo to wooclap.com and use the code ZCUJHJN."
   },
   {
     "objectID": "slides/24-making-decisions.html#calculate-observed-slope-1",
@@ -623,11 +665,25 @@
     "text": "View null distribution\n\nnull_dist\n\n# A tibble: 2,000 × 3\n# Groups:   replicate [1,000]\n   replicate term        estimate\n       &lt;int&gt; &lt;chr&gt;          &lt;dbl&gt;\n 1         1 intercept 568295.   \n 2         1 area          -3.02 \n 3         2 intercept 597577.   \n 4         2 area         -13.6  \n 5         3 intercept 560760.   \n 6         3 area          -0.310\n 7         4 intercept 556322.   \n 8         4 area           1.29 \n 9         5 intercept 588234.   \n10         5 area         -10.2  \n# ℹ 1,990 more rows"
   },
   {
+    "objectID": "slides/24-making-decisions.html#participate-4",
+    "href": "slides/24-making-decisions.html#participate-4",
+    "title": "Making decisions",
+    "section": "Participate 📱💻",
+    "text": "Participate 📱💻\n\n\n\nBefore we plot it: where do you expect the null distribution of slopes to be centered?\n\n\nAround 0\nAround 159, the observed slope\nAround 1738, the seed\nAround the average house price\nIt depends on the seed, so we can’t know ahead of time\n\n\n\n\n\n\n\n\nGo to wooclap.com and use the code ZCUJHJN."
+  },
+  {
     "objectID": "slides/24-making-decisions.html#visualize-null-distribution",
     "href": "slides/24-making-decisions.html#visualize-null-distribution",
     "title": "Making decisions",
     "section": "Visualize null distribution",
     "text": "Visualize null distribution\n\nvisualize(null_dist)"
+  },
+  {
+    "objectID": "slides/24-making-decisions.html#participate-5",
+    "href": "slides/24-making-decisions.html#participate-5",
+    "title": "Making decisions",
+    "section": "Participate 📱💻",
+    "text": "Participate 📱💻\n\n\n\nIf we shade the area beyond \\(\\pm 159\\) on the null distribution, what will the shaded area look like?\n\n\nEssentially nothing will be shaded, because 159 is far out in the tails\nAbout 5% of the distribution will be shaded\nAbout half of the distribution will be shaded\nAll of it will be shaded, because 159 &gt; 0\n\n\n\n\n\n\n\n\nGo to wooclap.com and use the code ZCUJHJN."
   },
   {
     "objectID": "slides/24-making-decisions.html#visualize-null-distribution-p-value-1",
@@ -644,11 +700,25 @@
     "text": "Get p-value\n\nnull_dist |&gt;\n  get_p_value(obs_stat = observed_fit, direction = \"two-sided\")\n\nWarning: Please be cautious in reporting a p-value of 0. This result is an approximation\nbased on the number of `reps` chosen in the `generate()` step.\nℹ See `get_p_value()` (`?infer::get_p_value()`) for more information.\nPlease be cautious in reporting a p-value of 0. This result is an approximation\nbased on the number of `reps` chosen in the `generate()` step.\nℹ See `get_p_value()` (`?infer::get_p_value()`) for more information.\n\n\n# A tibble: 2 × 2\n  term      p_value\n  &lt;chr&gt;       &lt;dbl&gt;\n1 area            0\n2 intercept       0"
   },
   {
-    "objectID": "slides/24-making-decisions.html#make-a-decision-1",
-    "href": "slides/24-making-decisions.html#make-a-decision-1",
+    "objectID": "slides/24-making-decisions.html#participate-6",
+    "href": "slides/24-making-decisions.html#participate-6",
     "title": "Making decisions",
-    "section": "Make a decision",
-    "text": "Make a decision\n\nBased on the p-value calculated, what is the conclusion of the hypothesis test?"
+    "section": "Participate 📱💻",
+    "text": "Participate 📱💻\n\n\n\nR reports a p-value of 0. What’s the best interpretation?\n\n\nIt is impossible to observe a slope of 159 if \\(\\beta_1 = 0\\)\n\nNone of the 1000 shuffled slopes were as or more extreme than 159, so the p-value is very small (less than 1/1000)\nWe have proven that \\(\\beta_1 \\ne 0\\)\n\nSomething went wrong with the simulation\n\n\n\n\n\n\n\n\nGo to wooclap.com and use the code ZCUJHJN."
+  },
+  {
+    "objectID": "slides/24-making-decisions.html#participate-7",
+    "href": "slides/24-making-decisions.html#participate-7",
+    "title": "Making decisions",
+    "section": "Participate 📱💻",
+    "text": "Participate 📱💻\n\n\n\nWhich conclusion is best supported by this hypothesis test?\n\n\nReject \\(H_0\\): the data provide convincing evidence of a linear relationship between area and price for houses in Duke Forest\nReject \\(H_0\\): we’ve shown that \\(\\beta_1 = 159\\)\n\nReject \\(H_0\\): larger area causes houses in Duke Forest to be more expensive\nFail to reject \\(H_0\\): the p-value is 0, which is less than any reasonable cutoff\n\n\n\n\n\n\n\n\nGo to wooclap.com and use the code ZCUJHJN."
+  },
+  {
+    "objectID": "slides/24-making-decisions.html#participate-8",
+    "href": "slides/24-making-decisions.html#participate-8",
+    "title": "Making decisions",
+    "section": "Participate 📱💻",
+    "text": "Participate 📱💻\n\n\n\nIn Example 1 (screen time and sleep), the p-value was about 0.23, so we fail to reject \\(H_0\\). What does that mean?\n\n\nThere is no relationship between screen time and sleep\nThese data don’t provide convincing evidence of a relationship between screen time and sleep\nScreen time has no effect on sleep\nWe’ve proven \\(H_0\\) is true\n\n\n\n\n\n\n\n\nGo to wooclap.com and use the code ZCUJHJN."
   },
   {
     "objectID": "slides/22-exam-II-review-slides.html#while-you-wait-request-for-participation",
