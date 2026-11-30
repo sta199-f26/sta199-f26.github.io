@@ -885,7 +885,7 @@ window.Quarto = {
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><a href="24-making-decisions_files/figure-html/unnamed-chunk-4-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img src="24-making-decisions_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid figure-img" width="672"></a></p>
+<figure class="figure"><p><a href="24-making-decisions_files/figure-revealjs/unnamed-chunk-4-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img src="24-making-decisions_files/figure-revealjs/unnamed-chunk-4-1.png" class="img-fluid figure-img" width="960"></a></p>
 </figure>
 </div>
 </div>
@@ -968,7 +968,7 @@ window.Quarto = {
 2 intercept -39976.   273281.</code></pre>
 </div>
 </div>
-</section><section id="margin-of-error" class="level2 page-columns page-full"><h2 class="anchored" data-anchor-id="margin-of-error">Margin of error</h2>
+</section><section id="margin-of-error" class="level2 smaller page-columns page-full"><h2 class="smaller anchored" data-anchor-id="margin-of-error">Margin of error</h2>
 <p>That quantity (~2 * standard error) is called the <strong>margin of error</strong>, e.g.,</p>
 <p><a href="images/24/cnn-poll.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5"><img src="images/24/cnn-poll.png" class="img-fluid"></a></p>
 
@@ -1078,7 +1078,7 @@ Note
 <span>  <span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div>
-<figure class="figure"><p><a href="24-making-decisions_files/figure-html/screen-sleep-eda-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6"><img src="24-making-decisions_files/figure-html/screen-sleep-eda-1.png" class="img-fluid figure-img" width="672"></a></p>
+<figure class="figure"><p><a href="24-making-decisions_files/figure-revealjs/screen-sleep-eda-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6"><img src="24-making-decisions_files/figure-revealjs/screen-sleep-eda-1.png" class="img-fluid figure-img" width="960"></a></p>
 </figure>
 </div>
 </div>
@@ -1548,7 +1548,7 @@ Null Hypothesis: inde...
 <span>  <span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><a href="24-making-decisions_files/figure-html/screen-sleep-null-dist-viz-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7"><img src="24-making-decisions_files/figure-html/screen-sleep-null-dist-viz-1.png" class="img-fluid figure-img" width="672"></a></p>
+<figure class="figure"><p><a href="24-making-decisions_files/figure-revealjs/screen-sleep-null-dist-viz-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7"><img src="24-making-decisions_files/figure-revealjs/screen-sleep-null-dist-viz-1.png" class="img-fluid figure-img" width="960"></a></p>
 </figure>
 </div>
 </div>
@@ -1706,7 +1706,7 @@ Null Hypothesis: inde...
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">visualize</span><span class="op">(</span><span class="va">null_dist</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><a href="24-making-decisions_files/figure-html/unnamed-chunk-12-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-11"><img src="24-making-decisions_files/figure-html/unnamed-chunk-12-1.png" class="img-fluid figure-img" width="672"></a></p>
+<figure class="figure"><p><a href="24-making-decisions_files/figure-revealjs/unnamed-chunk-12-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-11"><img src="24-making-decisions_files/figure-revealjs/unnamed-chunk-12-1.png" class="img-fluid figure-img" width="960"></a></p>
 </figure>
 </div>
 </div>
@@ -1742,7 +1742,7 @@ Null Hypothesis: inde...
 <span>  <span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><a href="24-making-decisions_files/figure-html/unnamed-chunk-13-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-13"><img src="24-making-decisions_files/figure-html/unnamed-chunk-13-1.png" class="img-fluid figure-img" width="672"></a></p>
+<figure class="figure"><p><a href="24-making-decisions_files/figure-revealjs/unnamed-chunk-13-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-13"><img src="24-making-decisions_files/figure-revealjs/unnamed-chunk-13-1.png" class="img-fluid figure-img" width="960"></a></p>
 </figure>
 </div>
 </div>
@@ -1847,6 +1847,41 @@ window._ojs.paths.runtimeToRoot = "../..";
 window._ojs.paths.docToRoot = "..";
 window._ojs.selfContained = false;
 window._ojs.runtime.interpretFromScriptTags();
+</script><script>
+  // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+  // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+  // slide changes (different for each slide format).
+  (function () {
+    // dispatch for htmlwidgets
+    function fireSlideEnter() {
+      const event = window.document.createEvent("Event");
+      event.initEvent("slideenter", true, true);
+      window.document.dispatchEvent(event);
+    }
+
+    function fireSlideChanged(previousSlide, currentSlide) {
+      fireSlideEnter();
+
+      // dispatch for shiny
+      if (window.jQuery) {
+        if (previousSlide) {
+          window.jQuery(previousSlide).trigger("hidden");
+        }
+        if (currentSlide) {
+          window.jQuery(currentSlide).trigger("shown");
+        }
+      }
+    }
+
+    // hookup for slidy
+    if (window.w3c_slidy) {
+      window.w3c_slidy.add_observer(function (slide_num) {
+        // slide_num starts at position 1
+        fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+      });
+    }
+
+  })();
 </script><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right

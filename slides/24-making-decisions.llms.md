@@ -135,7 +135,7 @@ boot_fits
 - Do this `reps = 1000` times
 - Calculate the summary statistic of interest in each of these samples
 
-[![](24-making-decisions_files/figure-html/unnamed-chunk-4-1.png)](24-making-decisions_files/figure-html/unnamed-chunk-4-1.png)
+[![](24-making-decisions_files/figure-revealjs/unnamed-chunk-4-1.png)](24-making-decisions_files/figure-revealjs/unnamed-chunk-4-1.png)
 
 ## Computing the CI for the slope III
 
@@ -315,7 +315,7 @@ ggplot(screen_sleep, aes(x = screen, y = sleep)) +
   )
 ```
 
-[![](24-making-decisions_files/figure-html/screen-sleep-eda-1.png)](24-making-decisions_files/figure-html/screen-sleep-eda-1.png)
+[![](24-making-decisions_files/figure-revealjs/screen-sleep-eda-1.png)](24-making-decisions_files/figure-revealjs/screen-sleep-eda-1.png)
 
 ## Setting hypotheses
 
@@ -784,7 +784,7 @@ visualize(sleep_null_dist) +
   )
 ```
 
-[![](24-making-decisions_files/figure-html/screen-sleep-null-dist-viz-1.png)](24-making-decisions_files/figure-html/screen-sleep-null-dist-viz-1.png)
+[![](24-making-decisions_files/figure-revealjs/screen-sleep-null-dist-viz-1.png)](24-making-decisions_files/figure-revealjs/screen-sleep-null-dist-viz-1.png)
 
 ## Get p-value
 
@@ -911,7 +911,7 @@ Go to [wooclap.com](https://app.wooclap.com/ZCUJHJN) and use the code ZCUJHJN.
 visualize(null_dist)
 ```
 
-[![](24-making-decisions_files/figure-html/unnamed-chunk-12-1.png)](24-making-decisions_files/figure-html/unnamed-chunk-12-1.png)
+[![](24-making-decisions_files/figure-revealjs/unnamed-chunk-12-1.png)](24-making-decisions_files/figure-revealjs/unnamed-chunk-12-1.png)
 
 ## Participate 📱💻
 
@@ -936,7 +936,7 @@ visualize(null_dist) +
   )
 ```
 
-[![](24-making-decisions_files/figure-html/unnamed-chunk-13-1.png)](24-making-decisions_files/figure-html/unnamed-chunk-13-1.png)
+[![](24-making-decisions_files/figure-revealjs/unnamed-chunk-13-1.png)](24-making-decisions_files/figure-revealjs/unnamed-chunk-13-1.png)
 
 ## Get p-value
 
