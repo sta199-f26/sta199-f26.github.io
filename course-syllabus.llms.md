@@ -235,6 +235,8 @@ The final letter grade will be determined based on the following thresholds:
 | D-           | 60 - 62.99         |
 | F            | \< 60              |
 
+If you need a bit of help estimating your final course grade, you can use this [grade calculator](https://sta199-f26.github.io/grade-calculator/) app. The calculator provides an estimate, **not an official course grade.**[^1]
+
 ## Course policies
 
 ### Duke Community Standard
@@ -360,3 +362,7 @@ University policy permits students to be absent from class to observe a religiou
 Assignment due dates are listed on the course schedule.
 
 For more important dates, see the full [Duke Academic Calendar](https://registrar.duke.edu/2026-2027-academic-calendar/).
+
+## Footnotes
+
+[^1]: If you notice a calculation error, please [open an issue on GitHub](https://github.com/sta199-f26/grade-calculator/issues).
