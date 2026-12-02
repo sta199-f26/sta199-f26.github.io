@@ -93,15 +93,6 @@ Go to [wooclap.com](https://app.wooclap.com/KLELKIE) and use the code KLELKIE.
 ``` downlit
 library(tidyverse)
 library(tidymodels)
-```
-
-    Warning: package 'dials' was built under R version 4.6.2
-
-    Warning: package 'parsnip' was built under R version 4.6.2
-
-    Warning: package 'yardstick' was built under R version 4.6.2
-
-``` downlit
 library(openintro)
 library(janitor)
 ```
