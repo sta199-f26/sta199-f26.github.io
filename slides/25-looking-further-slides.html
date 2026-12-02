@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-html/tabby.min.js"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-3419ea62b3ca2d77d3d547f86109e84e.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.10.18">
+
+  <meta name="author" content="Dr.&nbsp;Mine Çetinkaya-Rundel">
+  <meta name="dcterms.date" content="2025-12-02">
+  <title>STA 199CCL – Looking further</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/reveal.css">
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #767676;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #767676;  padding-left: 4px; }
+    div.sourceCode
+      { color: #545454; background-color: #fefefe; }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span { color: #545454; } /* Normal */
+    code span.al { color: #7928a1; } /* Alert */
+    code span.an { color: #696969; } /* Annotation */
+    code span.at { color: #a55a00; } /* Attribute */
+    code span.bn { color: #7928a1; } /* BaseN */
+    code span.bu { } /* BuiltIn */
+    code span.cf { color: #d91e18; } /* ControlFlow */
+    code span.ch { color: #008000; } /* Char */
+    code span.cn { color: #d91e18; } /* Constant */
+    code span.co { color: #696969; } /* Comment */
+    code span.cv { color: #696969; font-style: italic; } /* CommentVar */
+    code span.do { color: #696969; font-style: italic; } /* Documentation */
+    code span.dt { color: #7928a1; } /* DataType */
+    code span.dv { color: #7928a1; } /* DecVal */
+    code span.er { color: #7928a1; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #a55a00; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { } /* Import */
+    code span.in { color: #696969; } /* Information */
+    code span.kw { color: #d91e18; } /* Keyword */
+    code span.op { color: #00769e; } /* Operator */
+    code span.ot { color: #d91e18; } /* Other */
+    code span.pp { color: #7928a1; } /* Preprocessor */
+    code span.sc { color: #00769e; } /* SpecialChar */
+    code span.ss { color: #008000; } /* SpecialString */
+    code span.st { color: #008000; } /* String */
+    code span.va { color: #a55a00; } /* Variable */
+    code span.vs { color: #008000; } /* VerbatimString */
+    code span.wa { color: #696969; font-style: italic; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-3b10b6ec34c7aba22fd5177590698153.css">
+  <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+<meta property="og:title" content="Looking further – STA 199CCL">
+<meta property="og:description" content="Lecture 25">
+<meta property="og:site_name" content="STA 199CCL">
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" class="quarto-title-block center">
+  <h1 class="title">Looking further</h1>
+  <p class="subtitle">Lecture 25</p>
+
+<div class="quarto-title-authors">
+<div class="quarto-title-author">
+<div class="quarto-title-author-name">
+Dr.&nbsp;Mine Çetinkaya-Rundel
+</div>
+        <p class="quarto-title-affiliation">
+            Duke University <br> STA 199 - Fall 2026
+          </p>
+    </div>
+</div>
+
+  <p class="date">December 2, 2025</p>
+</section>
+<section>
+<section id="warm-up" class="title-slide slide level1 center">
+<h1>Warm-up</h1>
+
+</section>
+<section id="give-feedback" class="slide level2">
+<h2>Give feedback!</h2>
+<div class="columns">
+<div class="column xsmall" style="width:30%;">
+<p><strong>Give feedback!</strong></p>
+<ul>
+<li><p>Take 2 minutes to fill out the TA evaluation form – link in your email! Due Monday, December 8th.</p></li>
+<li><p>Nominate a TA for the StatSci TA of the Year award by sending an email to <a href="mailto:dus@stat.duke.edu" class="email">dus@stat.duke.edu</a> with a brief narrative for your nomination.</p></li>
+<li><p>Please also fill out the course evaluation (on DukeHub) as well, I’d love to your feedback!</p></li>
+</ul>
+</div><div class="column" style="width:70%;">
+<div class="xsmall">
+<table class="caption-top" style="width:100%;">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><img data-src="../ta/headshots/allison.png" width="80" alt="Headshot of Allison Yang"><br><span style="font-size: 0.6em;">Allison Yang</span></td>
+<td style="text-align: center;"><img data-src="../ta/headshots/anric.png" width="80" alt="Headshot of Anric Ngan"><br><span style="font-size: 0.6em;">Anric Ngan</span></td>
+<td style="text-align: center;"><img data-src="../ta/headshots/carl.png" width="80" alt="Headshot of Carl Emerson"><br><span style="font-size: 0.6em;">Carl Emerson</span></td>
+<td style="text-align: center;"><img data-src="../ta/headshots/chelsea.png" width="80" alt="Headshot of Chelsea Nguyen"><br><span style="font-size: 0.6em;">Chelsea Nguyen</span></td>
+<td style="text-align: center;"><img data-src="../ta/headshots/ethan.jpg" width="80" alt="Headshot of Ethan Cho"><br><span style="font-size: 0.6em;">Ethan Cho</span></td>
+<td style="text-align: center;"><img data-src="../ta/headshots/helen.png" width="80" alt="Headshot of Helen Chen"><br><span style="font-size: 0.6em;">Helen Chen</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><img data-src="../ta/headshots/hellen.png" width="80" alt="Headshot of Hellen Han"><br><span style="font-size: 0.6em;">Hellen Han</span></td>
+<td style="text-align: center;"><img data-src="../ta/headshots/hyunjin.png" width="80" alt="Headshot of Hyunjin Lee"><br><span style="font-size: 0.6em;">Hyunjin Lee</span></td>
+<td style="text-align: center;"><img data-src="../ta/headshots/josh.jpg" width="80" alt="Headshot of Josh Lim"><br><span style="font-size: 0.6em;">Josh Lim</span></td>
+<td style="text-align: center;"><img data-src="../ta/headshots/juan-pablo.png" width="80" alt="Headshot of Juan Pablo Lopez Escamilla"><br><span style="font-size: 0.6em;">Juan Pablo L. Escamilla</span></td>
+<td style="text-align: center;"><img data-src="../ta/headshots/kenna.png" width="80" alt="Headshot of Kenna Roberts"><br><span style="font-size: 0.6em;">Kenna Roberts</span></td>
+<td style="text-align: center;"><img data-src="../ta/headshots/max.png" width="80" alt="Headshot of Max Niu"><br><span style="font-size: 0.6em;">Max Niu</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><img data-src="../ta/headshots/oliver.jpeg" width="80" alt="Headshot of Oliver Gao"><br><span style="font-size: 0.6em;">Oliver Gao</span></td>
+<td style="text-align: center;"><img data-src="../ta/headshots/robbie.png" width="80" alt="Headshot of Robbie Hao"><br><span style="font-size: 0.6em;">Robbie Hao</span></td>
+<td style="text-align: center;"><img data-src="../ta/headshots/sophie.png" width="80" alt="Headshot of Sophie Schwartz"><br><span style="font-size: 0.6em;">Sophie Schwartz</span></td>
+<td style="text-align: center;"><img data-src="../ta/headshots/tally.png" width="80" alt="Headshot of Tally Coulter"><br><span style="font-size: 0.6em;">Tally Coulter</span></td>
+<td style="text-align: center;"><img data-src="../ta/headshots/yasmine.png" width="80" alt="Headshot of Yasmine Abdel-Rahman"><br><span style="font-size: 0.6em;">Yasmine Abdel-Rahman</span></td>
+<td style="text-align: center;"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div></div>
+</section>
+<section id="announcements" class="slide level2 xsmall">
+<h2>Announcements</h2>
+<ul>
+<li><p>HW 7: Due tonight</p></li>
+<li><p>Lecture recordings are <a href="https://duke.hosted.panopto.com/Panopto/Pages/Sessions/List.aspx?folderID=0a98c9f0-7711-4f02-85be-b4a400f5c41f">posted</a></p></li>
+<li><p>Final exam office hourse <a href="https://docs.google.com/spreadsheets/d/1ecv7aJCSpDThmbBXkY3AkkpNKSyu4ISAlDXSjZx-WQA/edit?gid=373242759#gid=373242759">posted</a></p></li>
+</ul>
+</section>
+<section id="awards" class="slide level2">
+<h2>Awards</h2>
+<ul>
+<li class="fragment"><p>Most likely to win in Vegas</p></li>
+<li class="fragment"><p>Best team name</p></li>
+</ul>
+</section></section>
+<section>
+<section id="from-last-time" class="title-slide slide level1 center">
+<h1>From last time</h1>
+
+</section>
+<section id="participate" class="slide level2 xsmall">
+<h2>Participate 📱💻</h2>
+<div class="columns">
+<div class="column" style="width:70%;">
+<div class="wooclap">
+<p>R reports a p-value of 0. What’s the best interpretation?</p>
+<div class="wooclap-choices">
+<ul>
+<li>It is impossible to observe a slope of 159 if <span class="math inline">\(\beta_1 = 0\)</span></li>
+<li>None of the 1000 shuffled slopes were as or more extreme than 159, so the p-value is very small (less than 1/1000)</li>
+<li>We have proven that <span class="math inline">\(\beta_1 \ne 0\)</span></li>
+<li>Something went wrong with the simulation</li>
+</ul>
+</div>
+</div>
+</div><div class="column" style="width:30%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/25/wooclap-qr.png" class="quarto-figure quarto-figure-center" alt="QR code for Wooclap" width="200"></p>
+</figure>
+</div>
+<p>Go to <a href="https://app.wooclap.com/KLELKIE">wooclap.com</a> and use the code KLELKIE.</p>
+</div></div>
+</section>
+<section id="participate-1" class="slide level2 xsmall">
+<h2>Participate 📱💻</h2>
+<div class="columns">
+<div class="column" style="width:70%;">
+<div class="wooclap">
+<p>Which conclusion is best supported by this hypothesis test?</p>
+<div class="wooclap-choices">
+<ul>
+<li>Reject <span class="math inline">\(H_0\)</span>: the data provide convincing evidence of a linear relationship between area and price for houses in Duke Forest</li>
+<li>Reject <span class="math inline">\(H_0\)</span>: we’ve shown that <span class="math inline">\(\beta_1 = 159\)</span></li>
+<li>Reject <span class="math inline">\(H_0\)</span>: larger area causes houses in Duke Forest to be more expensive</li>
+<li>Fail to reject <span class="math inline">\(H_0\)</span>: the p-value is 0, which is less than any reasonable cutoff</li>
+</ul>
+</div>
+</div>
+</div><div class="column" style="width:30%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/25/wooclap-qr.png" class="quarto-figure quarto-figure-center" alt="QR code for Wooclap" width="200"></p>
+</figure>
+</div>
+<p>Go to <a href="https://app.wooclap.com/KLELKIE">wooclap.com</a> and use the code KLELKIE.</p>
+</div></div>
+</section>
+<section id="participate-2" class="slide level2 xsmall">
+<h2>Participate 📱💻</h2>
+<div class="columns">
+<div class="column" style="width:70%;">
+<div class="wooclap">
+<p>In Example 1 (screen time and sleep), the p-value was about 0.23, so we fail to reject <span class="math inline">\(H_0\)</span>. What does that mean?</p>
+<div class="wooclap-choices">
+<ul>
+<li>There is no relationship between screen time and sleep</li>
+<li>These data don’t provide convincing evidence of a relationship between screen time and sleep</li>
+<li>Screen time has no effect on sleep</li>
+<li>We’ve proven <span class="math inline">\(H_0\)</span> is true</li>
+</ul>
+</div>
+</div>
+</div><div class="column" style="width:30%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/25/wooclap-qr.png" class="quarto-figure quarto-figure-center" alt="QR code for Wooclap" width="200"></p>
+</figure>
+</div>
+<p>Go to <a href="https://app.wooclap.com/KLELKIE">wooclap.com</a> and use the code KLELKIE.</p>
+</div></div>
+</section></section>
+<section>
+<section id="decision-making-with-hypothesis-tests" class="title-slide slide level1 center">
+<h1>Decision making with hypothesis tests</h1>
+
+</section>
+<section id="setup" class="slide level2">
+<h2>Setup</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-2"><a aria-label="2"></a><span class="fu">library</span>(tidymodels)</span>
+<span id="cb1-3"><a aria-label="3"></a><span class="fu">library</span>(openintro)</span>
+<span id="cb1-4"><a aria-label="4"></a><span class="fu">library</span>(janitor)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="sex-discrimination-in-hiring" class="slide level2 smaller">
+<h2>Sex discrimination in hiring</h2>
+<ul>
+<li><p>A study investigating sex discrimination in the 1970s was set in the context of personnel decisions within a bank. The research question we hope to answer is, “Are individuals who identify as female discriminated against in promotion decisions made by their managers who identify as male?”</p></li>
+<li><p>This study considered sex roles, and only allowed for options of “male” and “female”. The identities being considered are not gender identities and the study allowed only for a binary classification of sex.</p></li>
+</ul>
+
+<aside><div>
+<p>Rosen, B., and T. H. Jerdee. 1974. “Influence of Sex Role Stereotypes on Personnel Decisions.” Journal of Applied Psychology 59 (1): 9. <a href="https://doi.org/doi.org/10.1037/h0035834" class="uri">https://doi.org/doi.org/10.1037/h0035834</a>.</p>
+</div></aside></section>
+<section id="study-design" class="slide level2 smaller">
+<h2>Study design</h2>
+<ul>
+<li><p>Participants: 48 bank supervisors who identified as male, attending a management institute at the University of North Carolina in 1972</p></li>
+<li><p>Task: Assume the role of the personnel director of a bank and judge whether a candidate should be promoted to a branch manager position based on personnel files they were randomly assigned</p></li>
+<li><p>Personnel files: Identical except that half of them indicated the candidate identified as male and the other half indicated the candidate identified as female</p></li>
+<li><p>Variables: <code>sex</code> (male or female), <code>decision</code> (promoted or not promoted)</p></li>
+</ul>
+</section>
+<section id="participate-3" class="slide level2 xsmall">
+<h2>Participate 📱💻</h2>
+<div class="columns">
+<div class="column" style="width:70%;">
+<div class="wooclap">
+<p>Which of the following is the correct null hypothesis for this study?</p>
+<div class="wooclap-choices">
+<ul>
+<li>Sex and promotion decision are independent</li>
+<li>Sex and promotion decision are dependent</li>
+<li>Males are more likely to be promoted</li>
+<li>Females are more likely to be promoted</li>
+<li>Males and females are equally likely to be promoted</li>
+</ul>
+</div>
+</div>
+</div><div class="column" style="width:30%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/25/wooclap-qr.png" class="quarto-figure quarto-figure-center" alt="QR code for Wooclap" width="200"></p>
+</figure>
+</div>
+<p>Go to <a href="https://app.wooclap.com/KLELKIE">wooclap.com</a> and use the code KLELKIE.</p>
+</div></div>
+</section>
+<section id="participate-4" class="slide level2 xsmall">
+<h2>Participate 📱💻</h2>
+<div class="columns">
+<div class="column" style="width:70%;">
+<div class="wooclap">
+<p>Which of the following is the correct alternative hypothesis for this study?</p>
+<div class="wooclap-choices">
+<ul>
+<li>Males are more likely to be promoted</li>
+<li>Females are more likely to be promoted</li>
+<li>Males and females are equally likely to be promoted</li>
+<li>Males and females are not equally likely to be promoted</li>
+</ul>
+</div>
+</div>
+</div><div class="column" style="width:30%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/25/wooclap-qr.png" class="quarto-figure quarto-figure-center" alt="QR code for Wooclap" width="200"></p>
+</figure>
+</div>
+<p>Go to <a href="https://app.wooclap.com/KLELKIE">wooclap.com</a> and use the code KLELKIE.</p>
+</div></div>
+</section>
+<section id="hypotheses" class="slide level2 smaller">
+<h2>Hypotheses</h2>
+<p>p = Proportion of candidates promoted</p>
+<p><br></p>
+<div class="fragment">
+<div class="fragment">
+<p><strong>Null hypothesis:</strong> Sex and promotion decision are independent, i.e., males and females are equally likely to be promoted.</p>
+<p><span class="math display">\[ p_{Male} = p_{Female} \]</span></p>
+</div>
+<div class="fragment">
+<p><strong>Alternative hypothesis:</strong> Sex and promotion decision are dependent, i.e., males and females are not equally likely to be promoted.</p>
+<p><span class="math display">\[ p_{Male} \ne p_{Female} \]</span></p>
+</div>
+</div>
+</section>
+<section id="data" class="slide level2">
+<h2>Data</h2>
+<div class="columns">
+<div class="column" style="width:75%;">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a>sex_discrimination <span class="sc">|&gt;</span></span>
+<span id="cb2-2"><a aria-label="2"></a>  <span class="fu">count</span>(decision, sex) <span class="sc">|&gt;</span></span>
+<span id="cb2-3"><a aria-label="3"></a>  <span class="fu">pivot_wider</span>(</span>
+<span id="cb2-4"><a aria-label="4"></a>    <span class="at">names_from =</span> decision,</span>
+<span id="cb2-5"><a aria-label="5"></a>    <span class="at">values_from =</span> n</span>
+<span id="cb2-6"><a aria-label="6"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb2-7"><a aria-label="7"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb2-8"><a aria-label="8"></a>    <span class="at">total =</span> promoted <span class="sc">+</span> <span class="st">`</span><span class="at">not promoted</span><span class="st">`</span>,</span>
+<span id="cb2-9"><a aria-label="9"></a>    <span class="at">p_prmtd =</span> promoted <span class="sc">/</span> total</span>
+<span id="cb2-10"><a aria-label="10"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 5
+  sex    promoted `not promoted` total p_prmtd
+  &lt;fct&gt;     &lt;int&gt;          &lt;int&gt; &lt;int&gt;   &lt;dbl&gt;
+1 male         21              3    24   0.875
+2 female       14             10    24   0.583</code></pre>
+</div>
+</div>
+</div><div class="column fragment small" style="width:25%;">
+<p><br><br><br><br><br></p>
+<p>Observed difference in promotion rates</p>
+<p>(male - female)</p>
+<p>= 0.875 - 0.583</p>
+<p>= 0.292</p>
+</div></div>
+</section>
+<section id="simulating-under-the-null" class="slide level2">
+<h2>Simulating under the null</h2>
+
+<img data-src="25-looking-further_files/figure-revealjs/shuffle-diagram-1.png" style="width:100.0%" alt="Diagram of one randomization shuffle. Left: the observed data, 24 male files and 24 female files, each promoted (red) or not promoted (white); observed difference in promotion rates is 0.292. Right: the 48 files are shuffled, split into two groups of 24 labeled male and female, and sorted within group; the shuffled difference is shown in the header." class="r-stretch"></section>
+<section id="observed" class="slide level2">
+<h2>Observed</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a>obs_diff <span class="ot">&lt;-</span> sex_discrimination <span class="sc">|&gt;</span></span>
+<span id="cb4-2"><a aria-label="2"></a>  <span class="fu">specify</span>(decision <span class="sc">~</span> sex, <span class="at">success =</span> <span class="st">"promoted"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb4-3"><a aria-label="3"></a>  <span class="fu">calculate</span>(</span>
+<span id="cb4-4"><a aria-label="4"></a>    <span class="at">stat =</span> <span class="st">"diff in props"</span>,</span>
+<span id="cb4-5"><a aria-label="5"></a>    <span class="at">success =</span> <span class="st">"promoted"</span>,</span>
+<span id="cb4-6"><a aria-label="6"></a>    <span class="at">order =</span> <span class="fu">c</span>(<span class="st">"male"</span>, <span class="st">"female"</span>)</span>
+<span id="cb4-7"><a aria-label="7"></a>  )</span>
+<span id="cb4-8"><a aria-label="8"></a></span>
+<span id="cb4-9"><a aria-label="9"></a>obs_diff</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Response: decision (factor)
+Explanatory: sex (factor)
+# A tibble: 1 × 1
+   stat
+  &lt;dbl&gt;
+1 0.292</code></pre>
+</div>
+</div>
+</section>
+<section id="null-distribution" class="slide level2 smaller">
+<h2>Null distribution</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">199</span>)</span>
+<span id="cb6-2"><a aria-label="2"></a>null_dist <span class="ot">&lt;-</span> sex_discrimination <span class="sc">|&gt;</span></span>
+<span id="cb6-3"><a aria-label="3"></a>  <span class="fu">specify</span>(decision <span class="sc">~</span> sex, <span class="at">success =</span> <span class="st">"promoted"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb6-4"><a aria-label="4"></a>  <span class="fu">hypothesize</span>(<span class="at">null =</span> <span class="st">"independence"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb6-5"><a aria-label="5"></a>  <span class="fu">generate</span>(<span class="at">reps =</span> <span class="dv">10000</span>, <span class="at">type =</span> <span class="st">"permute"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb6-6"><a aria-label="6"></a>  <span class="fu">calculate</span>(</span>
+<span id="cb6-7"><a aria-label="7"></a>    <span class="at">stat =</span> <span class="st">"diff in props"</span>,</span>
+<span id="cb6-8"><a aria-label="8"></a>    <span class="at">success =</span> <span class="st">"promoted"</span>,</span>
+<span id="cb6-9"><a aria-label="9"></a>    <span class="at">order =</span> <span class="fu">c</span>(<span class="st">"male"</span>, <span class="st">"female"</span>)</span>
+<span id="cb6-10"><a aria-label="10"></a>  )</span>
+<span id="cb6-11"><a aria-label="11"></a></span>
+<span id="cb6-12"><a aria-label="12"></a>null_dist</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Response: decision (factor)
+Explanatory: sex (factor)
+Null Hypothesis: indepe...
+# A tibble: 10,000 × 2
+   replicate    stat
+       &lt;int&gt;   &lt;dbl&gt;
+ 1         1 -0.208 
+ 2         2  0.125 
+ 3         3 -0.0417
+ 4         4 -0.0417
+ 5         5  0.125 
+ 6         6 -0.125 
+ 7         7 -0.0417
+ 8         8 -0.0417
+ 9         9 -0.0417
+10        10 -0.0417
+# ℹ 9,990 more rows</code></pre>
+</div>
+</div>
+</section>
+<section id="visualizing-the-null-distribution" class="slide level2">
+<h2>Visualizing the null distribution</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a><span class="fu">visualize</span>(null_dist)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+
+</div>
+<img data-src="25-looking-further_files/figure-revealjs/unnamed-chunk-4-1.png" width="960" class="r-stretch"></section>
+<section id="visualizing-the-p-value" class="slide level2">
+<h2>Visualizing the p-value</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a><span class="fu">visualize</span>(null_dist) <span class="sc">+</span></span>
+<span id="cb9-2"><a aria-label="2"></a>  <span class="fu">shade_p_value</span>(<span class="at">obs_stat =</span> obs_diff, <span class="at">direction =</span> <span class="st">"two-sided"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+
+</div>
+<img data-src="25-looking-further_files/figure-revealjs/unnamed-chunk-5-1.png" width="960" class="r-stretch"></section>
+<section id="calculating-the-p-value" class="slide level2">
+<h2>Calculating the p-value</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a aria-label="1"></a><span class="fu">get_p_value</span>(</span>
+<span id="cb10-2"><a aria-label="2"></a>  null_dist,</span>
+<span id="cb10-3"><a aria-label="3"></a>  <span class="at">obs_stat =</span> obs_diff,</span>
+<span id="cb10-4"><a aria-label="4"></a>  <span class="at">direction =</span> <span class="st">"two-sided"</span></span>
+<span id="cb10-5"><a aria-label="5"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 1
+  p_value
+    &lt;dbl&gt;
+1   0.044</code></pre>
+</div>
+</div>
+</section>
+<section id="conclusion" class="slide level2">
+<h2>Conclusion</h2>
+<p>With a p-value smaller than 0.05, we reject the null hypothesis and conclude that the data provide convincing evidence of a discernible difference between the male and female promotion rate, i.e., sex discrimination in promotion decisions.</p>
+</section></section>
+<section>
+<section id="decision-making-the-bayesian-way" class="title-slide slide level1 center">
+<h1>Decision making, the Bayesian way</h1>
+
+</section>
+<section id="whats-the-chance-of-winning" class="slide level2 xsmall">
+<h2>What’s the chance of winning?</h2>
+<div class="columns">
+<div class="column" style="width:70%;">
+<div class="wooclap">
+<p>What is the probability of getting an outcome <span class="math inline">\(\ge\)</span> 4 when rolling a 6-sided die? What is the probability when rolling a 12-sided die?</p>
+<div class="wooclap-choices">
+<ul>
+<li>6-sided: <span class="math inline">\(\frac{3}{4}\)</span>, 12-sided: <span class="math inline">\(\frac{1}{2}\)</span></li>
+<li>6-sided: <span class="math inline">\(\frac{1}{3}\)</span>, 12-sided: <span class="math inline">\(\frac{2}{3}\)</span></li>
+<li>6-sided: <span class="math inline">\(\frac{1}{2}\)</span>, 12-sided: <span class="math inline">\(\frac{3}{4}\)</span></li>
+<li>6-sided: <span class="math inline">\(\frac{2}{3}\)</span>, 12-sided: <span class="math inline">\(\frac{1}{3}\)</span></li>
+</ul>
+</div>
+</div>
+</div><div class="column" style="width:30%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/25/wooclap-qr.png" class="quarto-figure quarto-figure-center" alt="QR code for Wooclap" width="200"></p>
+</figure>
+</div>
+<p>Go to <a href="https://app.wooclap.com/KLELKIE">wooclap.com</a> and use the code KLELKIE.</p>
+</div></div>
+</section>
+<section id="which-die-is-the-good-die" class="slide level2 smaller">
+<h2>Which die is the good die?</h2>
+<div class="question">
+<p>You’re playing a game where you win if the die roll is <span class="math inline">\(\ge\)</span> 4. If you could get your pick, which die would you prefer to play this game with?</p>
+</div>
+<ul>
+<li>6-sided</li>
+<li>12-sided</li>
+</ul>
+</section>
+<section id="interpretation-of-probability" class="slide level2 smaller">
+<h2>Interpretation of probability</h2>
+<ul>
+<li>Frequentist interpretation:
+<ul>
+<li>The probability of an outcome is the proportion of times the outcome would occur if we observed the <strong>random process</strong> an infinite number of times.</li>
+<li>Single main stream school until recently.</li>
+<li>What we’ve been using so far in this course.</li>
+</ul></li>
+<li>Bayesian interpretation:
+<ul>
+<li>A Bayesian interprets probability as a subjective degree of belief: For the same event, two separate people could have differing probabilities.</li>
+<li>Largely popularized by revolutionary advance in computational technology and methods during the last twenty years.</li>
+</ul></li>
+</ul>
+</section>
+<section id="set-up" class="slide level2 xsmall">
+<h2>Set up</h2>
+<ul>
+<li><p>I have two dice: one 6-sided, the other 12-sided.</p></li>
+<li><p>We’re going to play a game where I’m going to call them die A and die B, and you won’t know which one is which.</p></li>
+<li><p>You pick die A or B, I roll it, and I tell you if you win or not, where winning is getting a number <span class="math inline">\(\ge\)</span> 4. If you win, you get a piece of candy. If you lose, I get to keep the candy.</p></li>
+<li><p>We’ll play this multiple times with different contestants.</p></li>
+<li><p>I will not swap die A and B at any point.</p></li>
+<li><p>We’ll record which die each contestant picks and whether they won or lost.</p></li>
+<li><p>The ultimate goal is to come to a class consensus about whether A or B is the good die.</p></li>
+<li><p>You get to pick how long you want to keep playing, but remember, each time you guess wrong, you lose a piece of candy (so there is a cost associated with too many tries). If you make the wrong decision, you lose all the candy.</p></li>
+</ul>
+</section>
+<section id="hypotheses-and-decisions" class="slide level2 smaller">
+<h2>Hypotheses and decisions</h2>
+
+<img data-src="images/25/hypotheses-decisions.png" class="r-stretch"><p><strong>Sampling isn’t free!</strong></p>
+<p>At each trial you risk losing pieces of candy if you lose (the die comes up <span class="math inline">\(&lt;\)</span> 4). Too many trials means you won’t have much candy left. And if we spend too much class time and we may not get through all the material.</p>
+</section>
+<section id="initial-guess" class="slide level2 xsmall">
+<h2>Initial guess</h2>
+<div class="columns">
+<div class="column" style="width:70%;">
+<div class="wooclap">
+<p>You have no idea if I have chosen A to be the good die (12-sided) or bad die (6-sided). Then, before we collect any data, what is your best guess for A is the good die and B is the bad die?</p>
+<div class="wooclap-choices">
+<ul>
+<li>P(A good, B bad) = 0.33; P(A bad, B good) = 0.67</li>
+<li>P(A good, B bad) = 0.50; P(A bad, B good) = 0.50</li>
+<li>P(A good, B bad) = 0; P(A bad, B good) = 1</li>
+<li>P(A good, B bad) = 0.25; P(A bad, B good) = 0.75</li>
+</ul>
+</div>
+</div>
+</div><div class="column" style="width:30%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/25/wooclap-qr.png" class="quarto-figure quarto-figure-center" alt="QR code for Wooclap" width="200"></p>
+</figure>
+</div>
+<p>Go to <a href="https://app.wooclap.com/KLELKIE">wooclap.com</a> and use the code KLELKIE.</p>
+</div></div>
+</section>
+<section id="prior-probabilities" class="slide level2 smaller">
+<h2>Prior probabilities</h2>
+<ul>
+<li><p>These are your <strong>prior probabilities</strong> for the two competing claims (hypotheses):</p>
+<ul>
+<li><span class="math inline">\(H_1\)</span>: A good, B bad</li>
+<li><span class="math inline">\(H_2\)</span>: A bad, B good</li>
+</ul></li>
+<li><p>That is, these probabilities represent what you believe before seeing any data.</p></li>
+<li><p>You could have conceivably made up these probabilities, but instead you have chosen to make an educated guess.</p></li>
+</ul>
+</section>
+<section id="results" class="slide level2">
+<h2>Results</h2>
+
+<img data-src="images/25/data.png" class="r-stretch"></section>
+<section id="decision-making" class="slide level2 smaller">
+<h2>Decision making</h2>
+<div class="question">
+<p>What is your decision?</p>
+</div>
+<p><br></p>
+<div class="question">
+<p>How did you make this decision?</p>
+</div>
+</section>
+<section id="probability-tree---roll-1" class="slide level2 smaller">
+<h2>Probability tree - roll 1</h2>
+<div class="question">
+<p>What is the probability, based on the outcome of the {first} roll, that A is the good die (and B is the bad die)?</p>
+</div>
+</section>
+<section id="probability-tree---roll-1-1" class="slide level2 smaller">
+<h2>Probability tree - roll 1</h2>
+<p><strong>Scenario 1: A, won</strong></p>
+<div class="columns">
+<div class="column" style="width:60%;">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="25-looking-further_files/figure-revealjs/tree-roll-1-win-1.png" style="width:100.0%" alt="Probability tree for the first roll. Prior: A good (12-sided) 0.50, A bad (6-sided) 0.50. If A is good, P(win) = 0.75 and P(lose) = 0.25; if A is bad, P(win) = 0.50 and P(lose) = 0.50. The two win branches are highlighted, with joint probabilities 0.375 and 0.250."></p>
+</figure>
+</div>
+</div>
+</div>
+</div><div class="column" style="width:40%;">
+<p><br></p>
+<p>Contestant picked A and <strong>won</strong>.</p>
+<p><span class="math display">\[
+\begin{aligned}
+&amp;P(\text{A good} \mid \text{win}) \\
+&amp;= \frac{P(\text{A good and win})}{P(\text{win})} \\
+&amp;= \frac{0.375}{0.375 + 0.250} \\
+&amp;= 0.6
+\end{aligned}
+\]</span></p>
+<div class="fragment">
+<p>Winning with A makes us <em>more</em> confident that A is the good die: 0.5 <span class="math inline">\(\rightarrow\)</span> 0.6.</p>
+</div>
+</div></div>
+</section>
+<section id="probability-tree---roll-1-2" class="slide level2 smaller">
+<h2>Probability tree - roll 1</h2>
+<p><strong>Scenario 2: A, lost</strong></p>
+<div class="columns">
+<div class="column" style="width:60%;">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="25-looking-further_files/figure-revealjs/tree-roll-1-lose-1.png" style="width:100.0%" alt="Probability tree for the first roll. Prior: A good (12-sided) 0.50, A bad (6-sided) 0.50. If A is good, P(win) = 0.75 and P(lose) = 0.25; if A is bad, P(win) = 0.50 and P(lose) = 0.50. The two lose branches are highlighted, with joint probabilities 0.125 and 0.250."></p>
+</figure>
+</div>
+</div>
+</div>
+</div><div class="column" style="width:40%;">
+<p><br></p>
+<p>Contestant picked A and <strong>lost</strong>.</p>
+<p><span class="math display">\[
+\begin{aligned}
+&amp;P(\text{A good} \mid \text{lose}) \\
+&amp;= \frac{P(\text{A good and lose})}{P(\text{lose})} \\
+&amp;= \frac{0.125}{0.125 + 0.250} \\
+&amp;\approx 0.333
+\end{aligned}
+\]</span></p>
+<div class="fragment">
+<p>Losing with A makes us <em>less</em> confident that A is the good die: 0.5 <span class="math inline">\(\rightarrow\)</span> 0.333.</p>
+</div>
+</div></div>
+</section>
+<section id="probability-tree---roll-1-3" class="slide level2 smaller">
+<h2>Probability tree - roll 1</h2>
+<p><strong>Scenario 3: B, won</strong></p>
+<div class="columns">
+<div class="column" style="width:60%;">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="25-looking-further_files/figure-revealjs/tree-roll-1-b-win-1.png" style="width:100.0%" alt="Probability tree for the first roll with die B. Prior: A good and B bad 0.50, A bad and B good 0.50. If A is good, B is 6-sided, so P(win) = 0.50 and P(lose) = 0.50; if A is bad, B is 12-sided, so P(win) = 0.75 and P(lose) = 0.25. The two win branches are highlighted, with joint probabilities 0.250 and 0.375."></p>
+</figure>
+</div>
+</div>
+</div>
+</div><div class="column" style="width:40%;">
+<p><br></p>
+<p>Contestant picked B and <strong>won</strong>.</p>
+<p><span class="math display">\[
+\begin{aligned}
+&amp;P(\text{A good} \mid \text{win}) \\
+&amp;= \frac{P(\text{A good and win})}{P(\text{win})} \\
+&amp;= \frac{0.250}{0.250 + 0.375} \\
+&amp;= 0.4
+\end{aligned}
+\]</span></p>
+<div class="fragment">
+<p>Winning with B makes us <em>less</em> confident that A is the good die: 0.5 <span class="math inline">\(\rightarrow\)</span> 0.4.</p>
+</div>
+</div></div>
+</section>
+<section id="probability-tree---roll-1-4" class="slide level2 smaller">
+<h2>Probability tree - roll 1</h2>
+<p><strong>Scenario 4: B, lost</strong></p>
+<div class="columns">
+<div class="column" style="width:60%;">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="25-looking-further_files/figure-revealjs/tree-roll-1-b-lose-1.png" style="width:100.0%" alt="Probability tree for the first roll with die B. Prior: A good and B bad 0.50, A bad and B good 0.50. If A is good, B is 6-sided, so P(win) = 0.50 and P(lose) = 0.50; if A is bad, B is 12-sided, so P(win) = 0.75 and P(lose) = 0.25. The two lose branches are highlighted, with joint probabilities 0.250 and 0.125."></p>
+</figure>
+</div>
+</div>
+</div>
+</div><div class="column" style="width:40%;">
+<p><br></p>
+<p>Contestant picked B and <strong>lost</strong>.</p>
+<p><span class="math display">\[
+\begin{aligned}
+&amp;P(\text{A good} \mid \text{lose}) \\
+&amp;= \frac{P(\text{A good and lose})}{P(\text{lose})} \\
+&amp;= \frac{0.250}{0.250 + 0.125} \\
+&amp;\approx 0.667
+\end{aligned}
+\]</span></p>
+<div class="fragment">
+<p>Losing with B makes us <em>more</em> confident that A is the good die: 0.5 <span class="math inline">\(\rightarrow\)</span> 0.667.</p>
+</div>
+</div></div>
+</section>
+<section id="posterior-probability" class="slide level2 xsmall">
+<h2>Posterior probability</h2>
+<ul>
+<li>The probability</li>
+</ul>
+<p><span class="math display">\[
+{P(A~is~good~|~outcome~of~1^{st}~roll)}
+\]</span></p>
+<p>is also called the <strong>posterior probability</strong>.</p>
+<ul>
+<li><p>Posterior probability is generally defined as P(hypothesis <span class="math inline">\(|\)</span> data). It tells us the probability of a hypothesis we set forth, given the data we just observed. It depends on both the prior probability we set and the observed data.</p></li>
+<li><p>This is different than a p-value (a Frequentist concept) which is roughly P(data <span class="math inline">\(|\)</span> hypothesis).</p></li>
+<li><p>In the next iteration (roll) we get to take advantage of what we learned from the data.</p></li>
+<li><p>In other words, we update our prior with our posterior.</p></li>
+</ul>
+</section>
+<section id="recap-bayesian-inference" class="slide level2 smaller">
+<h2>Recap: Bayesian inference</h2>
+<ul>
+<li><p>Take advantage of prior information, like a previously published study or a physical model.</p></li>
+<li><p>Naturally integrate data as you collect it, and update your priors.</p></li>
+<li><p>Avoid the counter-intuitive Frequentist definition of a p-value as the P(observed or more extreme outcome <span class="math inline">\(|\)</span> <span class="math inline">\(H_0\)</span> is true). Instead base decisions on the posterior probability, P(hypothesis is true <span class="math inline">\(|\)</span> observed data).</p></li>
+<li><p><strong>Watch out!</strong> A good prior helps, a bad prior hurts, but the prior matters less the more data you have.</p></li>
+<li><p>More advanced Bayesian techniques offer flexibility not present in Frequentist models.</p></li>
+</ul>
+</section></section>
+<section>
+<section id="and-finally" class="title-slide slide level1 center">
+<h1>And finally…</h1>
+
+</section>
+<section id="thank-you" class="slide level2">
+<h2>Thank you!</h2>
+
+
+
+<img data-src="images/25/thank-you.png" class="r-stretch"></section></section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<p><img src="../images/logo.png" class="slide-logo"></p>
+<div class="footer footer-default">
+<p><a href="https://sta199-f26.github.io/">🔗 sta199-f26.github.io</a></p>
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="../site_libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="../site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="../site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="../site_libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="../site_libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="../site_libs/revealjs/plugin/search/search.js"></script>
+  <script src="../site_libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="../site_libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': false,
+'pdfSeparateFragments': true,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'fade',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1050,
+
+        height: 700,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 0.1,
+
+        math: {
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    
+    <script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
+    </script>
+
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp("https:\/\/sta199-f26\.github\.io\/");
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+            }
+          }
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>
