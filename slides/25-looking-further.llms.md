@@ -33,6 +33,8 @@ December 2, 2025
 
 - HW 7: Due tonight
 
+- My office hours today – Kenna will be subbing for me 3:30-5 pm in Old Chem 203B
+
 - Lecture recordings are [posted](https://duke.hosted.panopto.com/Panopto/Pages/Sessions/List.aspx?folderID=0a98c9f0-7711-4f02-85be-b4a400f5c41f)
 
 - Final exam office hourse [posted](https://docs.google.com/spreadsheets/d/1ecv7aJCSpDThmbBXkY3AkkpNKSyu4ISAlDXSjZx-WQA/edit?gid=373242759#gid=373242759)
@@ -91,6 +93,15 @@ Go to [wooclap.com](https://app.wooclap.com/KLELKIE) and use the code KLELKIE.
 ``` downlit
 library(tidyverse)
 library(tidymodels)
+```
+
+    Warning: package 'dials' was built under R version 4.6.2
+
+    Warning: package 'parsnip' was built under R version 4.6.2
+
+    Warning: package 'yardstick' was built under R version 4.6.2
+
+``` downlit
 library(openintro)
 library(janitor)
 ```
