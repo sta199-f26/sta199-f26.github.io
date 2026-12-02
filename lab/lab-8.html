@@ -576,15 +576,11 @@ window.Quarto = {
   <li>
 <a href="#questions" id="toc-questions" class="nav-link" data-scroll-target="#questions">Questions</a>
   <ul class="collapse">
-<li><a href="#question-1---data" id="toc-question-1---data" class="nav-link" data-scroll-target="#question-1---data">Question 1 - Data</a></li>
-  <li><a href="#question-2---visualize" id="toc-question-2---visualize" class="nav-link" data-scroll-target="#question-2---visualize">Question 2 - Visualize</a></li>
-  <li><a href="#question-3---model" id="toc-question-3---model" class="nav-link" data-scroll-target="#question-3---model">Question 3 - Model</a></li>
-  <li><a href="#question-4---hypotheses" id="toc-question-4---hypotheses" class="nav-link" data-scroll-target="#question-4---hypotheses">Question 4 - Hypotheses</a></li>
-  <li><a href="#question-5---simulate-null-distribution" id="toc-question-5---simulate-null-distribution" class="nav-link" data-scroll-target="#question-5---simulate-null-distribution">Question 5 - Simulate null distribution</a></li>
-  <li><a href="#question-6---visualize-null-distribution" id="toc-question-6---visualize-null-distribution" class="nav-link" data-scroll-target="#question-6---visualize-null-distribution">Question 6 - Visualize null distribution</a></li>
-  <li><a href="#question-7---p-value" id="toc-question-7---p-value" class="nav-link" data-scroll-target="#question-7---p-value">Question 7 - p-value</a></li>
-  <li><a href="#question-8---make-a-decision" id="toc-question-8---make-a-decision" class="nav-link" data-scroll-target="#question-8---make-a-decision">Question 8 - Make a decision</a></li>
-  <li><a href="#question-9---peeking-at-the-population" id="toc-question-9---peeking-at-the-population" class="nav-link" data-scroll-target="#question-9---peeking-at-the-population">Question 9 - Peeking at the population</a></li>
+<li><a href="#question-1" id="toc-question-1" class="nav-link" data-scroll-target="#question-1">Question 1</a></li>
+  <li><a href="#question-2" id="toc-question-2" class="nav-link" data-scroll-target="#question-2">Question 2</a></li>
+  <li><a href="#question-3" id="toc-question-3" class="nav-link" data-scroll-target="#question-3">Question 3</a></li>
+  <li><a href="#question-4" id="toc-question-4" class="nav-link" data-scroll-target="#question-4">Question 4</a></li>
+  <li><a href="#question-5" id="toc-question-5" class="nav-link" data-scroll-target="#question-5">Question 5</a></li>
   </ul>
 </li>
   <li>
@@ -666,33 +662,40 @@ Click to expand if you need a refresher on assignment guidelines.
 <li>
 <code>dep_delay</code>: Departure delay, in minutes (negative values indicate early departures)</li>
 </ul></section><section id="questions" class="level1"><h1>Questions</h1>
-<section id="question-1---data" class="level2"><h2 class="anchored" data-anchor-id="question-1---data">Question 1 - Data</h2>
-<p>Load the data and store it as <code>rdu_flights_sample</code>.</p>
+<section id="question-1" class="level2"><h2 class="anchored" data-anchor-id="question-1">Question 1</h2>
+<p><strong>Data + Visualize:</strong></p>
 <ol type="a">
+<li>Load the data and store it as <code>rdu_flights_sample</code>.</li>
 <li>How many rows does the dataset have, and what does each row represent?</li>
 <li>What is the population these data were sampled from?</li>
-</ol></section><section id="question-2---visualize" class="level2"><h2 class="anchored" data-anchor-id="question-2---visualize">Question 2 - Visualize</h2>
-<p>Visualize the relationship between <code>distance</code> and <code>dep_delay</code> using a scatter plot. Also add a regression line to the scatter plot. Do not show the standard error ribbon around the regression line.</p>
-<p>Describe the relationship between the two variables. Based on the plot alone, do you think there is a relationship between distance and departure delay in the population? Why or why not?</p>
-</section><section id="question-3---model" class="level2"><h2 class="anchored" data-anchor-id="question-3---model">Question 3 - Model</h2>
-<p>Fit a model predicting <code>dep_delay</code> from <code>distance</code> using the sample data, and store the result as <code>observed_fit</code>. Use <strong>infer</strong> functions (<code>specify()</code> and <code>fit()</code>) to do so. Display the result.</p>
-<p>Interpret the slope in the context of the data.</p>
-</section><section id="question-4---hypotheses" class="level2"><h2 class="anchored" data-anchor-id="question-4---hypotheses">Question 4 - Hypotheses</h2>
-<p>State the null and alternative hypotheses for testing whether there is a relationship between distance and departure delay for flights out of RDU in 2024. Write the hypotheses both in words and in symbols.</p>
-</section><section id="question-5---simulate-null-distribution" class="level2"><h2 class="anchored" data-anchor-id="question-5---simulate-null-distribution">Question 5 - Simulate null distribution</h2>
-<p>Simulate the null distribution of the slope using 1000 permutations, and store the result as <code>null_dist</code>. Set a seed before you simulate so that your results are reproducible.</p>
-<p>Build the pipeline step by step: <code>specify()</code>, then <code>hypothesize()</code>, then <code>generate()</code>, then <code>fit()</code>. Then, answer the following questions:</p>
+<li>Visualize the relationship between <code>distance</code> and <code>dep_delay</code> using a scatter plot. Also add a regression line to the scatter plot. Do not show the standard error ribbon around the regression line.</li>
+<li>Describe the relationship between the two variables. Based on the plot alone, do you think there is a relationship between distance and departure delay in the population? Why or why not?</li>
+</ol></section><section id="question-2" class="level2"><h2 class="anchored" data-anchor-id="question-2">Question 2</h2>
+<p><strong>Model:</strong></p>
 <ol type="a">
+<li>Fit a model predicting <code>dep_delay</code> from <code>distance</code> using the sample data, and store the result as <code>observed_fit</code>. Use <strong>infer</strong> functions (<code>specify()</code> and <code>fit()</code>) to do so. Display the result.</li>
+<li>Interpret the slope in the context of the data.</li>
+</ol></section><section id="question-3" class="level2"><h2 class="anchored" data-anchor-id="question-3">Question 3</h2>
+<p><strong>Hypothesis testing:</strong></p>
+<ol type="a">
+<li><p>Set hypotheses: State the null and alternative hypotheses for testing whether there is a relationship between distance and departure delay for flights out of RDU in 2024. Write the hypotheses in words or in symbols.</p></li>
+<li>
+<p>Simulate null distribution: Simulate the null distribution of the slope using 1000 permutations, and store the result as <code>null_dist</code>. Set a seed before you simulate so that your results are reproducible. Build the pipeline step by step: <code>specify()</code>, then <code>hypothesize()</code>, then <code>generate()</code>, then <code>fit()</code>.</p>
+<ol type="i">
 <li>When generating each permuted dataset, which variable is shuffled and which stays in place?</li>
 <li>Why does shuffling create a world where the null hypothesis is true?</li>
 <li>How many rows does <code>null_dist</code> have? Why?</li>
-</ol></section><section id="question-6---visualize-null-distribution" class="level2"><h2 class="anchored" data-anchor-id="question-6---visualize-null-distribution">Question 6 - Visualize null distribution</h2>
-<p>Visualize the null distribution and shade the area corresponding to the p-value.</p>
-<ol type="a">
+</ol>
+</li>
+<li>
+<p>Visualize null distribution: Visualize the null distribution and shade the area corresponding to the p-value.</p>
+<ol type="i">
 <li>Around what value is the null distribution centered? Why does this make sense?</li>
 <li>Where does your observed slope from Question 3 fall in this distribution?</li>
-</ol></section><section id="question-7---p-value" class="level2"><h2 class="anchored" data-anchor-id="question-7---p-value">Question 7 - p-value</h2>
-<p>Calculate the p-value. Then, interpret it in the context of the data.</p>
+</ol>
+</li>
+<li>
+<p>Calculate p-value: Calculate the p-value. Then, interpret it in the context of the data.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -706,10 +709,13 @@ Tip
 <p>Your interpretation should start with “Assuming that there is no relationship between…” – why?</p>
 </div>
 </div>
-</section><section id="question-8---make-a-decision" class="level2"><h2 class="anchored" data-anchor-id="question-8---make-a-decision">Question 8 - Make a decision</h2>
-<p>Based on the p-value from Question 7, make a decision about the null hypothesis (reject or fail to reject) and state your conclusion in the context of the data.</p>
-<p>Then, a classmate says: “Since we failed to reject the null hypothesis, we’ve shown that there is no relationship between distance and departure delay.” Do you agree? Explain your reasoning.</p>
-</section><section id="question-9---peeking-at-the-population" class="level2"><h2 class="anchored" data-anchor-id="question-9---peeking-at-the-population">Question 9 - Peeking at the population</h2>
+</li>
+<li><p>Make a decision: Based on the p-value from Question 7, make a decision about the null hypothesis (reject or fail to reject) and state your conclusion in the context of the data.</p></li>
+</ol></section><section id="question-4" class="level2"><h2 class="anchored" data-anchor-id="question-4">Question 4</h2>
+<p><strong>Communicating resuts:</strong></p>
+<p>A classmate says: “Since we failed to reject the null hypothesis, we’ve shown that there is no relationship between distance and departure delay.” Do you agree? Explain your reasoning.</p>
+</section><section id="question-5" class="level2"><h2 class="anchored" data-anchor-id="question-5">Question 5</h2>
+<p><strong>Peeking at the population:</strong></p>
 <p>We have a secret: we do have the population data for all flights that departed from RDU in 2024. For the population, the slope of the model predicting <code>dep_delay</code> from <code>distance</code> is 0.0012 minutes per mile.</p>
 <ol type="a">
 <li>How does this compare to the slope you estimated from your sample in Question 3?</li>
