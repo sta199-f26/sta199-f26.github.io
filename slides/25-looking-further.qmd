@@ -1,0 +1,994 @@
+---
+title: "Looking further"
+subtitle: "Lecture 25"
+date: "2025-12-02"
+format: 
+  revealjs: 
+    output-file: 25-looking-further-slides.html
+    footer: "[🔗 sta199-f26.github.io](https://sta199-f26.github.io/)"
+    theme: slides.scss
+    transition: fade
+    slide-number: true
+    logo: images/logo.png
+    pdf-separate-fragments: true
+    toc: false
+  html: 
+    code-link: true
+filters: 
+  - ../remove-fmt-skip.lua
+editor_options: 
+  chunk_output_type: console
+---
+
+```{r}
+#| label: setup
+#| include: false
+ggplot2::theme_set(ggplot2::theme_bw(base_size = 24))
+```
+
+# Warm-up
+
+## Give feedback!
+
+::: {.columns}
+
+::: {.column width="30%".xsmall}
+
+**Give feedback!**
+
+-  Take 2 minutes to fill out the TA evaluation form -- link in your email! Due Monday, December 8th.
+
+-  Nominate a TA for the StatSci TA of the Year award by sending an email to <dus@stat.duke.edu> with a brief narrative for your nomination.
+
+-  Please also fill out the course evaluation (on DukeHub) as well, I'd love to your feedback!
+
+:::
+
+::: {.column width="70%"}
+
+::: {.xsmall}
+|   |   |   |   |   |   |
+|:-:|:-:|:-:|:-:|:-:|:-:|
+| ![Headshot of Allison Yang](../ta/headshots/allison.png){width="80px"}<br>[Allison Yang]{style="font-size: 0.6em;"} | ![Headshot of Anric Ngan](../ta/headshots/anric.png){width="80px"}<br>[Anric Ngan]{style="font-size: 0.6em;"} | ![Headshot of Carl Emerson](../ta/headshots/carl.png){width="80px"}<br>[Carl Emerson]{style="font-size: 0.6em;"} | ![Headshot of Chelsea Nguyen](../ta/headshots/chelsea.png){width="80px"}<br>[Chelsea Nguyen]{style="font-size: 0.6em;"} | ![Headshot of Ethan Cho](../ta/headshots/ethan.jpg){width="80px"}<br>[Ethan Cho]{style="font-size: 0.6em;"} | ![Headshot of Helen Chen](../ta/headshots/helen.png){width="80px"}<br>[Helen Chen]{style="font-size: 0.6em;"} |
+| ![Headshot of Hellen Han](../ta/headshots/hellen.png){width="80px"}<br>[Hellen Han]{style="font-size: 0.6em;"} | ![Headshot of Hyunjin Lee](../ta/headshots/hyunjin.png){width="80px"}<br>[Hyunjin Lee]{style="font-size: 0.6em;"} | ![Headshot of Josh Lim](../ta/headshots/josh.jpg){width="80px"}<br>[Josh Lim]{style="font-size: 0.6em;"} | ![Headshot of Juan Pablo Lopez Escamilla](../ta/headshots/juan-pablo.png){width="80px"}<br>[Juan Pablo L. Escamilla]{style="font-size: 0.6em;"} | ![Headshot of Kenna Roberts](../ta/headshots/kenna.png){width="80px"}<br>[Kenna Roberts]{style="font-size: 0.6em;"} | ![Headshot of Max Niu](../ta/headshots/max.png){width="80px"}<br>[Max Niu]{style="font-size: 0.6em;"} |
+| ![Headshot of Oliver Gao](../ta/headshots/oliver.jpeg){width="80px"}<br>[Oliver Gao]{style="font-size: 0.6em;"} | ![Headshot of Robbie Hao](../ta/headshots/robbie.png){width="80px"}<br>[Robbie Hao]{style="font-size: 0.6em;"} | ![Headshot of Sophie Schwartz](../ta/headshots/sophie.png){width="80px"}<br>[Sophie Schwartz]{style="font-size: 0.6em;"} | ![Headshot of Tally Coulter](../ta/headshots/tally.png){width="80px"}<br>[Tally Coulter]{style="font-size: 0.6em;"} | ![Headshot of Yasmine Abdel-Rahman](../ta/headshots/yasmine.png){width="80px"}<br>[Yasmine Abdel-Rahman]{style="font-size: 0.6em;"} |  |
+:::
+
+:::
+
+:::
+
+## Announcements {.xsmall}
+
+- HW 7: Due tonight
+
+- Lecture recordings are [posted](https://duke.hosted.panopto.com/Panopto/Pages/Sessions/List.aspx?folderID=0a98c9f0-7711-4f02-85be-b4a400f5c41f)
+
+- Final exam office hourse [posted](https://docs.google.com/spreadsheets/d/1ecv7aJCSpDThmbBXkY3AkkpNKSyu4ISAlDXSjZx-WQA/edit?gid=373242759#gid=373242759)
+
+## Awards
+
+::: incremental
+
+- Most likely to win in Vegas
+
+- Best team name
+
+:::
+
+# From last time
+
+## Participate 📱💻 {.xsmall}
+
+::: columns
+
+::: {.column width="70%"}
+
+::: wooclap
+
+R reports a p-value of 0. What's the best interpretation?
+
+::: wooclap-choices
+- It is impossible to observe a slope of 159 if $\beta_1 = 0$
+- None of the 1000 shuffled slopes were as or more extreme than 159, so the p-value is very small (less than 1/1000)
+- We have proven that $\beta_1 \ne 0$
+- Something went wrong with the simulation
+:::
+
+:::
+
+:::
+
+::: {.column width="30%"}
+
+![](images/25/wooclap-qr.png){width="200" fig-align="center" fig-alt="QR code for Wooclap"}
+
+Go to [wooclap.com](https://app.wooclap.com/KLELKIE) and use the code KLELKIE.
+
+:::
+
+:::
+
+## Participate 📱💻 {.xsmall}
+
+::: columns
+
+::: {.column width="70%"}
+
+::: wooclap
+
+Which conclusion is best supported by this hypothesis test?
+
+::: wooclap-choices
+- Reject $H_0$: the data provide convincing evidence of a linear relationship between area and price for houses in Duke Forest
+- Reject $H_0$: we've shown that $\beta_1 = 159$
+- Reject $H_0$: larger area causes houses in Duke Forest to be more expensive
+- Fail to reject $H_0$: the p-value is 0, which is less than any reasonable cutoff
+:::
+
+:::
+
+:::
+
+::: {.column width="30%"}
+
+![](images/25/wooclap-qr.png){width="200" fig-align="center" fig-alt="QR code for Wooclap"}
+
+Go to [wooclap.com](https://app.wooclap.com/KLELKIE) and use the code KLELKIE.
+
+:::
+
+:::
+
+## Participate 📱💻 {.xsmall}
+
+::: columns
+
+::: {.column width="70%"}
+
+::: wooclap
+
+In Example 1 (screen time and sleep), the p-value was about 0.23, so we fail to reject $H_0$. What does that mean?
+
+::: wooclap-choices
+- There is no relationship between screen time and sleep
+- These data don't provide convincing evidence of a relationship between screen time and sleep
+- Screen time has no effect on sleep
+- We've proven $H_0$ is true
+:::
+
+:::
+
+:::
+
+::: {.column width="30%"}
+
+![](images/25/wooclap-qr.png){width="200" fig-align="center" fig-alt="QR code for Wooclap"}
+
+Go to [wooclap.com](https://app.wooclap.com/KLELKIE) and use the code KLELKIE.
+
+:::
+
+:::
+
+# Decision making with hypothesis tests
+
+## Setup
+
+```{r}
+#| message: false
+library(tidyverse)
+library(tidymodels)
+library(openintro)
+library(janitor)
+```
+
+## Sex discrimination in hiring {.smaller}
+
+- A study investigating sex discrimination in the 1970s was set in the context of personnel decisions within a bank. The research question we hope to answer is, “Are individuals who identify as female discriminated against in promotion decisions made by their managers who identify as male?” 
+
+- This study considered sex roles, and only allowed for options of “male” and “female”. The identities being considered are not gender identities and the study allowed only for a binary classification of sex.
+
+::: aside
+Rosen, B., and T. H. Jerdee. 1974. “Influence of Sex Role Stereotypes on Personnel Decisions.” Journal of Applied Psychology 59 (1): 9. <https://doi.org/doi.org/10.1037/h0035834>.
+:::
+
+## Study design {.smaller}
+
+- Participants: 48 bank supervisors who identified as male, attending a management institute at the University of North Carolina in 1972
+
+- Task: Assume the role of the personnel director of a bank and judge whether a candidate should be promoted to a branch manager position based on personnel files they were randomly assigned
+
+- Personnel files: Identical except that half of them indicated the candidate identified as male and the other half indicated the candidate identified as female
+
+- Variables: `sex` (male or female), `decision` (promoted or not promoted)
+
+## Participate 📱💻 {.xsmall}
+
+::: columns
+
+::: {.column width="70%"}
+
+::: wooclap
+
+Which of the following is the correct null hypothesis for this study?
+
+::: wooclap-choices
+- Sex and promotion decision are independent
+- Sex and promotion decision are dependent
+- Males are more likely to be promoted
+- Females are more likely to be promoted
+- Males and females are equally likely to be promoted
+:::
+
+:::
+
+:::
+
+::: {.column width="30%"}
+
+![](images/25/wooclap-qr.png){width="200" fig-align="center" fig-alt="QR code for Wooclap"}
+
+Go to [wooclap.com](https://app.wooclap.com/KLELKIE) and use the code KLELKIE.
+
+:::
+
+:::
+
+## Participate 📱💻 {.xsmall}
+
+::: columns
+
+::: {.column width="70%"}
+
+::: wooclap
+
+Which of the following is the correct alternative hypothesis for this study?
+
+::: wooclap-choices
+- Males are more likely to be promoted
+- Females are more likely to be promoted
+- Males and females are equally likely to be promoted
+- Males and females are not equally likely to be promoted
+:::
+
+:::
+
+:::
+
+::: {.column width="30%"}
+![](images/25/wooclap-qr.png){width="200" fig-align="center" fig-alt="QR code for Wooclap"}
+
+Go to [wooclap.com](https://app.wooclap.com/KLELKIE) and use the code KLELKIE.
+:::
+
+:::
+
+## Hypotheses {.smaller}
+
+p = Proportion of candidates promoted
+
+<br>
+
+. . .
+
+::: fragment
+
+**Null hypothesis:** Sex and promotion decision are independent, i.e., males and females are equally likely to be promoted.
+
+$$ p_{Male} = p_{Female} $$
+
+:::
+
+::: fragment
+
+**Alternative hypothesis:** Sex and promotion decision are dependent, i.e., males and females are not equally likely to be promoted.
+
+$$ p_{Male} \ne p_{Female} $$
+
+:::
+
+## Data
+
+::: {.columns}
+
+::: {.column width="75%"}
+
+```{r}
+#| label: obs-diff-table
+sex_discrimination |>
+  count(decision, sex) |>
+  pivot_wider(
+    names_from = decision,
+    values_from = n
+  ) |>
+  mutate(
+    total = promoted + `not promoted`,
+    p_prmtd = promoted / total
+  )
+```
+
+:::
+
+::: {.column width="25%" .fragment .small}
+
+<br><br><br><br><br>
+
+Observed difference in promotion rates
+
+(male - female)
+
+= 0.875 - 0.583
+
+= 0.292
+
+:::
+
+::: 
+
+## Simulating under the null
+
+```{r}
+#| label: shuffle-diagram
+#| echo: false
+#| fig-width: 16
+#| fig-height: 8
+#| out-width: 100%
+#| fig-alt: "Diagram of one randomization shuffle. Left: the observed data, 24 male files and 24 female files, each promoted (red) or not promoted (white); observed difference in promotion rates is 0.292. Right: the 48 files are shuffled, split into two groups of 24 labeled male and female, and sorted within group; the shuffled difference is shown in the header."
+
+set.seed(1234)
+
+# observed data, sorted: males first, not promoted first within group
+observed <- sex_discrimination |>
+  arrange(sex != "male", decision == "promoted") |>
+  mutate(id = row_number())
+
+# one shuffle: permute decisions, regroup first 24 as male, rest as female
+shuffled <- observed |>
+  mutate(decision = sample(decision))
+sorted <- shuffled |>
+  arrange(sex != "male", decision == "promoted") |>
+  mutate(id = row_number())
+
+diff_props <- function(df) {
+  p <- df |>
+    group_by(sex) |>
+    summarize(p = mean(decision == "promoted"))
+  p$p[p$sex == "male"] - p$p[p$sex == "female"]
+}
+
+# lay out 48 files in a 6 x 8 grid, starting at x offset
+grid_layout <- function(df, x0, panel) {
+  df |>
+    mutate(
+      x = x0 + (id - 1) %% 6,
+      y = 8 - (id - 1) %/% 6,
+      panel = panel
+    )
+}
+
+files <- bind_rows(
+  grid_layout(observed, 0, "data"),
+  grid_layout(shuffled, 10, "shuffle"),
+  grid_layout(sorted, 22, "sorted")
+)
+
+# bracket helper: right-facing bracket spanning rows ylo to yhi
+bracket <- function(x0, ylo, yhi, w = 0.4) {
+  tibble(
+    x = c(x0, x0 + w, x0 + w),
+    xend = c(x0 + w, x0 + w, x0),
+    y = c(yhi, yhi, ylo),
+    yend = c(yhi, ylo, ylo)
+  )
+}
+brackets <- bind_rows(
+  map(c(6, 18.3, 28), \(x) {
+    bind_rows(
+      bracket(x - 0.4, 4.6, 8.4),
+      bracket(x - 0.4, 0.6, 4.4)
+    )
+  })
+)
+bracket_labels <- tibble(
+  x = rep(c(6.3, 18.6, 28.3), each = 2),
+  y = rep(c(6.5, 2.5), 3),
+  label = rep(c("Male\nfiles", "Female\nfiles"), 3)
+)
+
+obs_lab <- sprintf("hat(p)[M] - hat(p)[F] == '%.3f'", diff_props(observed))
+shf_lab <- sprintf(
+  "hat(p)[list(M, shfl)] - hat(p)[list(F, shfl)] == '%.3f'",
+  diff_props(sorted)
+)
+
+ggplot() +
+  # gray backgrounds for the randomization steps
+  annotate(
+    "rect",
+    xmin = c(9, 16.8, 21),
+    xmax = c(16.2, 20.8, 30.2),
+    ymin = -0.2,
+    ymax = 10.6,
+    fill = "gray95"
+  ) +
+  # header boxes
+  annotate(
+    "rect",
+    xmin = c(-0.8, 9),
+    xmax = c(8, 30.2),
+    ymin = 11.2,
+    ymax = 13.4,
+    fill = NA,
+    color = "gray20"
+  ) +
+  annotate(
+    "text",
+    x = c(3.6, 19.6),
+    y = 12.8,
+    size = 7,
+    fontface = "bold",
+    label = c("Experiment", "Randomization shuffle #1")
+  ) +
+  annotate(
+    "text",
+    x = c(3.6, 19.6),
+    y = 11.85,
+    size = 7,
+    parse = TRUE,
+    label = c(obs_lab, shf_lab)
+  ) +
+  # step titles
+  annotate(
+    "text",
+    x = c(2.5, 12.5, 18.8, 25.5),
+    y = 9.7,
+    size = 9,
+    label = c("Gather the data", "Shuffle", "Group", "Sort within group")
+  ) +
+  # files
+  geom_tile(
+    data = files,
+    aes(x = x, y = y, fill = decision),
+    width = 0.8,
+    height = 0.85,
+    color = "gray20",
+    linewidth = 1
+  ) +
+  geom_segment(
+    data = brackets,
+    aes(x = x, xend = xend, y = y, yend = yend),
+    linewidth = 1,
+    color = "gray20"
+  ) +
+  geom_text(
+    data = bracket_labels,
+    aes(x = x, y = y, label = label),
+    hjust = 0,
+    fontface = "bold",
+    size = 6,
+    lineheight = 0.9,
+    color = "gray20"
+  ) +
+  scale_fill_manual(
+    values = c("promoted" = "#E05A3E", "not promoted" = "white"),
+    name = NULL
+  ) +
+  coord_fixed(clip = "off") +
+  theme_void(base_size = 24) +
+  theme(legend.position = "bottom")
+```
+
+## Observed
+
+```{r}
+obs_diff <- sex_discrimination |>
+  specify(decision ~ sex, success = "promoted") |>
+  calculate(
+    stat = "diff in props",
+    success = "promoted",
+    order = c("male", "female")
+  )
+
+obs_diff
+```
+
+## Null distribution {.smaller}
+
+```{r}
+set.seed(199)
+null_dist <- sex_discrimination |>
+  specify(decision ~ sex, success = "promoted") |>
+  hypothesize(null = "independence") |>
+  generate(reps = 10000, type = "permute") |>
+  calculate(
+    stat = "diff in props",
+    success = "promoted",
+    order = c("male", "female")
+  )
+
+null_dist
+```
+
+## Visualizing the null distribution
+
+```{r}
+visualize(null_dist)
+```
+
+## Visualizing the p-value
+
+```{r}
+visualize(null_dist) +
+  shade_p_value(obs_stat = obs_diff, direction = "two-sided")
+```
+
+## Calculating the p-value
+
+```{r}
+get_p_value(
+  null_dist,
+  obs_stat = obs_diff,
+  direction = "two-sided"
+)
+```
+
+## Conclusion
+
+With a p-value smaller than 0.05, we reject the null hypothesis and conclude that the data provide convincing evidence of a discernible difference between the male and female promotion rate, i.e., sex discrimination in promotion decisions.
+
+# Decision making, the Bayesian way
+
+## What's the chance of winning? {.xsmall}
+
+::: columns
+
+::: {.column width="70%"}
+
+::: wooclap
+
+What is the probability of getting an outcome $\ge$ 4 when rolling a 6-sided die? What is the probability when rolling a 12-sided die?
+
+::: wooclap-choices
+- 6-sided: $\frac{3}{4}$, 12-sided: $\frac{1}{2}$
+- 6-sided: $\frac{1}{3}$, 12-sided: $\frac{2}{3}$
+- 6-sided: $\frac{1}{2}$, 12-sided: $\frac{3}{4}$
+- 6-sided: $\frac{2}{3}$, 12-sided: $\frac{1}{3}$
+:::
+
+:::
+
+:::
+
+::: {.column width="30%"}
+![](images/25/wooclap-qr.png){width="200" fig-align="center" fig-alt="QR code for Wooclap"}
+
+Go to [wooclap.com](https://app.wooclap.com/KLELKIE) and use the code KLELKIE.
+:::
+
+:::
+
+## Which die is the good die? {.smaller}
+
+::: question
+You're playing a game where you win if the die roll is $\ge$ 4. If you could get your pick, which die would you prefer to play this game with?
+:::
+
+- 6-sided
+- 12-sided
+
+## Interpretation of probability {.smaller}
+
+- Frequentist interpretation:
+  - The probability of an outcome is the proportion of times the outcome would occur if we observed the **random process** an infinite number of times.
+  - Single main stream school until recently.
+  - What we've been using so far in this course.
+
+- Bayesian interpretation:
+  - A Bayesian interprets probability as a subjective degree of belief: For the same event, two separate people could have differing probabilities.
+  - Largely popularized by revolutionary advance in computational technology and methods during the last twenty years.
+
+## Set up {.xsmall}
+
+- I have two dice: one 6-sided, the other 12-sided.
+
+- We're going to play a game where I'm going to call them die A and die B, and you won't know which one is which.
+
+- You pick die A or B, I roll it, and I tell you if you win or not, where winning is getting a number $\ge$ 4. If you win, you get a piece of candy. If you lose, I get to keep the candy.
+
+- We'll play this multiple times with different contestants.
+
+- I will not swap die A and B at any point.
+
+- We'll record which die each contestant picks and whether they won or lost.
+
+- The ultimate goal is to come to a class consensus about whether A or B is the good die.
+
+- You get to pick how long you want to keep playing, but remember, each time you guess wrong, you lose a piece of candy (so there is a cost associated with too many tries). If you make the wrong decision, you lose all the candy.
+
+## Hypotheses and decisions {.smaller}
+
+![](images/25/hypotheses-decisions.png)
+
+**Sampling isn't free!**
+
+At each trial you risk losing pieces of candy if you lose (the die comes up $<$ 4). Too many trials means you won't have much candy left. And if we spend too much class time and we may not get through all the material.
+
+## Initial guess {.xsmall}
+
+::: columns
+
+::: {.column width="70%"}
+
+::: wooclap
+
+You have no idea if I have chosen A to be the good die (12-sided) or bad die (6-sided). Then, before we collect any data, what is your best guess for A is the good die and B is the bad die?
+
+::: wooclap-choices
+- P(A good, B bad) = 0.33; P(A bad, B good) = 0.67
+- P(A good, B bad) = 0.50; P(A bad, B good) = 0.50
+- P(A good, B bad) = 0; P(A bad, B good) = 1
+- P(A good, B bad) = 0.25; P(A bad, B good) = 0.75
+:::
+
+:::
+
+:::
+
+::: {.column width="30%"}
+![](images/25/wooclap-qr.png){width="200" fig-align="center" fig-alt="QR code for Wooclap"}
+
+Go to [wooclap.com](https://app.wooclap.com/KLELKIE) and use the code KLELKIE.
+:::
+
+:::
+
+## Prior probabilities {.smaller}
+
+- These are your **prior probabilities** for the two competing claims (hypotheses):
+
+  - $H_1$: A good, B bad
+  - $H_2$: A bad, B good
+
+- That is, these probabilities represent what you believe before seeing any data.
+
+- You could have conceivably made up these probabilities, but instead you have chosen to make an educated guess.
+
+## Results
+
+![](images/25/data.png)
+
+## Decision making {.smaller}
+
+::: question
+What is your decision?
+:::
+
+<br>
+
+::: question
+How did you make this decision?
+:::
+
+## Probability tree - roll 1 {.smaller}
+
+::: question
+What is the probability, based on the outcome of the {first} roll, that A is the good die (and B is the bad die)?
+:::
+
+```{r}
+#| label: draw-tree
+#| include: false
+# draw the probability tree for one roll of the picked die, highlighting the
+# observed outcome; prior is P(A good, B bad)
+draw_tree <- function(
+  outcome = c("win", "lose"),
+  die = c("A", "B"),
+  prior = 0.5
+) {
+  outcome <- match.arg(outcome)
+  die <- match.arg(die)
+  # P(roll >= 4) for the picked die under each hypothesis
+  # A good means A is 12-sided (9/12) and B is 6-sided (3/6)
+  p_win <- if (die == "A") {
+    c(good = 9 / 12, bad = 3 / 6)
+  } else {
+    c(good = 3 / 6, bad = 9 / 12)
+  }
+
+  edges <- tibble(
+    x = c(0, 0, 1, 1, 1, 1),
+    y = c(0, 0, 1.5, 1.5, -1.5, -1.5),
+    xend = c(1, 1, 2, 2, 2, 2),
+    yend = c(1.5, -1.5, 2.25, 0.75, -0.75, -2.25),
+    prob = c(
+      prior,
+      1 - prior,
+      p_win[["good"]],
+      1 - p_win[["good"]],
+      p_win[["bad"]],
+      1 - p_win[["bad"]]
+    ),
+    status = c(
+      "path",
+      "path",
+      ifelse(c("win", "lose", "win", "lose") == outcome, "observed", "other")
+    )
+  )
+  hyps <- tibble(
+    x = 1,
+    y = c(1.5, -1.5),
+    label = c("A good\nB bad", "A bad\nB good")
+  )
+  leaves <- edges |>
+    slice(3:6) |>
+    mutate(
+      label = rep(c("Win", "Lose"), 2),
+      prior = c(prior, prior, 1 - prior, 1 - prior),
+      joint = prior * prob
+    )
+
+  ggplot() +
+    geom_segment(
+      data = edges,
+      aes(x = x, y = y, xend = xend, yend = yend, color = status),
+      linewidth = 1.2
+    ) +
+    geom_label(
+      data = edges,
+      aes(
+        x = (x + xend) / 2,
+        y = (y + yend) / 2,
+        label = sprintf("%.2f", prob),
+        color = status
+      ),
+      size = 6,
+      linewidth = 0,
+      fill = "white"
+    ) +
+    geom_label(
+      data = hyps,
+      aes(x = x, y = y, label = label),
+      size = 6.5,
+      fontface = "bold",
+      lineheight = 0.9,
+      fill = "white",
+      color = "gray20"
+    ) +
+    geom_label(
+      data = leaves,
+      aes(x = xend, y = yend, label = label, color = status),
+      size = 6.5,
+      fontface = "bold",
+      fill = "white",
+      linewidth = 0
+    ) +
+    geom_text(
+      data = leaves,
+      aes(
+        x = 2.25,
+        y = yend,
+        color = status,
+        label = sprintf("%.2f × %.2f = %.3f", prior, prob, joint)
+      ),
+      hjust = 0,
+      size = 6
+    ) +
+    annotate("point", x = 0, y = 0, size = 4, color = "gray20") +
+    scale_color_manual(
+      values = c(path = "gray20", observed = "#E05A3E", other = "gray75"),
+      guide = "none"
+    ) +
+    scale_x_continuous(limits = c(-0.1, 3.3)) +
+    theme_void()
+}
+```
+
+## Probability tree - roll 1 {.smaller}
+
+**Scenario 1: A, won** 
+
+::: columns
+
+::: {.column width="60%"}
+
+```{r}
+#| label: tree-roll-1-win
+#| echo: false
+#| fig-width: 8
+#| fig-height: 6
+#| out-width: 100%
+#| fig-alt: "Probability tree for the first roll. Prior: A good (12-sided) 0.50, A bad (6-sided) 0.50. If A is good, P(win) = 0.75 and P(lose) = 0.25; if A is bad, P(win) = 0.50 and P(lose) = 0.50. The two win branches are highlighted, with joint probabilities 0.375 and 0.250."
+draw_tree("win")
+```
+
+:::
+
+::: {.column width="40%"}
+
+<br>
+
+Contestant picked A and **won**.
+
+$$
+\begin{aligned}
+&P(\text{A good} \mid \text{win}) \\
+&= \frac{P(\text{A good and win})}{P(\text{win})} \\
+&= \frac{0.375}{0.375 + 0.250} \\
+&= 0.6
+\end{aligned}
+$$
+
+::: fragment
+Winning with A makes us *more* confident that A is the good die: 0.5 $\rightarrow$ 0.6.
+:::
+
+:::
+
+:::
+
+## Probability tree - roll 1 {.smaller}
+
+**Scenario 2: A, lost** 
+
+::: columns
+
+::: {.column width="60%"}
+
+```{r}
+#| label: tree-roll-1-lose
+#| echo: false
+#| fig-width: 8
+#| fig-height: 6
+#| out-width: 100%
+#| fig-alt: "Probability tree for the first roll. Prior: A good (12-sided) 0.50, A bad (6-sided) 0.50. If A is good, P(win) = 0.75 and P(lose) = 0.25; if A is bad, P(win) = 0.50 and P(lose) = 0.50. The two lose branches are highlighted, with joint probabilities 0.125 and 0.250."
+draw_tree("lose")
+```
+
+:::
+
+::: {.column width="40%"}
+
+<br>
+
+Contestant picked A and **lost**.
+
+$$
+\begin{aligned}
+&P(\text{A good} \mid \text{lose}) \\
+&= \frac{P(\text{A good and lose})}{P(\text{lose})} \\
+&= \frac{0.125}{0.125 + 0.250} \\
+&\approx 0.333
+\end{aligned}
+$$
+
+::: fragment
+Losing with A makes us *less* confident that A is the good die: 0.5 $\rightarrow$ 0.333.
+:::
+
+:::
+
+:::
+
+## Probability tree - roll 1 {.smaller}
+
+**Scenario 3: B, won** 
+
+::: columns
+
+::: {.column width="60%"}
+
+```{r}
+#| label: tree-roll-1-b-win
+#| echo: false
+#| fig-width: 8
+#| fig-height: 6
+#| out-width: 100%
+#| fig-alt: "Probability tree for the first roll with die B. Prior: A good and B bad 0.50, A bad and B good 0.50. If A is good, B is 6-sided, so P(win) = 0.50 and P(lose) = 0.50; if A is bad, B is 12-sided, so P(win) = 0.75 and P(lose) = 0.25. The two win branches are highlighted, with joint probabilities 0.250 and 0.375."
+draw_tree("win", die = "B")
+```
+
+:::
+
+::: {.column width="40%"}
+
+<br>
+
+Contestant picked B and **won**.
+
+$$
+\begin{aligned}
+&P(\text{A good} \mid \text{win}) \\
+&= \frac{P(\text{A good and win})}{P(\text{win})} \\
+&= \frac{0.250}{0.250 + 0.375} \\
+&= 0.4
+\end{aligned}
+$$
+
+::: fragment
+Winning with B makes us *less* confident that A is the good die: 0.5 $\rightarrow$ 0.4.
+:::
+
+:::
+
+:::
+
+## Probability tree - roll 1 {.smaller}
+
+**Scenario 4: B, lost** 
+
+::: columns
+
+::: {.column width="60%"}
+
+```{r}
+#| label: tree-roll-1-b-lose
+#| echo: false
+#| fig-width: 8
+#| fig-height: 6
+#| out-width: 100%
+#| fig-alt: "Probability tree for the first roll with die B. Prior: A good and B bad 0.50, A bad and B good 0.50. If A is good, B is 6-sided, so P(win) = 0.50 and P(lose) = 0.50; if A is bad, B is 12-sided, so P(win) = 0.75 and P(lose) = 0.25. The two lose branches are highlighted, with joint probabilities 0.250 and 0.125."
+draw_tree("lose", die = "B")
+```
+
+:::
+
+::: {.column width="40%"}
+
+<br>
+
+Contestant picked B and **lost**.
+
+$$
+\begin{aligned}
+&P(\text{A good} \mid \text{lose}) \\
+&= \frac{P(\text{A good and lose})}{P(\text{lose})} \\
+&= \frac{0.250}{0.250 + 0.125} \\
+&\approx 0.667
+\end{aligned}
+$$
+
+::: fragment
+Losing with B makes us *more* confident that A is the good die: 0.5 $\rightarrow$ 0.667.
+:::
+
+:::
+
+:::
+
+## Posterior probability {.xsmall}
+
+- The probability
+
+$$ 
+{P(A~is~good~|~outcome~of~1^{st}~roll)} 
+$$
+
+is also called the **posterior probability**.
+
+- Posterior probability is generally defined as P(hypothesis $|$ data). It tells us the probability of a hypothesis we set forth, given the data we just observed. It depends on both the prior probability we set and the observed data.
+
+- This is different than a p-value (a Frequentist concept) which is roughly P(data $|$ hypothesis).
+
+- In the next iteration (roll) we get to take advantage of what we learned from the data.
+
+- In other words, we update our prior with our posterior.
+
+## Recap: Bayesian inference {.smaller}
+
+- Take advantage of prior information, like a previously published study or a physical model.
+
+- Naturally integrate data as you collect it, and update your priors.
+
+- Avoid the counter-intuitive Frequentist definition of a p-value as the P(observed or more extreme outcome $|$ $H_0$ is true). Instead base decisions on the posterior probability, P(hypothesis is true $|$ observed data).
+
+- **Watch out!** A good prior helps, a bad prior hurts, but the prior matters less the more data you have.
+
+- More advanced Bayesian techniques offer flexibility not present in Frequentist models.
+
+# And finally...
+
+## Thank you!
+
+![](images/25/thank-you.png)
+
