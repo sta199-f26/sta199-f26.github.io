@@ -79,6 +79,35 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <meta property="og:title" content="Final exam review – STA 199CCL">
 <meta property="og:description" content="Suggested answers">
@@ -536,7 +565,99 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>To be posted closer to exam date.</p>
+<ol type="1">
+<li>(d) To set all points to the same color, <code>color = "blue"</code> goes outside of <code>aes()</code>. Inside <code>aes()</code>, <code>"blue"</code> is treated as a value to map to color, not as the color blue, so options (a) and (c) result in a legend and points that aren’t blue. Option (b) results in an error, since there is no variable called <code>blue</code>.</li>
+<li>(b) 2. The rows with <code>id</code> 2 and 5 meet both conditions. The row with <code>id</code> 4 is dropped since its <code>score</code> is <code>NA</code>, so <code>score &lt; 45</code> is <code>NA</code>, and <code>filter()</code> only keeps rows where the conditions are <code>TRUE</code>.</li>
+<li>(c) <code>quizzes |&gt; pivot_longer(cols = !student, names_to = "quiz", values_to = "score")</code>. The names of the quiz columns go into a new column called <code>quiz</code> and their values go into a new column called <code>score</code>.</li>
+<li>(e) <code>right_join</code>. All rows of <code>exams</code> (the data frame on the right) are kept, and <code>name</code> is <code>NA</code> for <code>id</code> 4, which doesn’t appear in <code>students</code>.</li>
+<li>(b) <code>"double"</code>. All elements of a vector have the same type, so <code>FALSE</code> and <code>3L</code> are coerced to doubles.</li>
+<li>(b) <code>read_csv("survey.csv", skip = 2, na = c("", "NA", "N/A"))</code>. The first two lines are skipped so that the third line supplies the column names, and <code>"N/A"</code> is added to the strings that represent missing values.</li>
+<li>(c) The website would be scraped again each time the document is rendered. This is slow, puts unnecessary load on the website, and can change your results if the website changes.</li>
+<li>(d) “No clear leader: the difference between the candidates is within the poll’s uncertainty”. The other headlines ignore the uncertainty of the estimates.</li>
+<li>(a) The claim is wrong. Other predictors can act as proxies for gender, and past hiring decisions may themselves be biased. Bias in, bias out.</li>
+<li>(c) The residual is -1.5, the model overpredicted the wait time. Residual = observed - predicted = 5.5 - 7 = -1.5.</li>
+<li>(a) The relationship between x and y is linear. In (b) and (c), y only takes on two or three distinct values, and in (d) the relationship is curved.</li>
+<li>(d) It is both a leverage point and an influential point. It’s horizontally far from the center of the cloud of points (leverage), and the slope of the line changes substantially when it’s removed (influential).</li>
+<li>(c) R-squared of Model I <span class="math inline">\(&gt;\)</span> R-squared of Model II. The points are closer to the line in Model I, so the model explains more of the variability in y. This stronger relationship, with the same sample size, also means that the p-value for the slope is smaller, not larger, for Model I. AUC and log-odds are for logistic regression, not for linear regression with a numerical outcome.</li>
+<li>(c) Remove <code>color</code>, since removing it results in the highest adjusted <span class="math inline">\(R^2\)</span>, which is also higher than the adjusted <span class="math inline">\(R^2\)</span> of the full model.</li>
+<li>(c) Categorical with two levels. Logistic regression models the probability of one of the two levels.</li>
+<li>(a) False positive. The email is not spam (actual negative), but the model classified it as spam (predicted positive).</li>
+<li>(a) The model is overfit: it captured random noise in the training set that doesn’t generalize to new data.</li>
+<li>(c) High sensitivity, to keep the false negative rate low. Sensitivity = 1 - false negative rate, and a false negative here is a patient with the disease who is missed.</li>
+<li>(b) The variability of a statistic across different samples from the same population.</li>
+<li>(d) All of the above.</li>
+<li>(b) 2.5%. The 0.975 quantile has 97.5% of the distribution to its left, which leaves 2.5% to its right.</li>
+<li>(c) We are 95% confident that the mean number of texts per month of all American teens is between 1450 and 1550. A confidence interval is about a population parameter, here the mean for all American teens, not about individual teens or the means of other samples.</li>
+<li>(b) Margin of error: 1, confidence interval: (4, 6). The standard deviation of the bootstrap distribution is the standard error, 0.5. The margin of error for a 95% confidence interval is approximately 2 standard errors, <span class="math inline">\(2 \times 0.5 = 1\)</span>, and the interval is the observed slope plus or minus the margin of error, <span class="math inline">\(5 \pm 1\)</span>.</li>
+<li>(b) Fail to reject the null. The p-value, 0.06, is greater than the discernibility level, 0.01. We never “accept” the null, since not having enough evidence against it doesn’t show that it’s true.</li>
+<li>(a) Reject the null. The p-value, 0.0342, is less than the discernibility level, 0.05.</li>
+<li>(b) 0. There is no clear upward or downward pattern in the scatterplot.</li>
+<li>(c) <code>summarize</code>. The correlation is a single number that summarizes the two columns.</li>
+<li>(c) BLANK 1: <code>generate</code>, BLANK 2: <code>bootstrap</code>. <code>generate()</code> creates the resamples, and <code>type = "bootstrap"</code> takes them with replacement. Permuting is for simulating a null distribution in a hypothesis test.</li>
+<li>(b) (-0.10, 0.10). The middle 95% of the bootstrap distribution runs from approximately -0.09 to 0.10.</li>
+<li>(b), (c), and (e). Before pivoting, there is one row for each of the 35 observed cut and color combinations, with columns <code>cut</code>, <code>color</code>, and <code>n</code>. After pivoting, there is one row per cut and one column per color, plus the <code>cut</code> column. The values are counts, not mean prices. A stacked bar plot can display the counts for these two categorical variables.</li>
+<li>(a) and (c). <code>inner_join()</code> keeps only diamonds whose cuts appear in <code>cuts_of_interest_df</code>. <code>right_join()</code> also gives the desired subset because all three requested cuts appear in <code>diamonds_review</code>. Since <code>cuts_of_interest_df</code> contains only the join column and has no duplicate cuts, these joins add no columns or duplicate rows. <code>left_join()</code> and <code>full_join()</code> keep diamonds with Premium and Ideal cuts as well.</li>
+<li>BLANK 1: <code>filter</code>, BLANK 2: <code>%in%</code>, BLANK 3: <code>write_csv</code>.</li>
+<li>(a) <code>carat + price</code>, since its AUC is higher (approximately 0.563, compared with 0.521 for <code>carat</code> only). A higher AUC indicates better discrimination between the two outcomes across thresholds. Both values are close to 0.5, so neither model distinguishes the groups particularly well.</li>
+<li><ol type="a">
+<li>True positives: 23 (actual Yes, predicted Yes). False positives: 22 (actual No, predicted Yes). True negatives: 119 (actual No, predicted No). False negatives: 86 (actual Yes, predicted No).</li>
+<li>False positive rate = FP / (FP + TN) = <span class="math inline">\(22 / (22 + 119)\)</span>. The denominator includes all diamonds that do not have an Ideal cut.</li>
+<li>The testing set contains diamonds that weren’t used to fit the model, so it lets us evaluate how well the model predicts outcomes for new observations. Performance on the training set can be overly optimistic because the model was fit to those same observations.</li>
+</ol></li>
+<li>(a) <code>"Medium"</code>. The first matching condition determines the value, and 220 is greater than 190. To label flippers longer than 210 millimeters as <code>"Long"</code>, that condition should come first.</li>
+<li>(a), (b), and (d). There is one row for each of the six species and sex combinations, with columns <code>species</code>, <code>sex</code>, and <code>median_mass</code>. By default, <code>summarize()</code> drops the last grouping variable, so the result is grouped by <code>species</code> only.</li>
+<li>BLANK 1: <code>mutate</code>, BLANK 2: <code>case_when</code>, BLANK 3: <code>&amp;</code>, BLANK 4: <code>&gt;=</code>, BLANK 5: <code>relocate</code>.</li>
+<li>(a), (c), and (d). Adelie is the baseline species. Without an interaction, the model estimates the same slope for flipper length for all three species, with different intercepts. The intercept corresponds to an Adelie penguin with a flipper length of 0 millimeters, which is outside the observed range and isn’t meaningful for a typical penguin.</li>
+<li>(a), (b), and (e). The interaction adds two coefficients, allowing each species to have its own slope for flipper length. Adding predictors to a linear model fit to the same data cannot decrease <span class="math inline">\(R^2\)</span>. Adjusted <span class="math inline">\(R^2\)</span> can increase or decrease because it penalizes additional coefficients.</li>
+<li><ol type="a">
+<li><p>The predicted log-odds for Email A are <span class="math inline">\(-1.83 - 0.0653 \times 5 + 1.97 \times 0\)</span>, so the predicted probability is</p>
+<p><span class="math display">\[
+\hat{p} = \frac{e^{-1.83 - 0.0653 \times 5}}{1 + e^{-1.83 - 0.0653 \times 5}}
+\]</span></p></li>
+<li><p>The odds are <span class="math inline">\(p / (1 - p)\)</span>:</p>
+<ul>
+<li>Email A: <span class="math inline">\(0.104 / (1 - 0.104)\)</span></li>
+<li>Email C: <span class="math inline">\(0.453 / (1 - 0.453)\)</span></li>
+</ul></li>
+<li><p>The odds ratios are the exponentiated slopes, which are in the <code>exp_estimate</code> column, since each pair of emails differs by one unit of a single predictor.</p>
+<ul>
+<li>B vs.&nbsp;A: 0.937. Email B has 1 thousand more characters than Email A, and <code>winner</code> is the same for both, so the odds ratio is the exponentiated slope of <code>num_char</code>, <span class="math inline">\(e^{-0.0653}\)</span>.</li>
+<li>C vs.&nbsp;A: 7.14. “winner” appears in Email C but not in Email A, and they have the same number of characters, so the odds ratio is the exponentiated slope of <code>winneryes</code>, <span class="math inline">\(e^{1.97}\)</span>.</li>
+</ul></li>
+<li><p>Holding the number of characters constant, the odds of being spam for emails where “winner” appears are predicted to be 7.14 times the odds for emails where it doesn’t appear.</p></li>
+<li><p>None of them, since all three predicted probabilities are below 0.5. Lowering the threshold to 0.25 would make false positives more common: more emails would be classified as spam (including Email C), and some of these would be emails that are not actually spam. False negatives would become less common.</p></li>
+</ol></li>
+<li>True. Bootstrap samples are taken from the original sample, so their proportions vary around the proportion in the original sample, <span class="math inline">\(\hat{p}\)</span>.</li>
+<li>False. Increasing the sample size decreases the standard error of the sample statistic, and hence the width of the confidence interval – not the number of bootstrap samples. Taking more bootstrap samples makes the endpoints of the interval more stable, i.e., they change less if you repeat the bootstrapping with a different seed.</li>
+<li><ol type="a">
+<li>Each student has a different random sample of movies, so each fits the model to different data and gets a different slope estimate. This is sampling variability.</li>
+<li>Plot B shows the samples of 25 movies and Plot A shows the samples of 100 movies. Slopes from smaller samples vary more from sample to sample, so their distribution is wider. Both distributions are centered around the population slope.</li>
+<li>We treat our sample as a stand-in for the population and take many samples from it, with replacement, each the same size as the original sample. We fit the model to each of these bootstrap samples and record the slope. The variability of the bootstrap slopes estimates how much the slope would vary from sample to sample if we could keep sampling from the population.</li>
+</ol></li>
+<li><ol type="a">
+<li>First, take a random sample of 500 movies, with replacement, from the original sample of 500 movies. Some movies will be selected more than once and some not at all. Then, fit the model predicting <code>score</code> from <code>runtime</code> and <code>year</code> to this bootstrap sample. Finally, record the slope of <code>runtime</code>.</li>
+<li>We are 95% confident that, holding year of release constant, for each additional minute of runtime, the scores of movies are higher, on average, by 0.0160 to 0.0236 points.</li>
+<li>For <code>runtime</code>, yes: the interval (0.0160, 0.0236) doesn’t include 0, so 0 is not a plausible value for the population slope. For <code>year</code>, no: the interval (-0.000528, 0.0111) includes 0, so it’s plausible that there is no relationship between year and score after accounting for runtime.</li>
+<li>Narrower. A 90% confidence interval takes the middle 90% of the bootstrap distribution instead of the middle 95%. The trade-off is that the interval is more precise, but we are less confident that it captures the population slope.</li>
+</ol></li>
+<li>Other correct rewrites are possible.
+<ol type="a">
+<li>Failing to reject the null hypothesis doesn’t show that it’s true, only that we don’t have enough evidence against it. Rewrite: “We failed to reject the null hypothesis, so the data do not provide convincing evidence of a relationship between the budgets and scores of movies.”</li>
+<li>The p-value is calculated assuming that the null hypothesis is true, so it can’t be the probability that the null hypothesis is true. Rewrite: “If there were no relationship between the budgets and scores of movies, the probability of observing a slope at least as extreme as the one in our sample would be 0.284.”</li>
+<li>These are observational data: budgets were not randomly assigned to movies, so we can’t make causal conclusions, no matter how small the p-value is. Rewrite: “If the p-value had been smaller than 0.05, we could have concluded that the data provide convincing evidence of a relationship between the budgets and scores of movies.”</li>
+</ol></li>
+<li><ol type="a">
+<li>Intercept: Hourly employees are predicted to get a raise of 2.11%, on average. Slope: Salaried employees are predicted to get raises that are 1.28 percentage points higher, on average, than hourly employees.</li>
+<li><span class="math inline">\(H_0: \beta_1 = 0\)</span>, there is no relationship between salary type and percent increase. <span class="math inline">\(H_A: \beta_1 \ne 0\)</span>, there is a relationship between salary type and percent increase. Here <span class="math inline">\(\beta_1\)</span> is the population slope of the model predicting percent increase from salary type.</li>
+<li>BLANK 1: <code>hypothesize</code>, BLANK 2: <code>independence</code>, BLANK 3: <code>permute</code>.</li>
+<li>The raises (<code>percent_incr</code>) are shuffled across employees, while the salary types (<code>salary_type</code>) stay in place. Shuffling breaks any link between an employee’s salary type and their raise, so any relationship in the shuffled data is due to chance alone, which is what the null hypothesis says.</li>
+<li>It’s centered around 0, because it’s simulated assuming that the null hypothesis, <span class="math inline">\(\beta_1 = 0\)</span>, is true. The observed slope should be marked at 1.28, which is far in the right tail.</li>
+<li>Assuming that there is no relationship between salary type and percent increase, the probability of observing a slope at least as extreme as 1.28, in either direction, is 0.006. (For a two-sided test, <code>get_p_value()</code> calculates this by doubling the proportion of simulated slopes in the smaller tail, here the proportion that are 1.28 or higher.)</li>
+<li>Since the p-value, 0.006, is less than 0.05, we reject the null hypothesis. The data provide convincing evidence of a relationship between salary type and percent increase.</li>
+<li>No.&nbsp;We rejected the null hypothesis that the slope is 0 at the 5% discernibility level, so we would expect 0 to not be among the plausible values in the corresponding 95% confidence interval. (The two methods are based on different simulations, so they can occasionally disagree when the p-value is close to 0.05.)</li>
+<li>The employees in the spreadsheet volunteered their information and are not a random sample. Those who chose to share may differ from those who didn’t, e.g., they may be less satisfied with their raises. So, we should be cautious about generalizing the conclusion to all Blizzard employees, and we should not generalize it to employees of other companies.</li>
+</ol></li>
+</ol>
 
 
 

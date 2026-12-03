@@ -1,12 +1,9 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
-
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.10.18">
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-
-
 <title>Final exam review – STA 199CCL</title>
 <style>
 /* Default styles provided by pandoc.
@@ -26,8 +23,42 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
-
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="../site_libs/clipboard/clipboard.min.js"></script>
@@ -51,7 +82,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/bootstrap/bootstrap-89f96cf5b3abb0011cbad211bee919d5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <link href="../site_libs/quarto-contrib/fontawesome6-1.2.0/all.min.css" rel="stylesheet">
 <link href="../site_libs/quarto-contrib/fontawesome6-1.2.0/latex-fontsize.css" rel="stylesheet">
-<script id="quarto-search-options" type="application/json">{
+<script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
   "collapse-after": 3,
@@ -77,14 +110,39 @@ ul.task-list li input[type="checkbox"] {
     "search-submit-button-title": "Submit",
     "search-label": "Search"
   }
-}</script>
-
-
+}</script><script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 <meta property="og:title" content="Final exam review – STA 199CCL">
 <meta property="og:description" content="Questions">
+<meta property="og:image" content="https://sta199-f26.github.io/exam-review/final-exam-review_files/figure-html/unnamed-chunk-8-1.png">
 <meta property="og:site_name" content="STA 199CCL">
+<meta property="og:image:height" content="403">
+<meta property="og:image:width" content="1344">
 </head>
-
 <body class="nav-sidebar docked quarto-light"><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
@@ -250,9 +308,7 @@ ul.task-list li input[type="checkbox"] {
   </script>
 
 <div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav">
-    <div class="container-fluid d-flex">
+  <header id="quarto-header" class="headroom fixed-top"><nav class="quarto-secondary-nav"><div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
@@ -263,24 +319,18 @@ ul.task-list li input[type="checkbox"] {
         <i class="bi bi-search"></i>
       </button>
     </div>
-  </nav>
-</header>
-<!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
-    <div class="pt-lg-2 mt-2 text-center sidebar-header">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto"><div class="pt-lg-2 mt-2 text-center sidebar-header">
       <a href="../index.html" class="sidebar-logo-link">
-      <img src="../img/logo.png" alt="STA 199CCL course logo" class="sidebar-logo light-content py-0 d-lg-inline d-none">
-      <img src="../img/logo.png" alt="STA 199CCL course logo" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
-      </a>
+      <img src="../img/logo.png" alt="STA 199CCL course logo" class="sidebar-logo light-content py-0 d-lg-inline d-none"><img src="../img/logo.png" alt="STA 199CCL course logo" class="sidebar-logo dark-content py-0 d-lg-inline d-none"></a>
       <div class="sidebar-tools-main tools-wide">
     <a href="https://github.com/sta199-f26" title="GitHub organization" class="quarto-navigation-tool px-1" aria-label="GitHub organization"><i class="bi bi-github"></i></a>
     <a href="https://cmgr.oit.duke.edu/containers/sta199" title="Positron containers" class="quarto-navigation-tool px-1" aria-label="Positron containers"><i class="bi bi-code-square"></i></a>
     <div class="dropdown">
       <a href="" title="Support" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Support"><i class="bi bi-life-preserver"></i></a>
       <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
-          <li>
+<li>
             <a class="dropdown-item sidebar-tools-main-item" href="https://docs.google.com/spreadsheets/d/1ecv7aJCSpDThmbBXkY3AkkpNKSyu4ISAlDXSjZx-WQA/edit?usp=sharing">
               <i class="bi bi-person-raised-hand pe-1"></i>
             Office hours
@@ -293,11 +343,11 @@ ul.task-list li input[type="checkbox"] {
             </a>
           </li>
       </ul>
-    </div>
+</div>
     <div class="dropdown">
       <a href="" title="Canvas" id="quarto-navigation-tool-dropdown-1" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Canvas"><i class="bi bi-file-check-fill"></i></a>
       <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-1">
-          <li>
+<li>
             <a class="dropdown-item sidebar-tools-main-item" href="https://canvas.duke.edu/courses/82840/announcements">
               <i class="bi bi-megaphone-fill pe-1"></i>
             Announcements
@@ -316,7 +366,7 @@ ul.task-list li input[type="checkbox"] {
             </a>
           </li>
       </ul>
-    </div>
+</div>
   <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
 </div>
       </div>
@@ -327,7 +377,7 @@ ul.task-list li input[type="checkbox"] {
         </div>
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
-        <li class="sidebar-item sidebar-item-section">
+<li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
  <span class="menu-text">Course information</span></a>
@@ -335,8 +385,8 @@ ul.task-list li input[type="checkbox"] {
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item">
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">
+<li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../course-overview.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Overview</span></a>
@@ -379,7 +429,7 @@ ul.task-list li input[type="checkbox"] {
   </div>
 </li>
       </ul>
-  </li>
+</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false">
@@ -388,8 +438,8 @@ ul.task-list li input[type="checkbox"] {
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item">
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">
+<li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../computing-access.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Access</span></a>
@@ -414,7 +464,7 @@ ul.task-list li input[type="checkbox"] {
   </div>
 </li>
       </ul>
-  </li>
+</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false">
@@ -423,8 +473,8 @@ ul.task-list li input[type="checkbox"] {
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item">
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">
+<li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../project/description.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Description</span></a>
@@ -479,7 +529,7 @@ ul.task-list li input[type="checkbox"] {
   </div>
 </li>
       </ul>
-  </li>
+</li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lab.html" class="sidebar-item-text sidebar-link">
@@ -505,19 +555,103 @@ ul.task-list li input[type="checkbox"] {
   </div>
 </li>
     </ul>
-    </div>
-</nav>
-<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+</div>
+</nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        
-    <div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="final-exam-review.pdf"><i class="bi bi-file-pdf"></i>Typst</a></li></ul></div></div>
+        <nav id="TOC" role="doc-toc" class="toc-active"><h2 id="toc-title">On this page</h2>
+   
+  <ul>
+<li>
+<a href="#medley" id="toc-medley" class="nav-link active" data-scroll-target="#medley">Medley</a>
+  <ul class="collapse">
+<li><a href="#question-1" id="toc-question-1" class="nav-link" data-scroll-target="#question-1">Question 1</a></li>
+  <li><a href="#question-2" id="toc-question-2" class="nav-link" data-scroll-target="#question-2">Question 2</a></li>
+  <li><a href="#question-3" id="toc-question-3" class="nav-link" data-scroll-target="#question-3">Question 3</a></li>
+  <li><a href="#question-4" id="toc-question-4" class="nav-link" data-scroll-target="#question-4">Question 4</a></li>
+  <li><a href="#question-5" id="toc-question-5" class="nav-link" data-scroll-target="#question-5">Question 5</a></li>
+  <li><a href="#question-6" id="toc-question-6" class="nav-link" data-scroll-target="#question-6">Question 6</a></li>
+  <li><a href="#question-7" id="toc-question-7" class="nav-link" data-scroll-target="#question-7">Question 7</a></li>
+  <li><a href="#question-8" id="toc-question-8" class="nav-link" data-scroll-target="#question-8">Question 8</a></li>
+  <li><a href="#question-9" id="toc-question-9" class="nav-link" data-scroll-target="#question-9">Question 9</a></li>
+  <li><a href="#question-10" id="toc-question-10" class="nav-link" data-scroll-target="#question-10">Question 10</a></li>
+  <li><a href="#question-11" id="toc-question-11" class="nav-link" data-scroll-target="#question-11">Question 11</a></li>
+  <li><a href="#question-12" id="toc-question-12" class="nav-link" data-scroll-target="#question-12">Question 12</a></li>
+  <li><a href="#question-13" id="toc-question-13" class="nav-link" data-scroll-target="#question-13">Question 13</a></li>
+  <li><a href="#question-14" id="toc-question-14" class="nav-link" data-scroll-target="#question-14">Question 14</a></li>
+  <li><a href="#question-15" id="toc-question-15" class="nav-link" data-scroll-target="#question-15">Question 15</a></li>
+  <li><a href="#question-16" id="toc-question-16" class="nav-link" data-scroll-target="#question-16">Question 16</a></li>
+  <li><a href="#question-17" id="toc-question-17" class="nav-link" data-scroll-target="#question-17">Question 17</a></li>
+  <li><a href="#question-18" id="toc-question-18" class="nav-link" data-scroll-target="#question-18">Question 18</a></li>
+  <li><a href="#question-19" id="toc-question-19" class="nav-link" data-scroll-target="#question-19">Question 19</a></li>
+  <li><a href="#question-20" id="toc-question-20" class="nav-link" data-scroll-target="#question-20">Question 20</a></li>
+  <li><a href="#question-21" id="toc-question-21" class="nav-link" data-scroll-target="#question-21">Question 21</a></li>
+  <li><a href="#question-22" id="toc-question-22" class="nav-link" data-scroll-target="#question-22">Question 22</a></li>
+  <li><a href="#question-23" id="toc-question-23" class="nav-link" data-scroll-target="#question-23">Question 23</a></li>
+  <li><a href="#question-24" id="toc-question-24" class="nav-link" data-scroll-target="#question-24">Question 24</a></li>
+  <li><a href="#question-25" id="toc-question-25" class="nav-link" data-scroll-target="#question-25">Question 25</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#general-social-survey" id="toc-general-social-survey" class="nav-link" data-scroll-target="#general-social-survey">General Social Survey</a>
+  <ul class="collapse">
+<li><a href="#question-26" id="toc-question-26" class="nav-link" data-scroll-target="#question-26">Question 26</a></li>
+  <li><a href="#question-27" id="toc-question-27" class="nav-link" data-scroll-target="#question-27">Question 27</a></li>
+  <li><a href="#question-28" id="toc-question-28" class="nav-link" data-scroll-target="#question-28">Question 28</a></li>
+  <li><a href="#question-29" id="toc-question-29" class="nav-link" data-scroll-target="#question-29">Question 29</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#diamonds" id="toc-diamonds" class="nav-link" data-scroll-target="#diamonds">Diamonds</a>
+  <ul class="collapse">
+<li><a href="#question-30" id="toc-question-30" class="nav-link" data-scroll-target="#question-30">Question 30</a></li>
+  <li><a href="#question-31" id="toc-question-31" class="nav-link" data-scroll-target="#question-31">Question 31</a></li>
+  <li><a href="#question-32" id="toc-question-32" class="nav-link" data-scroll-target="#question-32">Question 32</a></li>
+  <li><a href="#question-33" id="toc-question-33" class="nav-link" data-scroll-target="#question-33">Question 33</a></li>
+  <li><a href="#question-34" id="toc-question-34" class="nav-link" data-scroll-target="#question-34">Question 34</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#palmer-penguins" id="toc-palmer-penguins" class="nav-link" data-scroll-target="#palmer-penguins">Palmer penguins</a>
+  <ul class="collapse">
+<li><a href="#question-35" id="toc-question-35" class="nav-link" data-scroll-target="#question-35">Question 35</a></li>
+  <li><a href="#question-36" id="toc-question-36" class="nav-link" data-scroll-target="#question-36">Question 36</a></li>
+  <li><a href="#question-37" id="toc-question-37" class="nav-link" data-scroll-target="#question-37">Question 37</a></li>
+  <li><a href="#question-38" id="toc-question-38" class="nav-link" data-scroll-target="#question-38">Question 38</a></li>
+  <li><a href="#question-39" id="toc-question-39" class="nav-link" data-scroll-target="#question-39">Question 39</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#building-a-spam-filter" id="toc-building-a-spam-filter" class="nav-link" data-scroll-target="#building-a-spam-filter">Building a spam filter</a>
+  <ul class="collapse">
+<li><a href="#question-40" id="toc-question-40" class="nav-link" data-scroll-target="#question-40">Question 40</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#bootstrapping" id="toc-bootstrapping" class="nav-link" data-scroll-target="#bootstrapping">Bootstrapping</a>
+  <ul class="collapse">
+<li><a href="#question-41" id="toc-question-41" class="nav-link" data-scroll-target="#question-41">Question 41</a></li>
+  <li><a href="#question-42" id="toc-question-42" class="nav-link" data-scroll-target="#question-42">Question 42</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#movies" id="toc-movies" class="nav-link" data-scroll-target="#movies">Movies</a>
+  <ul class="collapse">
+<li><a href="#question-43" id="toc-question-43" class="nav-link" data-scroll-target="#question-43">Question 43</a></li>
+  <li><a href="#question-44" id="toc-question-44" class="nav-link" data-scroll-target="#question-44">Question 44</a></li>
+  <li><a href="#question-45" id="toc-question-45" class="nav-link" data-scroll-target="#question-45">Question 45</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#blizzard-salaries" id="toc-blizzard-salaries" class="nav-link" data-scroll-target="#blizzard-salaries">Blizzard salaries</a>
+  <ul class="collapse">
+<li><a href="#question-46" id="toc-question-46" class="nav-link" data-scroll-target="#question-46">Question 46</a></li>
+  </ul>
+</li>
+  </ul><div class="toc-actions"><ul><li><a href="https://github.com/sta199-f26/sta199-f26.github.io/edit/main/exam-review/final-exam-review.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/sta199-f26/sta199-f26.github.io/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div><div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="final-exam-review.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></nav>
+    </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
-
-
-<header id="title-block-header" class="quarto-title-block default">
-<div class="quarto-title">
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block default"><div class="quarto-title">
 <h1 class="title">Final exam review</h1>
 <p class="subtitle lead">Questions</p>
 </div>
@@ -533,15 +667,930 @@ ul.task-list li input[type="checkbox"] {
   
 
 
-</header>
+</header><div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Suggested answers can be found <a href="../exam-review/final-exam-review-A.html">here</a>, but resist the urge to peek before you go through it yourself.</p>
+</div>
+</div>
+<section id="medley" class="level1"><h1>Medley</h1>
+<section id="question-1" class="level2"><h2 class="anchored" data-anchor-id="question-1">Question 1</h2>
+<p>Which of the following creates a scatterplot of <code>score</code> vs.&nbsp;<code>runtime</code> from a data frame called <code>movies</code>, where <strong>all</strong> points are blue and there is no legend?</p>
+<ol type="a">
+<li><div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">ggplot</span><span class="op">(</span><span class="va">movies</span>, <span class="fu">aes</span><span class="op">(</span>x <span class="op">=</span> <span class="va">runtime</span>, y <span class="op">=</span> <span class="va">score</span>, color <span class="op">=</span> <span class="st">"blue"</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">geom_point</span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div></li>
+<li><div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">ggplot</span><span class="op">(</span><span class="va">movies</span>, <span class="fu">aes</span><span class="op">(</span>x <span class="op">=</span> <span class="va">runtime</span>, y <span class="op">=</span> <span class="va">score</span>, color <span class="op">=</span> <span class="va">blue</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">geom_point</span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div></li>
+<li><div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">ggplot</span><span class="op">(</span><span class="va">movies</span>, <span class="fu">aes</span><span class="op">(</span>x <span class="op">=</span> <span class="va">runtime</span>, y <span class="op">=</span> <span class="va">score</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">geom_point</span><span class="op">(</span><span class="fu">aes</span><span class="op">(</span>color <span class="op">=</span> <span class="st">"blue"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div></li>
+<li><div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">ggplot</span><span class="op">(</span><span class="va">movies</span>, <span class="fu">aes</span><span class="op">(</span>x <span class="op">=</span> <span class="va">runtime</span>, y <span class="op">=</span> <span class="va">score</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">geom_point</span><span class="op">(</span>color <span class="op">=</span> <span class="st">"blue"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div></li>
+</ol></section><section id="question-2" class="level2"><h2 class="anchored" data-anchor-id="question-2">Question 2</h2>
+<p>The data frame <code>df_scores</code> is shown below.</p>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 5 × 3
+     id group score
+  &lt;int&gt; &lt;chr&gt; &lt;dbl&gt;
+1     1 A        50
+2     2 B        40
+3     3 A        30
+4     4 B        NA
+5     5 C        10</code></pre>
+</div>
+</div>
+<p>How many rows does the result of the following pipeline have?</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">df_scores</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span><span class="va">group</span> <span class="op">!=</span> <span class="st">"A"</span>, <span class="va">score</span> <span class="op">&lt;</span> <span class="fl">45</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ol type="a">
+<li><p>1</p></li>
+<li><p>2</p></li>
+<li><p>3</p></li>
+<li><p>4</p></li>
+</ol></section><section id="question-3" class="level2"><h2 class="anchored" data-anchor-id="question-3">Question 3</h2>
+<p>The data frame <code>quizzes</code> is shown below.</p>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 4
+  student quiz_1 quiz_2 quiz_3
+  &lt;chr&gt;    &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;
+1 Ada          8      9     10
+2 Ben          6      7      9
+3 Cal          9      7      8</code></pre>
+</div>
+</div>
+<p>You want to make a plot that starts with <code>ggplot(aes(x = quiz, y = score, color = student))</code>. Which of the following prepares the data for this plot?</p>
+<ol type="a">
+<li><p><code>quizzes |&gt; pivot_wider(names_from = quiz, values_from = score)</code></p></li>
+<li><p><code>quizzes |&gt; pivot_longer(cols = student, names_to = "quiz", values_to = "score")</code></p></li>
+<li><p><code>quizzes |&gt; pivot_longer(cols = !student, names_to = "quiz", values_to = "score")</code></p></li>
+<li><p><code>quizzes |&gt; pivot_longer(cols = !student, names_to = "score", values_to = "quiz")</code></p></li>
+</ol></section><section id="question-4" class="level2"><h2 class="anchored" data-anchor-id="question-4">Question 4</h2>
+<p>The data frames <code>students</code> and <code>exams</code> are shown below.</p>
+<div class="cell quarto-layout-panel" data-layout-ncol="2">
+<div class="quarto-layout-row">
+<div class="cell-output cell-output-stdout quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<pre><code># A tibble: 3 × 2
+     id name 
+  &lt;dbl&gt; &lt;chr&gt;
+1     1 Ada  
+2     2 Ben  
+3     3 Cal  </code></pre>
+</div>
+<div class="cell-output cell-output-stdout quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<pre><code># A tibble: 3 × 2
+     id  exam
+  &lt;dbl&gt; &lt;dbl&gt;
+1     1    95
+2     2    88
+3     4    91</code></pre>
+</div>
+</div>
+</div>
+<p>Which function goes in the blank to get the output shown below?</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>students <span class="sc">|&gt;</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>   <span class="fu">_____</span>(exams, <span class="fu">join_by</span>(id))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 3
+     id name   exam
+  &lt;dbl&gt; &lt;chr&gt; &lt;dbl&gt;
+1     1 Ada      95
+2     2 Ben      88
+3     4 &lt;NA&gt;     91</code></pre>
+</div>
+</div>
+<ol type="a">
+<li><p><code>anti_join</code></p></li>
+<li><p><code>full_join</code></p></li>
+<li><p><code>inner_join</code></p></li>
+<li><p><code>left_join</code></p></li>
+<li><p><code>right_join</code></p></li>
+</ol></section><section id="question-5" class="level2"><h2 class="anchored" data-anchor-id="question-5">Question 5</h2>
+<p>What is the output of <code>typeof(c(FALSE, 3L, 1.2))</code>?</p>
+<ol type="a">
+<li><p><code>"character"</code></p></li>
+<li><p><code>"double"</code></p></li>
+<li><p><code>"integer"</code></p></li>
+<li><p><code>"logical"</code></p></li>
+</ol></section><section id="question-6" class="level2"><h2 class="anchored" data-anchor-id="question-6">Question 6</h2>
+<p>The first few lines of the file <code>survey.csv</code> are shown below.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>Dining survey</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>Collected in Fall 2026</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>name,year,visits</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>Ada,Junior,12</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>Ben,N/A,7</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>Cal,Senior,N/A</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Which of the following reads this file in with the correct column names and with each <code>N/A</code> treated as a missing value?</p>
+<ol type="a">
+<li><p><code>read_csv("survey.csv", na = c("", "NA", "N/A"))</code></p></li>
+<li><p><code>read_csv("survey.csv", skip = 2, na = c("", "NA", "N/A"))</code></p></li>
+<li><p><code>read_csv("survey.csv", skip = 3, na = c("", "NA", "N/A"))</code></p></li>
+<li><p><code>read_csv("survey.csv", skip = 2)</code></p></li>
+</ol></section><section id="question-7" class="level2"><h2 class="anchored" data-anchor-id="question-7">Question 7</h2>
+<p>When we scraped opinion articles from The Chronicle, we wrote the scraping code in an R script, saved the scraped data to a file, and then read that file into a Quarto document for the analysis. What is the main reason for <strong>not</strong> putting the scraping code directly in the Quarto document?</p>
+<ol type="a">
+<li><p>The <strong>rvest</strong> package doesn’t work in Quarto documents.</p></li>
+<li><p>Quarto documents can’t display data that come from the web.</p></li>
+<li><p>The website would be scraped again each time the document is rendered.</p></li>
+<li><p>Data scraped in a Quarto document can’t be saved as a CSV file.</p></li>
+</ol></section><section id="question-8" class="level2"><h2 class="anchored" data-anchor-id="question-8">Question 8</h2>
+<p>A poll of a random sample of likely voters finds that 48% support Candidate A and 46% support Candidate B, with a margin of error of <span class="math inline">\(\pm\)</span> 3 percentage points for each estimate. Which of the following headlines represents these results most responsibly?</p>
+<ol type="a">
+<li><p>“Candidate A will win the election”</p></li>
+<li><p>“Candidate A is ahead of Candidate B among all voters”</p></li>
+<li><p>“Support for Candidate A is exactly 2 percentage points higher than support for Candidate B”</p></li>
+<li><p>“No clear leader: the difference between the candidates is within the poll’s uncertainty”</p></li>
+</ol></section><section id="question-9" class="level2"><h2 class="anchored" data-anchor-id="question-9">Question 9</h2>
+<p>A company trains a model on its past hiring decisions to predict which applicants to interview. Gender is not one of the predictors in the model, so the company claims that the model can’t be biased by gender. Which of the following is the best response to this claim?</p>
+<ol type="a">
+<li><p>The claim is wrong. Other predictors can act as proxies for gender, and past hiring decisions may themselves be biased.</p></li>
+<li><p>The claim is wrong. A model can only be unbiased if it includes all available variables, including gender.</p></li>
+<li><p>The claim is correct. A model can’t use information that isn’t one of its predictors.</p></li>
+<li><p>The claim is correct, as long as the model is trained on a large enough number of past decisions.</p></li>
+</ol></section><section id="question-10" class="level2"><h2 class="anchored" data-anchor-id="question-10">Question 10</h2>
+<p>A model predicts a wait time of 7 minutes for a campus bus that actually arrives after 5.5 minutes. Which of the following is true?</p>
+<ol type="a">
+<li><p>The residual is 1.5, the model underpredicted the wait time.</p></li>
+<li><p>The residual is 1.5, the model overpredicted the wait time.</p></li>
+<li><p>The residual is -1.5, the model overpredicted the wait time.</p></li>
+<li><p>The residual is -1.5, the model underpredicted the wait time.</p></li>
+</ol></section><section id="question-11" class="level2"><h2 class="anchored" data-anchor-id="question-11">Question 11</h2>
+<p>In which case is a linear model most appropriate?</p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><a href="final-exam-review_files/figure-html/unnamed-chunk-8-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="final-exam-review_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid figure-img" width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</section><section id="question-12" class="level2"><h2 class="anchored" data-anchor-id="question-12">Question 12</h2>
+<p>In the plot below, the solid line is the least squares regression line fit to all of the points, and the dashed line is the least squares regression line fit without the point marked with a triangle.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><a href="final-exam-review_files/figure-html/influential-point-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img src="final-exam-review_files/figure-html/influential-point-1.png" class="img-fluid figure-img" width="480"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Which of the following best describes the point marked with a triangle?</p>
+<ol type="a">
+<li><p>It is neither a leverage point nor an influential point.</p></li>
+<li><p>It is a leverage point, but not an influential point.</p></li>
+<li><p>It is an influential point, but not a leverage point.</p></li>
+<li><p>It is both a leverage point and an influential point.</p></li>
+</ol></section><section id="question-13" class="level2"><h2 class="anchored" data-anchor-id="question-13">Question 13</h2>
+<p>Which of the following is true about the models below? Note that both models are fit to equally sized datasets (n = 100).</p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><a href="final-exam-review_files/figure-html/unnamed-chunk-9-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3"><img src="final-exam-review_files/figure-html/unnamed-chunk-9-1.png" class="img-fluid figure-img" width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<ol type="a">
+<li><p>AUC of Model I &gt; AUC of Model II</p></li>
+<li><p>p-value for the slope of Model I &gt; p-value for the slope of Model II</p></li>
+<li><p>R-squared of Model I &gt; R-squared of Model II</p></li>
+<li><p>Log-odds of Model I &gt; Log-odds of Model II</p></li>
+</ol></section><section id="question-14" class="level2"><h2 class="anchored" data-anchor-id="question-14">Question 14</h2>
+<p>You’re using backward elimination with adjusted <span class="math inline">\(R^2\)</span> to select a model for predicting the prices of used cars. You start with a full model with three predictors: <code>age</code>, <code>mileage</code>, and <code>color</code>. The adjusted <span class="math inline">\(R^2\)</span> values of the full model and of the models with one predictor removed are shown below.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead><tr class="header">
+<th>Predictor removed</th>
+<th>Adjusted <span class="math inline">\(R^2\)</span>
+</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>None (full model)</td>
+<td>0.782</td>
+</tr>
+<tr class="even">
+<td><code>age</code></td>
+<td>0.701</td>
+</tr>
+<tr class="odd">
+<td><code>mileage</code></td>
+<td>0.745</td>
+</tr>
+<tr class="even">
+<td><code>color</code></td>
+<td>0.786</td>
+</tr>
+</tbody>
+</table>
+<p>What should you do in this step?</p>
+<ol type="a">
+<li><p>Remove <code>age</code>, since removing it changes adjusted <span class="math inline">\(R^2\)</span> the most.</p></li>
+<li><p>Remove <code>mileage</code>, since its adjusted <span class="math inline">\(R^2\)</span> is between the other two.</p></li>
+<li><p>Remove <code>color</code>, since removing it results in the highest adjusted <span class="math inline">\(R^2\)</span>.</p></li>
+<li><p>Keep all three predictors, since the full model always has the highest adjusted <span class="math inline">\(R^2\)</span>.</p></li>
+</ol></section><section id="question-15" class="level2"><h2 class="anchored" data-anchor-id="question-15">Question 15</h2>
+<p>In logistic regression, the response variable <code>y</code> is what type?</p>
+<ol type="a">
+<li><p>Numerical continuous.</p></li>
+<li><p>Numerical discrete.</p></li>
+<li><p>Categorical with two levels.</p></li>
+<li><p>Categorical with three levels.</p></li>
+</ol></section><section id="question-16" class="level2"><h2 class="anchored" data-anchor-id="question-16">Question 16</h2>
+<p>A logistic regression model predicts whether an email is spam, where spam is the <strong>positive</strong> outcome. The model misclassifies an email from your grandmother as spam. That’s an example of a…</p>
+<ol type="a">
+<li><p>False positive.</p></li>
+<li><p>False negative.</p></li>
+</ol></section><section id="question-17" class="level2"><h2 class="anchored" data-anchor-id="question-17">Question 17</h2>
+<p>You fit a logistic regression model with many predictors to a training set. The model correctly classifies 98% of the observations in the training set but only 61% of the observations in the testing set. Which of the following is the best explanation for this?</p>
+<ol type="a">
+<li><p>The model is overfit: it captured random noise in the training set that doesn’t generalize to new data.</p></li>
+<li><p>The model has too few predictors to capture the relationships in the training set.</p></li>
+<li><p>The testing set should have been used to fit the model as well.</p></li>
+<li><p>The model has high sensitivity but low specificity.</p></li>
+</ol></section><section id="question-18" class="level2"><h2 class="anchored" data-anchor-id="question-18">Question 18</h2>
+<p>A hospital uses a model to screen patients for a serious disease that is treatable if caught early. Patients who are classified as positive get an inexpensive and safe follow-up test. Missing a patient who has the disease is much worse than sending a healthy patient to the follow-up test. Which of the following should the hospital prioritize when choosing a classification threshold?</p>
+<ol type="a">
+<li><p>High specificity, to keep the false negative rate low.</p></li>
+<li><p>High specificity, to keep the false positive rate low.</p></li>
+<li><p>High sensitivity, to keep the false negative rate low.</p></li>
+<li><p>High sensitivity, to keep the false positive rate low.</p></li>
+</ol></section><section id="question-19" class="level2"><h2 class="anchored" data-anchor-id="question-19">Question 19</h2>
+<p>What is sampling variability?</p>
+<ol type="a">
+<li><p>The variability of the outcome variable.</p></li>
+<li><p>The variability of a statistic across different samples from the same population.</p></li>
+<li><p>The difference between a treatment and control group.</p></li>
+<li><p>The variability across different models.</p></li>
+</ol></section><section id="question-20" class="level2"><h2 class="anchored" data-anchor-id="question-20">Question 20</h2>
+<p>Which of the following is true about bootstrapping?</p>
+<ol type="a">
+<li><p>Bootstrap samples are drawn from the original sample with replacement.</p></li>
+<li><p>Bootstrap samples are the same size (n) as our original sample.</p></li>
+<li><p>The bootstrap uses the original sample to approximate the entire population.</p></li>
+<li><p>All of the above.</p></li>
+</ol></section><section id="question-21" class="level2"><h2 class="anchored" data-anchor-id="question-21">Question 21</h2>
+<p>How much of a distribution is to the <strong>right</strong> of its 0.975 quantile?</p>
+<ol type="a">
+<li><p>0.975%</p></li>
+<li><p>2.5%</p></li>
+<li><p>50%</p></li>
+<li><p>97.5%</p></li>
+</ol></section><section id="question-22" class="level2"><h2 class="anchored" data-anchor-id="question-22">Question 22</h2>
+<p>A survey based on a random sample of 2,045 American teenagers found that a 95% confidence interval for the mean number of texts sent per month was (1450, 1550). A valid interpretation of this interval is</p>
+<ol type="a">
+<li><p>95% of all teens who text send between 1450 and 1550 text messages per month.</p></li>
+<li><p>If a new survey with the same sample size were to be taken, there is a 95% chance that the mean number of texts in the sample would be between 1450 and 1550.</p></li>
+<li><p>We are 95% confident that the mean number of texts per month of all American teens is between 1450 and 1550.</p></li>
+<li><p>We are 95% confident that, were we to repeat this survey, the mean number of texts per month of those taking part in the survey would be between 1450 and 1550.</p></li>
+</ol></section><section id="question-23" class="level2"><h2 class="anchored" data-anchor-id="question-23">Question 23</h2>
+<p>You fit a model predicting exam score from hours of study, using a random sample of students, and the slope is 5 points per hour. You then construct a bootstrap distribution of the slope, and its standard deviation is 0.5. Using the standard error method, what are the approximate margin of error and 95% confidence interval for the slope?</p>
+<ol type="a">
+<li><p>Margin of error: 0.5, confidence interval: (4.5, 5.5)</p></li>
+<li><p>Margin of error: 1, confidence interval: (4, 6)</p></li>
+<li><p>Margin of error: 1, confidence interval: (-1, 1)</p></li>
+<li><p>Margin of error: 2, confidence interval: (3, 7)</p></li>
+</ol></section><section id="question-24" class="level2"><h2 class="anchored" data-anchor-id="question-24">Question 24</h2>
+<p>If the p-value is 0.06 and our discernibility level is 0.01, what do we do?</p>
+<ol type="a">
+<li><p>Accept the null.</p></li>
+<li><p>Fail to reject the null.</p></li>
+<li><p>Reject the null.</p></li>
+<li><p>Eat the null.</p></li>
+</ol></section><section id="question-25" class="level2"><h2 class="anchored" data-anchor-id="question-25">Question 25</h2>
+<p>If the p-value is 0.0342 and our discernibility level is 0.05, what do we do?</p>
+<ol type="a">
+<li><p>Reject the null.</p></li>
+<li><p>Accept the null.</p></li>
+<li><p>Fail to reject the null.</p></li>
+<li><p>Reject the alternative.</p></li>
+</ol>
+<div style="page-break-after: always;"></div>
+</section></section><section id="general-social-survey" class="level1"><h1>General Social Survey</h1>
+<p>The General Social Survey is a high-quality survey which gathers data on American society and opinions, conducted since 1972. This data set is a sample of 500 entries from the GSS, spanning years 1973-2018, including demographic markers and some economic variables.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">gss</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 500 × 11
+    year   age sex    college   partyid hompop hours income class finrela weight
+   &lt;dbl&gt; &lt;dbl&gt; &lt;fct&gt;  &lt;fct&gt;     &lt;fct&gt;    &lt;dbl&gt; &lt;dbl&gt; &lt;ord&gt;  &lt;fct&gt; &lt;fct&gt;    &lt;dbl&gt;
+ 1  2014    36 male   degree    ind          3    50 $2500… midd… below …  0.896
+ 2  1994    34 female no degree rep          4    31 $2000… work… below …  1.08 
+ 3  1998    24 male   degree    ind          1    40 $2500… work… below …  0.550
+ 4  1996    42 male   no degree ind          4    40 $2500… work… above …  1.09 
+ 5  1994    31 male   degree    rep          2    40 $2500… midd… above …  1.08 
+ 6  1996    32 female no degree rep          4    53 $2500… midd… average  1.09 
+ 7  1990    48 female no degree dem          2    32 $2500… work… below …  1.06 
+ 8  2016    36 female degree    ind          1    20 $2500… midd… above …  0.478
+ 9  2000    30 female degree    rep          5    40 $2500… midd… average  1.10 
+10  1998    33 female no degree dem          2    40 $1500… work… far be…  0.550
+# ℹ 490 more rows</code></pre>
+</div>
+</div>
+<p>Suppose you want to estimate the correlation between <code>hours</code> (number of hours worked in week before survey, truncated at 89) and <code>age</code> (age at time of survey, truncated at 89).</p>
+<section id="question-26" class="level2"><h2 class="anchored" data-anchor-id="question-26">Question 26</h2>
+<p>Which of the following is the <strong>best</strong> estimate of the correlation between <code>hours</code> and <code>age</code>?</p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><a href="final-exam-review_files/figure-html/unnamed-chunk-11-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4"><img src="final-exam-review_files/figure-html/unnamed-chunk-11-1.png" class="img-fluid figure-img" width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<ol type="a">
+<li><p>-0.7</p></li>
+<li><p>0</p></li>
+<li><p>0.9</p></li>
+<li><p>0.6</p></li>
+</ol></section><section id="question-27" class="level2"><h2 class="anchored" data-anchor-id="question-27">Question 27</h2>
+<p>Fill in the blank in the code below for computing the correlation between <code>hours</code> and <code>age</code>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>gss <span class="sc">|&gt;</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">_____</span>(<span class="at">r =</span> <span class="fu">cor</span>(hours, age))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ol type="a">
+<li><p><code>filter</code></p></li>
+<li><p><code>mutate</code></p></li>
+<li><p><code>summarize</code></p></li>
+<li><p><code>group_by</code></p></li>
+</ol></section><section id="question-28" class="level2"><h2 class="anchored" data-anchor-id="question-28">Question 28</h2>
+<p>Fill in the blanks in the code below for simulating the bootstrap distribution of the correlation between <code>hours</code> and <code>age</code> using 1,000 bootstrap samples.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>gss <span class="sc">|&gt;</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>   <span class="fu">specify</span>(hours <span class="sc">~</span> age) <span class="sc">|&gt;</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>   _[BLANK <span class="dv">1</span>]<span class="fu">_</span>(<span class="at">reps =</span> <span class="dv">1000</span>, <span class="at">type =</span> <span class="st">"_[BLANK 2]_"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>   <span class="fu">calculate</span>(<span class="at">stat =</span> <span class="st">"correlation"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ol type="a">
+<li><p>BLANK 1: <code>hypothesize</code>, BLANK 2: <code>bootstrap</code></p></li>
+<li><p>BLANK 1: <code>mutate</code>, BLANK 2: <code>permute</code></p></li>
+<li><p>BLANK 1: <code>generate</code>, BLANK 2: <code>bootstrap</code></p></li>
+<li><p>BLANK 1: <code>generate</code>, BLANK 2: <code>permute</code></p></li>
+</ol></section><section id="question-29" class="level2"><h2 class="anchored" data-anchor-id="question-29">Question 29</h2>
+<p>The bootstrap distribution from the previous question is visualized below. What is the approximate 95% confidence interval for the correlation between <code>hours</code> and <code>age</code>?</p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><a href="final-exam-review_files/figure-html/unnamed-chunk-14-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5"><img src="final-exam-review_files/figure-html/unnamed-chunk-14-1.png" class="img-fluid figure-img" width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<ol type="a">
+<li><p>(-0.15, 0.15)</p></li>
+<li><p>(-0.10, 0.10)</p></li>
+<li><p>(-0.05, 0.05)</p></li>
+<li><p>(0.05, 0.15)</p></li>
+</ol>
+<div style="page-break-after: always;"></div>
+</section></section><section id="diamonds" class="level1"><h1>Diamonds</h1>
+<p>In this part, you’ll work with a random sample of 1,000 diamonds from the <code>diamonds</code> dataset in the <strong>ggplot2</strong> package. The data frame is called <code>diamonds_review</code>, and the variables we’ll use are:</p>
+<table class="caption-top table">
+<thead><tr class="header">
+<th style="text-align: left;">Variable</th>
+<th style="text-align: left;">Description</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>carat</code></td>
+<td style="text-align: left;">Weight of the diamond, in carats</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>cut</code></td>
+<td style="text-align: left;">Quality of the cut: Fair, Good, Very Good, Premium, or Ideal</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>color</code></td>
+<td style="text-align: left;">Diamond color, from D (best) to J (worst)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>price</code></td>
+<td style="text-align: left;">Price, in US dollars</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>ideal</code></td>
+<td style="text-align: left;">Whether the diamond has an Ideal cut: <code>"No"</code> or <code>"Yes"</code>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1,000 × 5
+   carat cut       color price ideal
+   &lt;dbl&gt; &lt;ord&gt;     &lt;ord&gt; &lt;int&gt; &lt;fct&gt;
+ 1  0.58 Ideal     H      1421 Yes  
+ 2  1.31 Ideal     H      7519 Yes  
+ 3  1.54 Fair      I      6375 No   
+ 4  0.51 Very Good G      1438 No   
+ 5  1.28 Ideal     F     12841 Yes  
+ 6  0.3  Premium   G       776 No   
+ 7  1.05 Ideal     G      4608 Yes  
+ 8  0.51 Ideal     I      1575 Yes  
+ 9  1.07 Premium   H      4194 No   
+10  0.52 Premium   G      1577 No   
+# ℹ 990 more rows</code></pre>
+</div>
+</div>
+<section id="question-30" class="level2"><h2 class="anchored" data-anchor-id="question-30">Question 30</h2>
+<p>Consider the following code and its output.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">diamonds_review</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">count</span><span class="op">(</span><span class="va">cut</span>, <span class="va">color</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">pivot_wider</span><span class="op">(</span>names_from <span class="op">=</span> <span class="va">color</span>, values_from <span class="op">=</span> <span class="va">n</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 5 × 8
+  cut           D     E     F     G     H     I     J
+  &lt;ord&gt;     &lt;int&gt; &lt;int&gt; &lt;int&gt; &lt;int&gt; &lt;int&gt; &lt;int&gt; &lt;int&gt;
+1 Fair          2     4     8     4     7     8     4
+2 Good         15    20    16    17     9     8     5
+3 Very Good    27    34    48    44    29    17    10
+4 Premium      33    39    33    46    57    25    13
+5 Ideal        50    81    69    83    70    43    22</code></pre>
+</div>
+</div>
+<p>Which of the following are <strong>TRUE</strong>? <strong>Select all that apply.</strong></p>
+<ol type="a">
+<li><p>Each row of the output represents a diamond.</p></li>
+<li><p>The output has 5 rows and 8 columns.</p></li>
+<li><p>Without the last step, the result would have 35 rows and 3 columns.</p></li>
+<li><p>The values in the D through J columns are mean prices.</p></li>
+<li><p>A stacked bar plot would be appropriate for visualizing the relationship between <code>cut</code> and <code>color</code>.</p></li>
+</ol></section><section id="question-31" class="level2"><h2 class="anchored" data-anchor-id="question-31">Question 31</h2>
+<p>A teammate wants a data frame containing only the diamonds in <code>diamonds_review</code> with Fair, Good, or Very Good cuts, with the same columns as <code>diamonds_review</code>. They plan to use a join, and create the following data frame.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">cuts_of_interest_df</span> <span class="op">&lt;-</span> <span class="fu">tibble</span><span class="op">(</span>cut <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Fair"</span>, <span class="st">"Good"</span>, <span class="st">"Very Good"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>All three of these cut levels appear in <code>diamonds_review</code>, and each appears exactly once in <code>cuts_of_interest_df</code>. Which of the following returns the data frame your teammate wants, ignoring row order and variable types? <strong>Select all that apply.</strong></p>
+<ol type="a">
+<li><p><code>diamonds_review |&gt; inner_join(cuts_of_interest_df, by = join_by(cut))</code></p></li>
+<li><p><code>diamonds_review |&gt; left_join(cuts_of_interest_df, by = join_by(cut))</code></p></li>
+<li><p><code>diamonds_review |&gt; right_join(cuts_of_interest_df, by = join_by(cut))</code></p></li>
+<li><p><code>diamonds_review |&gt; full_join(cuts_of_interest_df, by = join_by(cut))</code></p></li>
+</ol></section><section id="question-32" class="level2"><h2 class="anchored" data-anchor-id="question-32">Question 32</h2>
+<p>Instead of using a join, another teammate uses the pipeline below to create a data frame called <code>diamonds_selected</code> containing only diamonds with Fair, Good, or Very Good cuts, and saves it to <code>data/diamonds-selected.csv</code>. Assume the <code>data</code> folder already exists.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>cuts_of_interest <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Fair"</span>, <span class="st">"Good"</span>, <span class="st">"Very Good"</span>)</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>diamonds_selected <span class="ot">&lt;-</span> diamonds_review <span class="sc">|&gt;</span></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>  _[BLANK <span class="dv">1</span>]<span class="fu">_</span>(cut _[BLANK <span class="dv">2</span>]_ cuts_of_interest)</span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>_[BLANK <span class="dv">3</span>]<span class="fu">_</span>(diamonds_selected, <span class="st">"data/diamonds-selected.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Fill in the three blanks.</p>
+</section><section id="question-33" class="level2"><h2 class="anchored" data-anchor-id="question-33">Question 33</h2>
+<p>You want to classify diamonds as having an Ideal cut or not. You split the data and fit two logistic regression models to the training set: one using weight and price, and another using weight alone.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">221</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">diamonds_review_split</span> <span class="op">&lt;-</span> <span class="fu">initial_split</span><span class="op">(</span><span class="va">diamonds_review</span>, prop <span class="op">=</span> <span class="fl">0.75</span><span class="op">)</span></span>
+<span><span class="va">diamonds_review_train</span> <span class="op">&lt;-</span> <span class="fu">training</span><span class="op">(</span><span class="va">diamonds_review_split</span><span class="op">)</span></span>
+<span><span class="va">diamonds_review_test</span> <span class="op">&lt;-</span> <span class="fu">testing</span><span class="op">(</span><span class="va">diamonds_review_split</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">diamonds_ideal_fit</span> <span class="op">&lt;-</span> <span class="fu">logistic_reg</span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">fit</span><span class="op">(</span><span class="va">ideal</span> <span class="op">~</span> <span class="va">carat</span> <span class="op">+</span> <span class="va">price</span>, data <span class="op">=</span> <span class="va">diamonds_review_train</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">diamonds_carat_fit</span> <span class="op">&lt;-</span> <span class="fu">logistic_reg</span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">fit</span><span class="op">(</span><span class="va">ideal</span> <span class="op">~</span> <span class="va">carat</span>, data <span class="op">=</span> <span class="va">diamonds_review_train</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The area under the ROC curve (AUC) for each model, evaluated on the same testing set and treating <code>"Yes"</code> as the <strong>positive</strong> outcome, is shown below.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">diamonds_review_aug</span> <span class="op">&lt;-</span> <span class="fu">augment</span><span class="op">(</span></span>
+<span>  <span class="va">diamonds_ideal_fit</span>,</span>
+<span>  new_data <span class="op">=</span> <span class="va">diamonds_review_test</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">diamonds_carat_aug</span> <span class="op">&lt;-</span> <span class="fu">augment</span><span class="op">(</span></span>
+<span>  <span class="va">diamonds_carat_fit</span>,</span>
+<span>  new_data <span class="op">=</span> <span class="va">diamonds_review_test</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu">bind_rows</span><span class="op">(</span></span>
+<span>  <span class="fu">roc_auc</span><span class="op">(</span></span>
+<span>    <span class="va">diamonds_review_aug</span>,</span>
+<span>    truth <span class="op">=</span> <span class="va">ideal</span>,</span>
+<span>    <span class="va">.pred_Yes</span>,</span>
+<span>    event_level <span class="op">=</span> <span class="st">"second"</span></span>
+<span>  <span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>    <span class="fu">mutate</span><span class="op">(</span>model <span class="op">=</span> <span class="st">"carat + price"</span><span class="op">)</span>,</span>
+<span>  <span class="fu">roc_auc</span><span class="op">(</span></span>
+<span>    <span class="va">diamonds_carat_aug</span>,</span>
+<span>    truth <span class="op">=</span> <span class="va">ideal</span>,</span>
+<span>    <span class="va">.pred_Yes</span>,</span>
+<span>    event_level <span class="op">=</span> <span class="st">"second"</span></span>
+<span>  <span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>    <span class="fu">mutate</span><span class="op">(</span>model <span class="op">=</span> <span class="st">"carat only"</span><span class="op">)</span></span>
+<span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">select</span><span class="op">(</span><span class="va">model</span>, <span class="va">.estimate</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 2
+  model         .estimate
+  &lt;chr&gt;             &lt;dbl&gt;
+1 carat + price     0.563
+2 carat only        0.521</code></pre>
+</div>
+</div>
+<p>If your goal is to distinguish Ideal from non-Ideal diamonds across classification thresholds, which model would you choose based on these results?</p>
+<ol type="a">
+<li><p><code>carat + price</code>, since its AUC is higher.</p></li>
+<li><p><code>carat</code> only, since its AUC is lower.</p></li>
+<li><p><code>carat</code> only, since models with fewer predictors always perform better on the testing set.</p></li>
+<li><p>Neither, since the models can only be compared after choosing a classification threshold.</p></li>
+</ol></section><section id="question-34" class="level2"><h2 class="anchored" data-anchor-id="question-34">Question 34</h2>
+<p>The predictions for the testing set from the model using weight and price in Question 33, <code>diamonds_ideal_fit</code>, are summarized below. Treat <code>"Yes"</code> as the <strong>positive</strong> outcome.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">diamonds_review_aug</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">count</span><span class="op">(</span><span class="va">ideal</span>, <span class="va">.pred_class</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 4 × 3
+  ideal .pred_class     n
+  &lt;fct&gt; &lt;fct&gt;       &lt;int&gt;
+1 No    No            119
+2 No    Yes            22
+3 Yes   No             86
+4 Yes   Yes            23</code></pre>
+</div>
+</div>
+<ol type="a">
+<li><p>Identify the number of true positives, false positives, true negatives, and false negatives in the output.</p></li>
+<li><p>Write an expression for the false positive rate, using the counts in the output. You do not need to calculate the final numeric value.</p></li>
+<li><p>Explain why we evaluate these predictions on the testing set rather than the training set.</p></li>
+</ol>
+<div style="page-break-after: always;"></div>
+</section></section><section id="palmer-penguins" class="level1"><h1>Palmer penguins</h1>
+<p>In this part, you’ll work with measurements of penguins observed near Palmer Station, Antarctica. The data frame <code>penguins_review</code> contains the following variables, after removing observations with missing values for these variables.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 31%">
+<col style="width: 68%">
+</colgroup>
+<thead><tr class="header">
+<th style="text-align: left;">Variable</th>
+<th style="text-align: left;">Description</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>species</code></td>
+<td style="text-align: left;">Penguin species: Adelie, Chinstrap, or Gentoo</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>sex</code></td>
+<td style="text-align: left;">Recorded sex: female or male</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>flipper_length_mm</code></td>
+<td style="text-align: left;">Flipper length, in millimeters</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>body_mass_g</code></td>
+<td style="text-align: left;">Body mass, in grams</td>
+</tr>
+</tbody>
+</table>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 333 × 4
+   species sex    flipper_length_mm body_mass_g
+   &lt;fct&gt;   &lt;fct&gt;              &lt;int&gt;       &lt;int&gt;
+ 1 Adelie  male                 181        3750
+ 2 Adelie  female               186        3800
+ 3 Adelie  female               195        3250
+ 4 Adelie  female               193        3450
+ 5 Adelie  male                 190        3650
+ 6 Adelie  female               181        3625
+ 7 Adelie  male                 195        4675
+ 8 Adelie  female               182        3200
+ 9 Adelie  male                 191        3800
+10 Adelie  male                 198        4400
+# ℹ 323 more rows</code></pre>
+</div>
+</div>
+<section id="question-35" class="level2"><h2 class="anchored" data-anchor-id="question-35">Question 35</h2>
+<p>You run the following code to create a new variable in the <code>penguins_review</code> data frame.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">penguins_review</span> <span class="op">|&gt;</span></span>
+<span>   <span class="fu">mutate</span><span class="op">(</span></span>
+<span>      flipper_group <span class="op">=</span> <span class="fu">case_when</span><span class="op">(</span></span>
+<span>         <span class="va">flipper_length_mm</span> <span class="op">&gt;</span> <span class="fl">190</span> <span class="op">~</span> <span class="st">"Medium"</span>,</span>
+<span>         <span class="va">flipper_length_mm</span> <span class="op">&gt;</span> <span class="fl">210</span> <span class="op">~</span> <span class="st">"Long"</span>,</span>
+<span>         .default <span class="op">=</span> <span class="st">"Short"</span></span>
+<span>      <span class="op">)</span></span>
+<span>   <span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>What is the value of <code>flipper_group</code> for a penguin with a flipper length of 220 millimeters?</p>
+<ol type="a">
+<li><p><code>"Medium"</code></p></li>
+<li><p><code>"Long"</code></p></li>
+<li><p><code>"Short"</code></p></li>
+<li><p><code>NA</code></p></li>
+</ol></section><section id="question-36" class="level2"><h2 class="anchored" data-anchor-id="question-36">Question 36</h2>
+<p>Consider the following pipeline. Every combination of <code>species</code> and <code>sex</code> appears in <code>penguins_review</code>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">penguins_review</span> <span class="op">|&gt;</span></span>
+<span>   <span class="fu">group_by</span><span class="op">(</span><span class="va">species</span>, <span class="va">sex</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>   <span class="fu">summarize</span><span class="op">(</span>median_mass <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/median.html">median</a></span><span class="op">(</span><span class="va">body_mass_g</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Which of the following are <strong>TRUE</strong> about the resulting data frame? <strong>Select all that apply.</strong></p>
+<ol type="a">
+<li><p>It has 6 rows.</p></li>
+<li><p>It has 3 columns.</p></li>
+<li><p>It is grouped by both <code>species</code> and <code>sex</code>.</p></li>
+<li><p><code>median_mass</code> gives the median body mass for each distinct combination of species and sex.</p></li>
+<li><p>It has one row for each penguin in the original data frame.</p></li>
+</ol></section><section id="question-37" class="level2"><h2 class="anchored" data-anchor-id="question-37">Question 37</h2>
+<p>You want to create a character variable called <code>mass_group</code> with the following logic:</p>
+<ul>
+<li>Below 3,500 grams: <code>"Small"</code>
+</li>
+<li>At least 3,500 but below 4,500 grams: <code>"Medium"</code>
+</li>
+<li>At least 4,500 grams: <code>"Large"</code>
+</li>
+</ul>
+<p>You also want to move <code>body_mass_g</code> and <code>mass_group</code> to the beginning of the data frame, keeping all other columns. Fill in the five blanks in the pipeline below.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>penguins_review <span class="ot">&lt;-</span> penguins_review <span class="sc">|&gt;</span></span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>  _[BLANK <span class="dv">1</span>]<span class="fu">_</span>(</span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">mass_group =</span> _[BLANK <span class="dv">2</span>]<span class="fu">_</span>(</span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a>      body_mass_g <span class="sc">&lt;</span> <span class="dv">3500</span> <span class="sc">~</span> <span class="st">"Small"</span>,</span>
+<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a>      body_mass_g <span class="sc">&gt;=</span> <span class="dv">3500</span> _[BLANK <span class="dv">3</span>]_ body_mass_g <span class="sc">&lt;</span> <span class="dv">4500</span> <span class="sc">~</span> <span class="st">"Medium"</span>,</span>
+<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a>      body_mass_g _[BLANK <span class="dv">4</span>]_ <span class="dv">4500</span> <span class="sc">~</span> <span class="st">"Large"</span></span>
+<span id="cb30-7"><a href="#cb30-7" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb30-8"><a href="#cb30-8" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb30-9"><a href="#cb30-9" aria-hidden="true" tabindex="-1"></a>  _[BLANK <span class="dv">5</span>]<span class="fu">_</span>(body_mass_g, mass_group)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section><section id="question-38" class="level2"><h2 class="anchored" data-anchor-id="question-38">Question 38</h2>
+<p>You fit a model predicting body mass from flipper length and species.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">penguins_additive_fit</span> <span class="op">&lt;-</span> <span class="fu">linear_reg</span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">fit</span><span class="op">(</span><span class="va">body_mass_g</span> <span class="op">~</span> <span class="va">flipper_length_mm</span> <span class="op">+</span> <span class="va">species</span>, data <span class="op">=</span> <span class="va">penguins_review</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu">tidy</span><span class="op">(</span><span class="va">penguins_additive_fit</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">select</span><span class="op">(</span><span class="va">term</span>, <span class="va">estimate</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 4 × 2
+  term              estimate
+  &lt;chr&gt;                &lt;dbl&gt;
+1 (Intercept)        -4013. 
+2 flipper_length_mm     40.6
+3 speciesChinstrap    -205. 
+4 speciesGentoo        285. </code></pre>
+</div>
+</div>
+<p>Which of the following are <strong>TRUE</strong>? <strong>Select all that apply.</strong></p>
+<ol type="a">
+<li><p>The baseline species is Adelie.</p></li>
+<li><p>The model estimates a different slope for flipper length for each species.</p></li>
+<li><p>The intercept is the predicted body mass, in grams, for an Adelie penguin with a flipper length of 0 millimeters.</p></li>
+<li><p>The coefficient of <code>speciesGentoo</code> is the predicted difference in body mass, in grams, between Gentoo and Adelie penguins with the same flipper length.</p></li>
+<li><p>The intercept describes a typical penguin in these data.</p></li>
+</ol></section><section id="question-39" class="level2"><h2 class="anchored" data-anchor-id="question-39">Question 39</h2>
+<p>You now consider a second model, fit to the same data, that includes an interaction between flipper length and species.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb33"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">penguins_interaction_fit</span> <span class="op">&lt;-</span> <span class="fu">linear_reg</span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">fit</span><span class="op">(</span><span class="va">body_mass_g</span> <span class="op">~</span> <span class="va">flipper_length_mm</span> <span class="op">*</span> <span class="va">species</span>, data <span class="op">=</span> <span class="va">penguins_review</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Compared with the model in Question 38, which of the following <strong>must</strong> be true? <strong>Select all that apply.</strong></p>
+<ol type="a">
+<li><p>The interaction model estimates more coefficients.</p></li>
+<li><p>Its <span class="math inline">\(R^2\)</span> is at least as large.</p></li>
+<li><p>Its adjusted <span class="math inline">\(R^2\)</span> is larger.</p></li>
+<li><p>Its fitted lines for the three species must be parallel.</p></li>
+<li><p>It allows the relationship between flipper length and body mass to have a different slope for each species.</p></li>
+</ol>
+<div style="page-break-after: always;"></div>
+</section></section><section id="building-a-spam-filter" class="level1"><h1>Building a spam filter</h1>
+<p>In this part, we revisit the <code>email</code> data from the Exam 2 review. The outcome variable is <code>spam</code>, which takes the value <code>1</code> if the email is spam, <code>0</code> otherwise.</p>
+<section id="question-40" class="level2"><h2 class="anchored" data-anchor-id="question-40">Question 40</h2>
+<p>A model is fit predicting <code>spam</code> from <code>num_char</code> (the number of characters in the email, in thousands) and <code>winner</code> (whether “winner” appeared in the email: <code>"no"</code> or <code>"yes"</code>).</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb34"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">email_fit</span> <span class="op">&lt;-</span> <span class="fu">logistic_reg</span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">fit</span><span class="op">(</span><span class="va">spam</span> <span class="op">~</span> <span class="va">num_char</span> <span class="op">+</span> <span class="va">winner</span>, data <span class="op">=</span> <span class="fu">openintro</span><span class="fu">::</span><span class="va"><a href="https://openintrostat.github.io/openintro/reference/email.html">email</a></span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu">tidy</span><span class="op">(</span><span class="va">email_fit</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">select</span><span class="op">(</span><span class="va">term</span>, <span class="va">estimate</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">mutate</span><span class="op">(</span>exp_estimate <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html">exp</a></span><span class="op">(</span><span class="va">estimate</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 3
+  term        estimate exp_estimate
+  &lt;chr&gt;          &lt;dbl&gt;        &lt;dbl&gt;
+1 (Intercept)  -1.83          0.161
+2 num_char     -0.0653        0.937
+3 winneryes     1.97          7.14 </code></pre>
+</div>
+</div>
+<p>The model is then used to predict the probability of being spam for three new emails.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb36"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">new_emails</span> <span class="op">&lt;-</span> <span class="fu">tibble</span><span class="op">(</span></span>
+<span>  email <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"C"</span><span class="op">)</span>,</span>
+<span>  num_char <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">5</span>, <span class="fl">6</span>, <span class="fl">5</span><span class="op">)</span>,</span>
+<span>  winner <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"no"</span>, <span class="st">"no"</span>, <span class="st">"yes"</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu">augment</span><span class="op">(</span><span class="va">email_fit</span>, new_data <span class="op">=</span> <span class="va">new_emails</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">select</span><span class="op">(</span><span class="va">email</span>, <span class="va">num_char</span>, <span class="va">winner</span>, <span class="va">.pred_1</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 4
+  email num_char winner .pred_1
+  &lt;chr&gt;    &lt;dbl&gt; &lt;chr&gt;    &lt;dbl&gt;
+1 A            5 no      0.104 
+2 B            6 no      0.0979
+3 C            5 yes     0.453 </code></pre>
+</div>
+</div>
+<p>You do not need a calculator for this question. Where you’re asked to show how you would calculate a value, write the expression with the numbers plugged in, but do not calculate the final numeric value.</p>
+<ol type="a">
+<li><p>Show how you would calculate the predicted probability for Email A using the model output.</p></li>
+<li><p>Using the predicted probabilities, show how you would calculate the odds of being spam for Email A and for Email C.</p></li>
+<li><p>Using only the model output, and not the predicted probabilities, determine the odds ratio comparing Email B to Email A and the odds ratio comparing Email C to Email A. Explain how you know.</p></li>
+<li><p>Interpret the slope of <code>winner</code> in the context of the data, in terms of odds.</p></li>
+<li><p>If the classification threshold is 0.5, which of these emails would be classified as spam? Which type of error, a false positive or a false negative, would become more common if you lowered the threshold to 0.25? Explain your reasoning.</p></li>
+</ol>
+<div style="page-break-after: always;"></div>
+</section></section><section id="bootstrapping" class="level1"><h1>Bootstrapping</h1>
+<section id="question-41" class="level2"><h2 class="anchored" data-anchor-id="question-41">Question 41</h2>
+<p>True or false. And, if false, explain your reasoning.</p>
+<blockquote class="blockquote">
+<p>The bootstrap distribution of a sample proportion, <span class="math inline">\(\hat{p}\)</span>, will be centered at approximately <span class="math inline">\(\hat{p}\)</span>.</p>
+</blockquote>
+</section><section id="question-42" class="level2"><h2 class="anchored" data-anchor-id="question-42">Question 42</h2>
+<p>True or false. And, if false, explain your reasoning.</p>
+<blockquote class="blockquote">
+<p>Increasing the number of bootstrap samples will decrease the width of the confidence interval.</p>
+</blockquote>
+<div style="page-break-after: always;"></div>
+</section></section><section id="movies" class="level1"><h1>Movies</h1>
+<p>In this part, we revisit the <code>movies</code> data from the Exam 2 review: a random sample of 500 movies released between 1980 and 2020 from the Internet Movie Database (IMDB). The variables we’ll use are:</p>
+<ul>
+<li><p><code>score</code>: IMDB user rating, out of 10</p></li>
+<li><p><code>runtime</code>: Duration of the movie, in minutes</p></li>
+<li><p><code>year</code>: Year of release</p></li>
+<li><p><code>budget_mil</code>: Budget of the movie, in millions of US dollars</p></li>
+</ul>
+<section id="question-43" class="level2"><h2 class="anchored" data-anchor-id="question-43">Question 43</h2>
+<p>Suppose, for this question only, that these 500 movies are the entire population of interest. Each of the 200 students in a class takes their own random sample of movies from this population, fits a model predicting <code>score</code> from <code>runtime</code>, and records the slope. They do this twice: once with samples of 25 movies and once with samples of 100 movies. The histograms below show the slopes the class recorded, and the dashed lines mark the population slope.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><a href="final-exam-review_files/figure-html/movies-sampling-variability-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6"><img src="final-exam-review_files/figure-html/movies-sampling-variability-1.png" class="img-fluid figure-img" width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<ol type="a">
+<li><p>All students sampled from the same population. Why didn’t they all get the same slope?</p></li>
+<li><p>Which plot shows the slopes from the samples of 25 movies, and which shows the slopes from the samples of 100 movies? Explain your reasoning.</p></li>
+<li><p>In practice, we have only one sample and can’t go back to the population for more. Explain how bootstrapping lets us estimate how much the slope varies from sample to sample anyway.</p></li>
+</ol></section><section id="question-44" class="level2"><h2 class="anchored" data-anchor-id="question-44">Question 44</h2>
+<p>We now go back to treating the 500 movies as a random sample. We fit a model predicting <code>score</code> from <code>runtime</code> and <code>year</code>, and use bootstrapping to construct confidence intervals for the slopes.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb38"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">movies_fit</span> <span class="op">&lt;-</span> <span class="va">movies</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">specify</span><span class="op">(</span><span class="va">score</span> <span class="op">~</span> <span class="va">runtime</span> <span class="op">+</span> <span class="va">year</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">fit</span><span class="op">(</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">movies_fit</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 2
+  term      estimate
+  &lt;chr&gt;        &lt;dbl&gt;
+1 intercept -6.66   
+2 runtime    0.0193 
+3 year       0.00552</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb40"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">1234</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">movies_boot</span> <span class="op">&lt;-</span> <span class="va">movies</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">specify</span><span class="op">(</span><span class="va">score</span> <span class="op">~</span> <span class="va">runtime</span> <span class="op">+</span> <span class="va">year</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">generate</span><span class="op">(</span>reps <span class="op">=</span> <span class="fl">1000</span>, type <span class="op">=</span> <span class="st">"bootstrap"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">fit</span><span class="op">(</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu">get_confidence_interval</span><span class="op">(</span></span>
+<span>  <span class="va">movies_boot</span>,</span>
+<span>  point_estimate <span class="op">=</span> <span class="va">movies_fit</span>,</span>
+<span>  level <span class="op">=</span> <span class="fl">0.95</span>,</span>
+<span>  type <span class="op">=</span> <span class="st">"percentile"</span></span>
+<span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 3
+  term        lower_ci upper_ci
+  &lt;chr&gt;          &lt;dbl&gt;    &lt;dbl&gt;
+1 intercept -17.7        5.11  
+2 runtime     0.0160     0.0236
+3 year       -0.000528   0.0111</code></pre>
+</div>
+</div>
+<ol type="a">
+<li><p>Describe, step by step, how one of the 1,000 bootstrap slopes for <code>runtime</code> is obtained. Include how many movies are sampled and how they are sampled.</p></li>
+<li><p>Interpret the 95% confidence interval for the slope of <code>runtime</code> in the context of the data.</p></li>
+<li><p>Based on the confidence intervals only, do these data provide convincing evidence, at the 5% discernibility level, that <code>runtime</code> is a discernible predictor of <code>score</code>, after accounting for <code>year</code>? What about <code>year</code>, after accounting for <code>runtime</code>? Explain your reasoning.</p></li>
+<li><p>Your friend wants a more precise interval and suggests using a 90% confidence level instead. Would the new intervals be wider or narrower? What is the trade-off?</p></li>
+</ol></section><section id="question-45" class="level2"><h2 class="anchored" data-anchor-id="question-45">Question 45</h2>
+<p>Do movies with bigger budgets get higher scores? A team tests whether there is a relationship between <code>budget_mil</code> and <code>score</code>, using the movies with a known budget and a discernibility level of 0.05.</p>
+<p>The p-value of the test is 0.284. Three team members each make a statement about the test, and each statement has a flaw. For each one, explain what is wrong and rewrite it so that it’s correct.</p>
+<ol type="a">
+<li><p>“We failed to reject the null hypothesis, so we’ve shown that there is no relationship between the budgets and scores of movies.”</p></li>
+<li><p>“The probability that the null hypothesis is true is 0.284.”</p></li>
+<li><p>“If the p-value had been smaller than 0.05, we could have concluded that spending more money on a movie causes its score to go up.”</p></li>
+</ol>
+<div style="page-break-after: always;"></div>
+</section></section><section id="blizzard-salaries" class="level1"><h1>Blizzard salaries</h1>
+<p>In this part, we revisit the <code>blizzard_salary</code> data from the earlier exam reviews, which come from a spreadsheet employees of Blizzard Entertainment circulated in 2020 to anonymously share their salaries and recent raises. The variables we’ll use are:</p>
+<ul>
+<li><p><code>percent_incr</code>: Raise given in July 2020, as percent increase</p></li>
+<li><p><code>salary_type</code>: Type of salary, with levels <code>Hourly</code> and <code>Salaried</code></p></li>
+</ul>
+<section id="question-46" class="level2"><h2 class="anchored" data-anchor-id="question-46">Question 46</h2>
+<p>Is there a relationship between the type of salary an employee has and the raise they get? You fit a model predicting <code>percent_incr</code> from <code>salary_type</code>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb42"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">blizzard_fit</span> <span class="op">&lt;-</span> <span class="va">blizzard_salary</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">specify</span><span class="op">(</span><span class="va">percent_incr</span> <span class="op">~</span> <span class="va">salary_type</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">fit</span><span class="op">(</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">blizzard_fit</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 2
+  term                estimate
+  &lt;chr&gt;                  &lt;dbl&gt;
+1 intercept               2.11
+2 salary_typeSalaried     1.28</code></pre>
+</div>
+</div>
+<ol type="a">
+<li><p>Interpret the intercept and the slope in the context of the data.</p></li>
+<li><p>State the null and alternative hypotheses for answering this question, in words and in symbols.</p></li>
+<li>
+<p>The code below simulates the null distribution. What goes in each of the blanks?</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a>blizzard_null <span class="ot">&lt;-</span> blizzard_salary <span class="sc">|&gt;</span></span>
+<span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">specify</span>(percent_incr <span class="sc">~</span> salary_type) <span class="sc">|&gt;</span></span>
+<span id="cb44-3"><a href="#cb44-3" aria-hidden="true" tabindex="-1"></a>  _[BLANK <span class="dv">1</span>]<span class="fu">_</span>(<span class="at">null =</span> <span class="st">"_[BLANK 2]_"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb44-4"><a href="#cb44-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">generate</span>(<span class="at">reps =</span> <span class="dv">1000</span>, <span class="at">type =</span> <span class="st">"_[BLANK 3]_"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb44-5"><a href="#cb44-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fit</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</li>
+<li><p>What is shuffled when each simulated dataset is generated, and what stays in place? Why does this create a world where the null hypothesis is true?</p></li>
+</ol>
+<p>The null distribution of the slope is shown below, along with the p-value.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><a href="final-exam-review_files/figure-html/blizzard-null-dist-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7"><img src="final-exam-review_files/figure-html/blizzard-null-dist-1.png" class="img-fluid figure-img" width="576"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb45"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">get_p_value</span><span class="op">(</span></span>
+<span>  <span class="va">blizzard_null</span>,</span>
+<span>  obs_stat <span class="op">=</span> <span class="va">blizzard_fit</span>,</span>
+<span>  direction <span class="op">=</span> <span class="st">"two-sided"</span></span>
+<span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span><span class="va">term</span> <span class="op">==</span> <span class="st">"salary_typeSalaried"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 2
+  term                p_value
+  &lt;chr&gt;                 &lt;dbl&gt;
+1 salary_typeSalaried   0.006</code></pre>
+</div>
+</div>
+<ol start="5" type="a">
+<li><p>Around what value is the null distribution centered, and why? Mark the observed slope on the plot. Is it near the center of the distribution or in one of its tails?</p></li>
+<li><p>Interpret the p-value in the context of the data.</p></li>
+<li><p>What is the conclusion of the test at the 5% discernibility level? State it in the context of the data.</p></li>
+<li><p>Based on your conclusion in part (g), would you expect a 95% confidence interval for the slope to include 0? Explain your reasoning.</p></li>
+<li><p>Employees chose whether to add their information to the spreadsheet. How does this affect who you can generalize your conclusion to?</p></li>
+</ol>
 
 
-<p>To be posted closer to exam date.</p>
-
-
-
-</main> <!-- /main -->
-<script id="quarto-html-after-body" type="application/javascript">
+</section></section><div id="quarto-appendix" class="default"><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><h2 class="anchored quarto-appendix-heading">Footnotes</h2>
+<ol>
+<li id="fn1"><p>Note that this data is included for demonstration only, and should not be assumed to provide accurate estimates relating to the GSS. However, due to the high quality of the GSS, the unweighted data will approximate the weighted data in some analyses.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol></section></div></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
@@ -955,21 +2004,49 @@ ul.task-list li input[type="checkbox"] {
   });
   </script>
 </div> <!-- /content -->
-<footer class="footer">
-  <div class="nav-footer">
+<footer class="footer"><div class="nav-footer">
     <div class="nav-footer-left">
 <p>© Copyright 2026, Mine Çetinkaya-Rundel, Mary Knox</p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;
-    <div class="toc-actions"><ul><li><a href="https://github.com/sta199-f26/sta199-f26.github.io/edit/main/exam-review/final-exam-review.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/sta199-f26/sta199-f26.github.io/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/sta199-f26/sta199-f26.github.io/edit/main/exam-review/final-exam-review.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/sta199-f26/sta199-f26.github.io/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
 <p>This page is built with <span style="color:#FFBE98;" aria-hidden="true"><i class="fa-solid fa-heart" aria-label="heart"></i></span> and <a href="https://quarto.org/">Quarto</a>.</p>
 </div>
   </div>
-</footer>
-
-
+</footer><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 </body></html>

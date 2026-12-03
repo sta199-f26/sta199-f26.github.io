@@ -7399,7 +7399,7 @@
     "href": "exam-review/final-exam-review-A.html",
     "title": "Final exam review",
     "section": "",
-    "text": "To be posted closer to exam date."
+    "text": "(d) To set all points to the same color, color = \"blue\" goes outside of aes(). Inside aes(), \"blue\" is treated as a value to map to color, not as the color blue, so options (a) and (c) result in a legend and points that aren’t blue. Option (b) results in an error, since there is no variable called blue.\n(b) 2. The rows with id 2 and 5 meet both conditions. The row with id 4 is dropped since its score is NA, so score &lt; 45 is NA, and filter() only keeps rows where the conditions are TRUE.\n(c) quizzes |&gt; pivot_longer(cols = !student, names_to = \"quiz\", values_to = \"score\"). The names of the quiz columns go into a new column called quiz and their values go into a new column called score.\n(e) right_join. All rows of exams (the data frame on the right) are kept, and name is NA for id 4, which doesn’t appear in students.\n(b) \"double\". All elements of a vector have the same type, so FALSE and 3L are coerced to doubles.\n(b) read_csv(\"survey.csv\", skip = 2, na = c(\"\", \"NA\", \"N/A\")). The first two lines are skipped so that the third line supplies the column names, and \"N/A\" is added to the strings that represent missing values.\n(c) The website would be scraped again each time the document is rendered. This is slow, puts unnecessary load on the website, and can change your results if the website changes.\n(d) “No clear leader: the difference between the candidates is within the poll’s uncertainty”. The other headlines ignore the uncertainty of the estimates.\n(a) The claim is wrong. Other predictors can act as proxies for gender, and past hiring decisions may themselves be biased. Bias in, bias out.\n(c) The residual is -1.5, the model overpredicted the wait time. Residual = observed - predicted = 5.5 - 7 = -1.5.\n(a) The relationship between x and y is linear. In (b) and (c), y only takes on two or three distinct values, and in (d) the relationship is curved.\n(d) It is both a leverage point and an influential point. It’s horizontally far from the center of the cloud of points (leverage), and the slope of the line changes substantially when it’s removed (influential).\n(c) R-squared of Model I \\(&gt;\\) R-squared of Model II. The points are closer to the line in Model I, so the model explains more of the variability in y. This stronger relationship, with the same sample size, also means that the p-value for the slope is smaller, not larger, for Model I. AUC and log-odds are for logistic regression, not for linear regression with a numerical outcome.\n(c) Remove color, since removing it results in the highest adjusted \\(R^2\\), which is also higher than the adjusted \\(R^2\\) of the full model.\n(c) Categorical with two levels. Logistic regression models the probability of one of the two levels.\n(a) False positive. The email is not spam (actual negative), but the model classified it as spam (predicted positive).\n(a) The model is overfit: it captured random noise in the training set that doesn’t generalize to new data.\n(c) High sensitivity, to keep the false negative rate low. Sensitivity = 1 - false negative rate, and a false negative here is a patient with the disease who is missed.\n(b) The variability of a statistic across different samples from the same population.\n(d) All of the above.\n(b) 2.5%. The 0.975 quantile has 97.5% of the distribution to its left, which leaves 2.5% to its right.\n(c) We are 95% confident that the mean number of texts per month of all American teens is between 1450 and 1550. A confidence interval is about a population parameter, here the mean for all American teens, not about individual teens or the means of other samples.\n(b) Margin of error: 1, confidence interval: (4, 6). The standard deviation of the bootstrap distribution is the standard error, 0.5. The margin of error for a 95% confidence interval is approximately 2 standard errors, \\(2 \\times 0.5 = 1\\), and the interval is the observed slope plus or minus the margin of error, \\(5 \\pm 1\\).\n(b) Fail to reject the null. The p-value, 0.06, is greater than the discernibility level, 0.01. We never “accept” the null, since not having enough evidence against it doesn’t show that it’s true.\n(a) Reject the null. The p-value, 0.0342, is less than the discernibility level, 0.05.\n(b) 0. There is no clear upward or downward pattern in the scatterplot.\n(c) summarize. The correlation is a single number that summarizes the two columns.\n(c) BLANK 1: generate, BLANK 2: bootstrap. generate() creates the resamples, and type = \"bootstrap\" takes them with replacement. Permuting is for simulating a null distribution in a hypothesis test.\n(b) (-0.10, 0.10). The middle 95% of the bootstrap distribution runs from approximately -0.09 to 0.10.\n(b), (c), and (e). Before pivoting, there is one row for each of the 35 observed cut and color combinations, with columns cut, color, and n. After pivoting, there is one row per cut and one column per color, plus the cut column. The values are counts, not mean prices. A stacked bar plot can display the counts for these two categorical variables.\n(a) and (c). inner_join() keeps only diamonds whose cuts appear in cuts_of_interest_df. right_join() also gives the desired subset because all three requested cuts appear in diamonds_review. Since cuts_of_interest_df contains only the join column and has no duplicate cuts, these joins add no columns or duplicate rows. left_join() and full_join() keep diamonds with Premium and Ideal cuts as well.\nBLANK 1: filter, BLANK 2: %in%, BLANK 3: write_csv.\n(a) carat + price, since its AUC is higher (approximately 0.563, compared with 0.521 for carat only). A higher AUC indicates better discrimination between the two outcomes across thresholds. Both values are close to 0.5, so neither model distinguishes the groups particularly well.\n\nTrue positives: 23 (actual Yes, predicted Yes). False positives: 22 (actual No, predicted Yes). True negatives: 119 (actual No, predicted No). False negatives: 86 (actual Yes, predicted No).\nFalse positive rate = FP / (FP + TN) = \\(22 / (22 + 119)\\). The denominator includes all diamonds that do not have an Ideal cut.\nThe testing set contains diamonds that weren’t used to fit the model, so it lets us evaluate how well the model predicts outcomes for new observations. Performance on the training set can be overly optimistic because the model was fit to those same observations.\n\n(a) \"Medium\". The first matching condition determines the value, and 220 is greater than 190. To label flippers longer than 210 millimeters as \"Long\", that condition should come first.\n(a), (b), and (d). There is one row for each of the six species and sex combinations, with columns species, sex, and median_mass. By default, summarize() drops the last grouping variable, so the result is grouped by species only.\nBLANK 1: mutate, BLANK 2: case_when, BLANK 3: &, BLANK 4: &gt;=, BLANK 5: relocate.\n(a), (c), and (d). Adelie is the baseline species. Without an interaction, the model estimates the same slope for flipper length for all three species, with different intercepts. The intercept corresponds to an Adelie penguin with a flipper length of 0 millimeters, which is outside the observed range and isn’t meaningful for a typical penguin.\n(a), (b), and (e). The interaction adds two coefficients, allowing each species to have its own slope for flipper length. Adding predictors to a linear model fit to the same data cannot decrease \\(R^2\\). Adjusted \\(R^2\\) can increase or decrease because it penalizes additional coefficients.\n\nThe predicted log-odds for Email A are \\(-1.83 - 0.0653 \\times 5 + 1.97 \\times 0\\), so the predicted probability is\n\\[\n\\hat{p} = \\frac{e^{-1.83 - 0.0653 \\times 5}}{1 + e^{-1.83 - 0.0653 \\times 5}}\n\\]\nThe odds are \\(p / (1 - p)\\):\n\nEmail A: \\(0.104 / (1 - 0.104)\\)\nEmail C: \\(0.453 / (1 - 0.453)\\)\n\nThe odds ratios are the exponentiated slopes, which are in the exp_estimate column, since each pair of emails differs by one unit of a single predictor.\n\nB vs. A: 0.937. Email B has 1 thousand more characters than Email A, and winner is the same for both, so the odds ratio is the exponentiated slope of num_char, \\(e^{-0.0653}\\).\nC vs. A: 7.14. “winner” appears in Email C but not in Email A, and they have the same number of characters, so the odds ratio is the exponentiated slope of winneryes, \\(e^{1.97}\\).\n\nHolding the number of characters constant, the odds of being spam for emails where “winner” appears are predicted to be 7.14 times the odds for emails where it doesn’t appear.\nNone of them, since all three predicted probabilities are below 0.5. Lowering the threshold to 0.25 would make false positives more common: more emails would be classified as spam (including Email C), and some of these would be emails that are not actually spam. False negatives would become less common.\n\nTrue. Bootstrap samples are taken from the original sample, so their proportions vary around the proportion in the original sample, \\(\\hat{p}\\).\nFalse. Increasing the sample size decreases the standard error of the sample statistic, and hence the width of the confidence interval – not the number of bootstrap samples. Taking more bootstrap samples makes the endpoints of the interval more stable, i.e., they change less if you repeat the bootstrapping with a different seed.\n\nEach student has a different random sample of movies, so each fits the model to different data and gets a different slope estimate. This is sampling variability.\nPlot B shows the samples of 25 movies and Plot A shows the samples of 100 movies. Slopes from smaller samples vary more from sample to sample, so their distribution is wider. Both distributions are centered around the population slope.\nWe treat our sample as a stand-in for the population and take many samples from it, with replacement, each the same size as the original sample. We fit the model to each of these bootstrap samples and record the slope. The variability of the bootstrap slopes estimates how much the slope would vary from sample to sample if we could keep sampling from the population.\n\n\nFirst, take a random sample of 500 movies, with replacement, from the original sample of 500 movies. Some movies will be selected more than once and some not at all. Then, fit the model predicting score from runtime and year to this bootstrap sample. Finally, record the slope of runtime.\nWe are 95% confident that, holding year of release constant, for each additional minute of runtime, the scores of movies are higher, on average, by 0.0160 to 0.0236 points.\nFor runtime, yes: the interval (0.0160, 0.0236) doesn’t include 0, so 0 is not a plausible value for the population slope. For year, no: the interval (-0.000528, 0.0111) includes 0, so it’s plausible that there is no relationship between year and score after accounting for runtime.\nNarrower. A 90% confidence interval takes the middle 90% of the bootstrap distribution instead of the middle 95%. The trade-off is that the interval is more precise, but we are less confident that it captures the population slope.\n\nOther correct rewrites are possible.\n\nFailing to reject the null hypothesis doesn’t show that it’s true, only that we don’t have enough evidence against it. Rewrite: “We failed to reject the null hypothesis, so the data do not provide convincing evidence of a relationship between the budgets and scores of movies.”\nThe p-value is calculated assuming that the null hypothesis is true, so it can’t be the probability that the null hypothesis is true. Rewrite: “If there were no relationship between the budgets and scores of movies, the probability of observing a slope at least as extreme as the one in our sample would be 0.284.”\nThese are observational data: budgets were not randomly assigned to movies, so we can’t make causal conclusions, no matter how small the p-value is. Rewrite: “If the p-value had been smaller than 0.05, we could have concluded that the data provide convincing evidence of a relationship between the budgets and scores of movies.”\n\n\nIntercept: Hourly employees are predicted to get a raise of 2.11%, on average. Slope: Salaried employees are predicted to get raises that are 1.28 percentage points higher, on average, than hourly employees.\n\\(H_0: \\beta_1 = 0\\), there is no relationship between salary type and percent increase. \\(H_A: \\beta_1 \\ne 0\\), there is a relationship between salary type and percent increase. Here \\(\\beta_1\\) is the population slope of the model predicting percent increase from salary type.\nBLANK 1: hypothesize, BLANK 2: independence, BLANK 3: permute.\nThe raises (percent_incr) are shuffled across employees, while the salary types (salary_type) stay in place. Shuffling breaks any link between an employee’s salary type and their raise, so any relationship in the shuffled data is due to chance alone, which is what the null hypothesis says.\nIt’s centered around 0, because it’s simulated assuming that the null hypothesis, \\(\\beta_1 = 0\\), is true. The observed slope should be marked at 1.28, which is far in the right tail.\nAssuming that there is no relationship between salary type and percent increase, the probability of observing a slope at least as extreme as 1.28, in either direction, is 0.006. (For a two-sided test, get_p_value() calculates this by doubling the proportion of simulated slopes in the smaller tail, here the proportion that are 1.28 or higher.)\nSince the p-value, 0.006, is less than 0.05, we reject the null hypothesis. The data provide convincing evidence of a relationship between salary type and percent increase.\nNo. We rejected the null hypothesis that the slope is 0 at the 5% discernibility level, so we would expect 0 to not be among the plausible values in the corresponding 95% confidence interval. (The two methods are based on different simulations, so they can occasionally disagree when the p-value is close to 0.05.)\nThe employees in the spreadsheet volunteered their information and are not a random sample. Those who chose to share may differ from those who didn’t, e.g., they may be less satisfied with their raises. So, we should be cautious about generalizing the conclusion to all Blizzard employees, and we should not generalize it to employees of other companies."
   },
   {
     "objectID": "exam-review/exam-2-review-A.html",
@@ -9125,7 +9125,336 @@
     "href": "exam-review/final-exam-review.html",
     "title": "Final exam review",
     "section": "",
-    "text": "To be posted closer to exam date."
+    "text": "Note\n\n\n\nSuggested answers can be found here, but resist the urge to peek before you go through it yourself."
+  },
+  {
+    "objectID": "exam-review/final-exam-review.html#question-1",
+    "href": "exam-review/final-exam-review.html#question-1",
+    "title": "Final exam review",
+    "section": "Question 1",
+    "text": "Question 1\nWhich of the following creates a scatterplot of score vs. runtime from a data frame called movies, where all points are blue and there is no legend?\n\n\nggplot(movies, aes(x = runtime, y = score, color = \"blue\")) +\n  geom_point()\n\n\nggplot(movies, aes(x = runtime, y = score, color = blue)) +\n  geom_point()\n\n\nggplot(movies, aes(x = runtime, y = score)) +\n  geom_point(aes(color = \"blue\"))\n\n\nggplot(movies, aes(x = runtime, y = score)) +\n  geom_point(color = \"blue\")"
+  },
+  {
+    "objectID": "exam-review/final-exam-review.html#question-2",
+    "href": "exam-review/final-exam-review.html#question-2",
+    "title": "Final exam review",
+    "section": "Question 2",
+    "text": "Question 2\nThe data frame df_scores is shown below.\n\n\n# A tibble: 5 × 3\n     id group score\n  &lt;int&gt; &lt;chr&gt; &lt;dbl&gt;\n1     1 A        50\n2     2 B        40\n3     3 A        30\n4     4 B        NA\n5     5 C        10\n\n\nHow many rows does the result of the following pipeline have?\n\ndf_scores |&gt;\n  filter(group != \"A\", score &lt; 45)\n\n\n1\n2\n3\n4"
+  },
+  {
+    "objectID": "exam-review/final-exam-review.html#question-3",
+    "href": "exam-review/final-exam-review.html#question-3",
+    "title": "Final exam review",
+    "section": "Question 3",
+    "text": "Question 3\nThe data frame quizzes is shown below.\n\n\n# A tibble: 3 × 4\n  student quiz_1 quiz_2 quiz_3\n  &lt;chr&gt;    &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;\n1 Ada          8      9     10\n2 Ben          6      7      9\n3 Cal          9      7      8\n\n\nYou want to make a plot that starts with ggplot(aes(x = quiz, y = score, color = student)). Which of the following prepares the data for this plot?\n\nquizzes |&gt; pivot_wider(names_from = quiz, values_from = score)\nquizzes |&gt; pivot_longer(cols = student, names_to = \"quiz\", values_to = \"score\")\nquizzes |&gt; pivot_longer(cols = !student, names_to = \"quiz\", values_to = \"score\")\nquizzes |&gt; pivot_longer(cols = !student, names_to = \"score\", values_to = \"quiz\")"
+  },
+  {
+    "objectID": "exam-review/final-exam-review.html#question-4",
+    "href": "exam-review/final-exam-review.html#question-4",
+    "title": "Final exam review",
+    "section": "Question 4",
+    "text": "Question 4\nThe data frames students and exams are shown below.\n\n\n\n# A tibble: 3 × 2\n     id name \n  &lt;dbl&gt; &lt;chr&gt;\n1     1 Ada  \n2     2 Ben  \n3     3 Cal  \n\n\n# A tibble: 3 × 2\n     id  exam\n  &lt;dbl&gt; &lt;dbl&gt;\n1     1    95\n2     2    88\n3     4    91\n\n\n\nWhich function goes in the blank to get the output shown below?\n\nstudents |&gt;\n   _____(exams, join_by(id))\n\n\n\n# A tibble: 3 × 3\n     id name   exam\n  &lt;dbl&gt; &lt;chr&gt; &lt;dbl&gt;\n1     1 Ada      95\n2     2 Ben      88\n3     4 &lt;NA&gt;     91\n\n\n\nanti_join\nfull_join\ninner_join\nleft_join\nright_join"
+  },
+  {
+    "objectID": "exam-review/final-exam-review.html#question-5",
+    "href": "exam-review/final-exam-review.html#question-5",
+    "title": "Final exam review",
+    "section": "Question 5",
+    "text": "Question 5\nWhat is the output of typeof(c(FALSE, 3L, 1.2))?\n\n\"character\"\n\"double\"\n\"integer\"\n\"logical\""
+  },
+  {
+    "objectID": "exam-review/final-exam-review.html#question-6",
+    "href": "exam-review/final-exam-review.html#question-6",
+    "title": "Final exam review",
+    "section": "Question 6",
+    "text": "Question 6\nThe first few lines of the file survey.csv are shown below.\nDining survey\nCollected in Fall 2026\nname,year,visits\nAda,Junior,12\nBen,N/A,7\nCal,Senior,N/A\nWhich of the following reads this file in with the correct column names and with each N/A treated as a missing value?\n\nread_csv(\"survey.csv\", na = c(\"\", \"NA\", \"N/A\"))\nread_csv(\"survey.csv\", skip = 2, na = c(\"\", \"NA\", \"N/A\"))\nread_csv(\"survey.csv\", skip = 3, na = c(\"\", \"NA\", \"N/A\"))\nread_csv(\"survey.csv\", skip = 2)"
+  },
+  {
+    "objectID": "exam-review/final-exam-review.html#question-7",
+    "href": "exam-review/final-exam-review.html#question-7",
+    "title": "Final exam review",
+    "section": "Question 7",
+    "text": "Question 7\nWhen we scraped opinion articles from The Chronicle, we wrote the scraping code in an R script, saved the scraped data to a file, and then read that file into a Quarto document for the analysis. What is the main reason for not putting the scraping code directly in the Quarto document?\n\nThe rvest package doesn’t work in Quarto documents.\nQuarto documents can’t display data that come from the web.\nThe website would be scraped again each time the document is rendered.\nData scraped in a Quarto document can’t be saved as a CSV file."
+  },
+  {
+    "objectID": "exam-review/final-exam-review.html#question-8",
+    "href": "exam-review/final-exam-review.html#question-8",
+    "title": "Final exam review",
+    "section": "Question 8",
+    "text": "Question 8\nA poll of a random sample of likely voters finds that 48% support Candidate A and 46% support Candidate B, with a margin of error of \\(\\pm\\) 3 percentage points for each estimate. Which of the following headlines represents these results most responsibly?\n\n“Candidate A will win the election”\n“Candidate A is ahead of Candidate B among all voters”\n“Support for Candidate A is exactly 2 percentage points higher than support for Candidate B”\n“No clear leader: the difference between the candidates is within the poll’s uncertainty”"
+  },
+  {
+    "objectID": "exam-review/final-exam-review.html#question-9",
+    "href": "exam-review/final-exam-review.html#question-9",
+    "title": "Final exam review",
+    "section": "Question 9",
+    "text": "Question 9\nA company trains a model on its past hiring decisions to predict which applicants to interview. Gender is not one of the predictors in the model, so the company claims that the model can’t be biased by gender. Which of the following is the best response to this claim?\n\nThe claim is wrong. Other predictors can act as proxies for gender, and past hiring decisions may themselves be biased.\nThe claim is wrong. A model can only be unbiased if it includes all available variables, including gender.\nThe claim is correct. A model can’t use information that isn’t one of its predictors.\nThe claim is correct, as long as the model is trained on a large enough number of past decisions."
+  },
+  {
+    "objectID": "exam-review/final-exam-review.html#question-10",
+    "href": "exam-review/final-exam-review.html#question-10",
+    "title": "Final exam review",
+    "section": "Question 10",
+    "text": "Question 10\nA model predicts a wait time of 7 minutes for a campus bus that actually arrives after 5.5 minutes. Which of the following is true?\n\nThe residual is 1.5, the model underpredicted the wait time.\nThe residual is 1.5, the model overpredicted the wait time.\nThe residual is -1.5, the model overpredicted the wait time.\nThe residual is -1.5, the model underpredicted the wait time."
+  },
+  {
+    "objectID": "exam-review/final-exam-review.html#question-11",
+    "href": "exam-review/final-exam-review.html#question-11",
+    "title": "Final exam review",
+    "section": "Question 11",
+    "text": "Question 11\nIn which case is a linear model most appropriate?"
+  },
+  {
+    "objectID": "exam-review/final-exam-review.html#question-12",
+    "href": "exam-review/final-exam-review.html#question-12",
+    "title": "Final exam review",
+    "section": "Question 12",
+    "text": "Question 12\nIn the plot below, the solid line is the least squares regression line fit to all of the points, and the dashed line is the least squares regression line fit without the point marked with a triangle.\n\n\n\n\n\n\n\n\nWhich of the following best describes the point marked with a triangle?\n\nIt is neither a leverage point nor an influential point.\nIt is a leverage point, but not an influential point.\nIt is an influential point, but not a leverage point.\nIt is both a leverage point and an influential point."
+  },
+  {
+    "objectID": "exam-review/final-exam-review.html#question-13",
+    "href": "exam-review/final-exam-review.html#question-13",
+    "title": "Final exam review",
+    "section": "Question 13",
+    "text": "Question 13\nWhich of the following is true about the models below? Note that both models are fit to equally sized datasets (n = 100).\n\n\n\n\n\n\n\n\n\nAUC of Model I &gt; AUC of Model II\np-value for the slope of Model I &gt; p-value for the slope of Model II\nR-squared of Model I &gt; R-squared of Model II\nLog-odds of Model I &gt; Log-odds of Model II"
+  },
+  {
+    "objectID": "exam-review/final-exam-review.html#question-14",
+    "href": "exam-review/final-exam-review.html#question-14",
+    "title": "Final exam review",
+    "section": "Question 14",
+    "text": "Question 14\nYou’re using backward elimination with adjusted \\(R^2\\) to select a model for predicting the prices of used cars. You start with a full model with three predictors: age, mileage, and color. The adjusted \\(R^2\\) values of the full model and of the models with one predictor removed are shown below.\n\n\n\n\n\n\nPredictor removed\nAdjusted \\(R^2\\)\n\n\n\n\nNone (full model)\n0.782\n\n\nage\n0.701\n\n\nmileage\n0.745\n\n\ncolor\n0.786\n\n\n\nWhat should you do in this step?\n\nRemove age, since removing it changes adjusted \\(R^2\\) the most.\nRemove mileage, since its adjusted \\(R^2\\) is between the other two.\nRemove color, since removing it results in the highest adjusted \\(R^2\\).\nKeep all three predictors, since the full model always has the highest adjusted \\(R^2\\)."
+  },
+  {
+    "objectID": "exam-review/final-exam-review.html#question-15",
+    "href": "exam-review/final-exam-review.html#question-15",
+    "title": "Final exam review",
+    "section": "Question 15",
+    "text": "Question 15\nIn logistic regression, the response variable y is what type?\n\nNumerical continuous.\nNumerical discrete.\nCategorical with two levels.\nCategorical with three levels."
+  },
+  {
+    "objectID": "exam-review/final-exam-review.html#question-16",
+    "href": "exam-review/final-exam-review.html#question-16",
+    "title": "Final exam review",
+    "section": "Question 16",
+    "text": "Question 16\nA logistic regression model predicts whether an email is spam, where spam is the positive outcome. The model misclassifies an email from your grandmother as spam. That’s an example of a…\n\nFalse positive.\nFalse negative."
+  },
+  {
+    "objectID": "exam-review/final-exam-review.html#question-17",
+    "href": "exam-review/final-exam-review.html#question-17",
+    "title": "Final exam review",
+    "section": "Question 17",
+    "text": "Question 17\nYou fit a logistic regression model with many predictors to a training set. The model correctly classifies 98% of the observations in the training set but only 61% of the observations in the testing set. Which of the following is the best explanation for this?\n\nThe model is overfit: it captured random noise in the training set that doesn’t generalize to new data.\nThe model has too few predictors to capture the relationships in the training set.\nThe testing set should have been used to fit the model as well.\nThe model has high sensitivity but low specificity."
+  },
+  {
+    "objectID": "exam-review/final-exam-review.html#question-18",
+    "href": "exam-review/final-exam-review.html#question-18",
+    "title": "Final exam review",
+    "section": "Question 18",
+    "text": "Question 18\nA hospital uses a model to screen patients for a serious disease that is treatable if caught early. Patients who are classified as positive get an inexpensive and safe follow-up test. Missing a patient who has the disease is much worse than sending a healthy patient to the follow-up test. Which of the following should the hospital prioritize when choosing a classification threshold?\n\nHigh specificity, to keep the false negative rate low.\nHigh specificity, to keep the false positive rate low.\nHigh sensitivity, to keep the false negative rate low.\nHigh sensitivity, to keep the false positive rate low."
+  },
+  {
+    "objectID": "exam-review/final-exam-review.html#question-19",
+    "href": "exam-review/final-exam-review.html#question-19",
+    "title": "Final exam review",
+    "section": "Question 19",
+    "text": "Question 19\nWhat is sampling variability?\n\nThe variability of the outcome variable.\nThe variability of a statistic across different samples from the same population.\nThe difference between a treatment and control group.\nThe variability across different models."
+  },
+  {
+    "objectID": "exam-review/final-exam-review.html#question-20",
+    "href": "exam-review/final-exam-review.html#question-20",
+    "title": "Final exam review",
+    "section": "Question 20",
+    "text": "Question 20\nWhich of the following is true about bootstrapping?\n\nBootstrap samples are drawn from the original sample with replacement.\nBootstrap samples are the same size (n) as our original sample.\nThe bootstrap uses the original sample to approximate the entire population.\nAll of the above."
+  },
+  {
+    "objectID": "exam-review/final-exam-review.html#question-21",
+    "href": "exam-review/final-exam-review.html#question-21",
+    "title": "Final exam review",
+    "section": "Question 21",
+    "text": "Question 21\nHow much of a distribution is to the right of its 0.975 quantile?\n\n0.975%\n2.5%\n50%\n97.5%"
+  },
+  {
+    "objectID": "exam-review/final-exam-review.html#question-22",
+    "href": "exam-review/final-exam-review.html#question-22",
+    "title": "Final exam review",
+    "section": "Question 22",
+    "text": "Question 22\nA survey based on a random sample of 2,045 American teenagers found that a 95% confidence interval for the mean number of texts sent per month was (1450, 1550). A valid interpretation of this interval is\n\n95% of all teens who text send between 1450 and 1550 text messages per month.\nIf a new survey with the same sample size were to be taken, there is a 95% chance that the mean number of texts in the sample would be between 1450 and 1550.\nWe are 95% confident that the mean number of texts per month of all American teens is between 1450 and 1550.\nWe are 95% confident that, were we to repeat this survey, the mean number of texts per month of those taking part in the survey would be between 1450 and 1550."
+  },
+  {
+    "objectID": "exam-review/final-exam-review.html#question-23",
+    "href": "exam-review/final-exam-review.html#question-23",
+    "title": "Final exam review",
+    "section": "Question 23",
+    "text": "Question 23\nYou fit a model predicting exam score from hours of study, using a random sample of students, and the slope is 5 points per hour. You then construct a bootstrap distribution of the slope, and its standard deviation is 0.5. Using the standard error method, what are the approximate margin of error and 95% confidence interval for the slope?\n\nMargin of error: 0.5, confidence interval: (4.5, 5.5)\nMargin of error: 1, confidence interval: (4, 6)\nMargin of error: 1, confidence interval: (-1, 1)\nMargin of error: 2, confidence interval: (3, 7)"
+  },
+  {
+    "objectID": "exam-review/final-exam-review.html#question-24",
+    "href": "exam-review/final-exam-review.html#question-24",
+    "title": "Final exam review",
+    "section": "Question 24",
+    "text": "Question 24\nIf the p-value is 0.06 and our discernibility level is 0.01, what do we do?\n\nAccept the null.\nFail to reject the null.\nReject the null.\nEat the null."
+  },
+  {
+    "objectID": "exam-review/final-exam-review.html#question-25",
+    "href": "exam-review/final-exam-review.html#question-25",
+    "title": "Final exam review",
+    "section": "Question 25",
+    "text": "Question 25\nIf the p-value is 0.0342 and our discernibility level is 0.05, what do we do?\n\nReject the null.\nAccept the null.\nFail to reject the null.\nReject the alternative."
+  },
+  {
+    "objectID": "exam-review/final-exam-review.html#question-26",
+    "href": "exam-review/final-exam-review.html#question-26",
+    "title": "Final exam review",
+    "section": "Question 26",
+    "text": "Question 26\nWhich of the following is the best estimate of the correlation between hours and age?\n\n\n\n\n\n\n\n\n\n-0.7\n0\n0.9\n0.6"
+  },
+  {
+    "objectID": "exam-review/final-exam-review.html#question-27",
+    "href": "exam-review/final-exam-review.html#question-27",
+    "title": "Final exam review",
+    "section": "Question 27",
+    "text": "Question 27\nFill in the blank in the code below for computing the correlation between hours and age.\n\ngss |&gt;\n  _____(r = cor(hours, age))\n\n\nfilter\nmutate\nsummarize\ngroup_by"
+  },
+  {
+    "objectID": "exam-review/final-exam-review.html#question-28",
+    "href": "exam-review/final-exam-review.html#question-28",
+    "title": "Final exam review",
+    "section": "Question 28",
+    "text": "Question 28\nFill in the blanks in the code below for simulating the bootstrap distribution of the correlation between hours and age using 1,000 bootstrap samples.\n\ngss |&gt;\n   specify(hours ~ age) |&gt;\n   _[BLANK 1]_(reps = 1000, type = \"_[BLANK 2]_\") |&gt;\n   calculate(stat = \"correlation\")\n\n\nBLANK 1: hypothesize, BLANK 2: bootstrap\nBLANK 1: mutate, BLANK 2: permute\nBLANK 1: generate, BLANK 2: bootstrap\nBLANK 1: generate, BLANK 2: permute"
+  },
+  {
+    "objectID": "exam-review/final-exam-review.html#question-29",
+    "href": "exam-review/final-exam-review.html#question-29",
+    "title": "Final exam review",
+    "section": "Question 29",
+    "text": "Question 29\nThe bootstrap distribution from the previous question is visualized below. What is the approximate 95% confidence interval for the correlation between hours and age?\n\n\n\n\n\n\n\n\n\n(-0.15, 0.15)\n(-0.10, 0.10)\n(-0.05, 0.05)\n(0.05, 0.15)"
+  },
+  {
+    "objectID": "exam-review/final-exam-review.html#question-30",
+    "href": "exam-review/final-exam-review.html#question-30",
+    "title": "Final exam review",
+    "section": "Question 30",
+    "text": "Question 30\nConsider the following code and its output.\n\ndiamonds_review |&gt;\n  count(cut, color) |&gt;\n  pivot_wider(names_from = color, values_from = n)\n\n# A tibble: 5 × 8\n  cut           D     E     F     G     H     I     J\n  &lt;ord&gt;     &lt;int&gt; &lt;int&gt; &lt;int&gt; &lt;int&gt; &lt;int&gt; &lt;int&gt; &lt;int&gt;\n1 Fair          2     4     8     4     7     8     4\n2 Good         15    20    16    17     9     8     5\n3 Very Good    27    34    48    44    29    17    10\n4 Premium      33    39    33    46    57    25    13\n5 Ideal        50    81    69    83    70    43    22\n\n\nWhich of the following are TRUE? Select all that apply.\n\nEach row of the output represents a diamond.\nThe output has 5 rows and 8 columns.\nWithout the last step, the result would have 35 rows and 3 columns.\nThe values in the D through J columns are mean prices.\nA stacked bar plot would be appropriate for visualizing the relationship between cut and color."
+  },
+  {
+    "objectID": "exam-review/final-exam-review.html#question-31",
+    "href": "exam-review/final-exam-review.html#question-31",
+    "title": "Final exam review",
+    "section": "Question 31",
+    "text": "Question 31\nA teammate wants a data frame containing only the diamonds in diamonds_review with Fair, Good, or Very Good cuts, with the same columns as diamonds_review. They plan to use a join, and create the following data frame.\n\ncuts_of_interest_df &lt;- tibble(cut = c(\"Fair\", \"Good\", \"Very Good\"))\n\nAll three of these cut levels appear in diamonds_review, and each appears exactly once in cuts_of_interest_df. Which of the following returns the data frame your teammate wants, ignoring row order and variable types? Select all that apply.\n\ndiamonds_review |&gt; inner_join(cuts_of_interest_df, by = join_by(cut))\ndiamonds_review |&gt; left_join(cuts_of_interest_df, by = join_by(cut))\ndiamonds_review |&gt; right_join(cuts_of_interest_df, by = join_by(cut))\ndiamonds_review |&gt; full_join(cuts_of_interest_df, by = join_by(cut))"
+  },
+  {
+    "objectID": "exam-review/final-exam-review.html#question-32",
+    "href": "exam-review/final-exam-review.html#question-32",
+    "title": "Final exam review",
+    "section": "Question 32",
+    "text": "Question 32\nInstead of using a join, another teammate uses the pipeline below to create a data frame called diamonds_selected containing only diamonds with Fair, Good, or Very Good cuts, and saves it to data/diamonds-selected.csv. Assume the data folder already exists.\n\ncuts_of_interest &lt;- c(\"Fair\", \"Good\", \"Very Good\")\n\ndiamonds_selected &lt;- diamonds_review |&gt;\n  _[BLANK 1]_(cut _[BLANK 2]_ cuts_of_interest)\n\n_[BLANK 3]_(diamonds_selected, \"data/diamonds-selected.csv\")\n\nFill in the three blanks."
+  },
+  {
+    "objectID": "exam-review/final-exam-review.html#question-33",
+    "href": "exam-review/final-exam-review.html#question-33",
+    "title": "Final exam review",
+    "section": "Question 33",
+    "text": "Question 33\nYou want to classify diamonds as having an Ideal cut or not. You split the data and fit two logistic regression models to the training set: one using weight and price, and another using weight alone.\n\nset.seed(221)\n\ndiamonds_review_split &lt;- initial_split(diamonds_review, prop = 0.75)\ndiamonds_review_train &lt;- training(diamonds_review_split)\ndiamonds_review_test &lt;- testing(diamonds_review_split)\n\ndiamonds_ideal_fit &lt;- logistic_reg() |&gt;\n  fit(ideal ~ carat + price, data = diamonds_review_train)\n\ndiamonds_carat_fit &lt;- logistic_reg() |&gt;\n  fit(ideal ~ carat, data = diamonds_review_train)\n\nThe area under the ROC curve (AUC) for each model, evaluated on the same testing set and treating \"Yes\" as the positive outcome, is shown below.\n\ndiamonds_review_aug &lt;- augment(\n  diamonds_ideal_fit,\n  new_data = diamonds_review_test\n)\ndiamonds_carat_aug &lt;- augment(\n  diamonds_carat_fit,\n  new_data = diamonds_review_test\n)\n\nbind_rows(\n  roc_auc(\n    diamonds_review_aug,\n    truth = ideal,\n    .pred_Yes,\n    event_level = \"second\"\n  ) |&gt;\n    mutate(model = \"carat + price\"),\n  roc_auc(\n    diamonds_carat_aug,\n    truth = ideal,\n    .pred_Yes,\n    event_level = \"second\"\n  ) |&gt;\n    mutate(model = \"carat only\")\n) |&gt;\n  select(model, .estimate)\n\n# A tibble: 2 × 2\n  model         .estimate\n  &lt;chr&gt;             &lt;dbl&gt;\n1 carat + price     0.563\n2 carat only        0.521\n\n\nIf your goal is to distinguish Ideal from non-Ideal diamonds across classification thresholds, which model would you choose based on these results?\n\ncarat + price, since its AUC is higher.\ncarat only, since its AUC is lower.\ncarat only, since models with fewer predictors always perform better on the testing set.\nNeither, since the models can only be compared after choosing a classification threshold."
+  },
+  {
+    "objectID": "exam-review/final-exam-review.html#question-34",
+    "href": "exam-review/final-exam-review.html#question-34",
+    "title": "Final exam review",
+    "section": "Question 34",
+    "text": "Question 34\nThe predictions for the testing set from the model using weight and price in Question 33, diamonds_ideal_fit, are summarized below. Treat \"Yes\" as the positive outcome.\n\ndiamonds_review_aug |&gt;\n  count(ideal, .pred_class)\n\n# A tibble: 4 × 3\n  ideal .pred_class     n\n  &lt;fct&gt; &lt;fct&gt;       &lt;int&gt;\n1 No    No            119\n2 No    Yes            22\n3 Yes   No             86\n4 Yes   Yes            23\n\n\n\nIdentify the number of true positives, false positives, true negatives, and false negatives in the output.\nWrite an expression for the false positive rate, using the counts in the output. You do not need to calculate the final numeric value.\nExplain why we evaluate these predictions on the testing set rather than the training set."
+  },
+  {
+    "objectID": "exam-review/final-exam-review.html#question-35",
+    "href": "exam-review/final-exam-review.html#question-35",
+    "title": "Final exam review",
+    "section": "Question 35",
+    "text": "Question 35\nYou run the following code to create a new variable in the penguins_review data frame.\n\npenguins_review |&gt;\n   mutate(\n      flipper_group = case_when(\n         flipper_length_mm &gt; 190 ~ \"Medium\",\n         flipper_length_mm &gt; 210 ~ \"Long\",\n         .default = \"Short\"\n      )\n   )\n\nWhat is the value of flipper_group for a penguin with a flipper length of 220 millimeters?\n\n\"Medium\"\n\"Long\"\n\"Short\"\nNA"
+  },
+  {
+    "objectID": "exam-review/final-exam-review.html#question-36",
+    "href": "exam-review/final-exam-review.html#question-36",
+    "title": "Final exam review",
+    "section": "Question 36",
+    "text": "Question 36\nConsider the following pipeline. Every combination of species and sex appears in penguins_review.\n\npenguins_review |&gt;\n   group_by(species, sex) |&gt;\n   summarize(median_mass = median(body_mass_g))\n\nWhich of the following are TRUE about the resulting data frame? Select all that apply.\n\nIt has 6 rows.\nIt has 3 columns.\nIt is grouped by both species and sex.\nmedian_mass gives the median body mass for each distinct combination of species and sex.\nIt has one row for each penguin in the original data frame."
+  },
+  {
+    "objectID": "exam-review/final-exam-review.html#question-37",
+    "href": "exam-review/final-exam-review.html#question-37",
+    "title": "Final exam review",
+    "section": "Question 37",
+    "text": "Question 37\nYou want to create a character variable called mass_group with the following logic:\n\nBelow 3,500 grams: \"Small\"\n\nAt least 3,500 but below 4,500 grams: \"Medium\"\n\nAt least 4,500 grams: \"Large\"\n\n\nYou also want to move body_mass_g and mass_group to the beginning of the data frame, keeping all other columns. Fill in the five blanks in the pipeline below.\n\npenguins_review &lt;- penguins_review |&gt;\n  _[BLANK 1]_(\n    mass_group = _[BLANK 2]_(\n      body_mass_g &lt; 3500 ~ \"Small\",\n      body_mass_g &gt;= 3500 _[BLANK 3]_ body_mass_g &lt; 4500 ~ \"Medium\",\n      body_mass_g _[BLANK 4]_ 4500 ~ \"Large\"\n    )\n  ) |&gt;\n  _[BLANK 5]_(body_mass_g, mass_group)"
+  },
+  {
+    "objectID": "exam-review/final-exam-review.html#question-38",
+    "href": "exam-review/final-exam-review.html#question-38",
+    "title": "Final exam review",
+    "section": "Question 38",
+    "text": "Question 38\nYou fit a model predicting body mass from flipper length and species.\n\npenguins_additive_fit &lt;- linear_reg() |&gt;\n  fit(body_mass_g ~ flipper_length_mm + species, data = penguins_review)\n\ntidy(penguins_additive_fit) |&gt;\n  select(term, estimate)\n\n# A tibble: 4 × 2\n  term              estimate\n  &lt;chr&gt;                &lt;dbl&gt;\n1 (Intercept)        -4013. \n2 flipper_length_mm     40.6\n3 speciesChinstrap    -205. \n4 speciesGentoo        285. \n\n\nWhich of the following are TRUE? Select all that apply.\n\nThe baseline species is Adelie.\nThe model estimates a different slope for flipper length for each species.\nThe intercept is the predicted body mass, in grams, for an Adelie penguin with a flipper length of 0 millimeters.\nThe coefficient of speciesGentoo is the predicted difference in body mass, in grams, between Gentoo and Adelie penguins with the same flipper length.\nThe intercept describes a typical penguin in these data."
+  },
+  {
+    "objectID": "exam-review/final-exam-review.html#question-39",
+    "href": "exam-review/final-exam-review.html#question-39",
+    "title": "Final exam review",
+    "section": "Question 39",
+    "text": "Question 39\nYou now consider a second model, fit to the same data, that includes an interaction between flipper length and species.\n\npenguins_interaction_fit &lt;- linear_reg() |&gt;\n  fit(body_mass_g ~ flipper_length_mm * species, data = penguins_review)\n\nCompared with the model in Question 38, which of the following must be true? Select all that apply.\n\nThe interaction model estimates more coefficients.\nIts \\(R^2\\) is at least as large.\nIts adjusted \\(R^2\\) is larger.\nIts fitted lines for the three species must be parallel.\nIt allows the relationship between flipper length and body mass to have a different slope for each species."
+  },
+  {
+    "objectID": "exam-review/final-exam-review.html#question-40",
+    "href": "exam-review/final-exam-review.html#question-40",
+    "title": "Final exam review",
+    "section": "Question 40",
+    "text": "Question 40\nA model is fit predicting spam from num_char (the number of characters in the email, in thousands) and winner (whether “winner” appeared in the email: \"no\" or \"yes\").\n\nemail_fit &lt;- logistic_reg() |&gt;\n  fit(spam ~ num_char + winner, data = openintro::email)\n\ntidy(email_fit) |&gt;\n  select(term, estimate) |&gt;\n  mutate(exp_estimate = exp(estimate))\n\n# A tibble: 3 × 3\n  term        estimate exp_estimate\n  &lt;chr&gt;          &lt;dbl&gt;        &lt;dbl&gt;\n1 (Intercept)  -1.83          0.161\n2 num_char     -0.0653        0.937\n3 winneryes     1.97          7.14 \n\n\nThe model is then used to predict the probability of being spam for three new emails.\n\nnew_emails &lt;- tibble(\n  email = c(\"A\", \"B\", \"C\"),\n  num_char = c(5, 6, 5),\n  winner = c(\"no\", \"no\", \"yes\")\n)\n\naugment(email_fit, new_data = new_emails) |&gt;\n  select(email, num_char, winner, .pred_1)\n\n# A tibble: 3 × 4\n  email num_char winner .pred_1\n  &lt;chr&gt;    &lt;dbl&gt; &lt;chr&gt;    &lt;dbl&gt;\n1 A            5 no      0.104 \n2 B            6 no      0.0979\n3 C            5 yes     0.453 \n\n\nYou do not need a calculator for this question. Where you’re asked to show how you would calculate a value, write the expression with the numbers plugged in, but do not calculate the final numeric value.\n\nShow how you would calculate the predicted probability for Email A using the model output.\nUsing the predicted probabilities, show how you would calculate the odds of being spam for Email A and for Email C.\nUsing only the model output, and not the predicted probabilities, determine the odds ratio comparing Email B to Email A and the odds ratio comparing Email C to Email A. Explain how you know.\nInterpret the slope of winner in the context of the data, in terms of odds.\nIf the classification threshold is 0.5, which of these emails would be classified as spam? Which type of error, a false positive or a false negative, would become more common if you lowered the threshold to 0.25? Explain your reasoning."
+  },
+  {
+    "objectID": "exam-review/final-exam-review.html#question-41",
+    "href": "exam-review/final-exam-review.html#question-41",
+    "title": "Final exam review",
+    "section": "Question 41",
+    "text": "Question 41\nTrue or false. And, if false, explain your reasoning.\n\nThe bootstrap distribution of a sample proportion, \\(\\hat{p}\\), will be centered at approximately \\(\\hat{p}\\)."
+  },
+  {
+    "objectID": "exam-review/final-exam-review.html#question-42",
+    "href": "exam-review/final-exam-review.html#question-42",
+    "title": "Final exam review",
+    "section": "Question 42",
+    "text": "Question 42\nTrue or false. And, if false, explain your reasoning.\n\nIncreasing the number of bootstrap samples will decrease the width of the confidence interval."
+  },
+  {
+    "objectID": "exam-review/final-exam-review.html#question-43",
+    "href": "exam-review/final-exam-review.html#question-43",
+    "title": "Final exam review",
+    "section": "Question 43",
+    "text": "Question 43\nSuppose, for this question only, that these 500 movies are the entire population of interest. Each of the 200 students in a class takes their own random sample of movies from this population, fits a model predicting score from runtime, and records the slope. They do this twice: once with samples of 25 movies and once with samples of 100 movies. The histograms below show the slopes the class recorded, and the dashed lines mark the population slope.\n\n\n\n\n\n\n\n\n\nAll students sampled from the same population. Why didn’t they all get the same slope?\nWhich plot shows the slopes from the samples of 25 movies, and which shows the slopes from the samples of 100 movies? Explain your reasoning.\nIn practice, we have only one sample and can’t go back to the population for more. Explain how bootstrapping lets us estimate how much the slope varies from sample to sample anyway."
+  },
+  {
+    "objectID": "exam-review/final-exam-review.html#question-44",
+    "href": "exam-review/final-exam-review.html#question-44",
+    "title": "Final exam review",
+    "section": "Question 44",
+    "text": "Question 44\nWe now go back to treating the 500 movies as a random sample. We fit a model predicting score from runtime and year, and use bootstrapping to construct confidence intervals for the slopes.\n\nmovies_fit &lt;- movies |&gt;\n  specify(score ~ runtime + year) |&gt;\n  fit()\n\nmovies_fit\n\n# A tibble: 3 × 2\n  term      estimate\n  &lt;chr&gt;        &lt;dbl&gt;\n1 intercept -6.66   \n2 runtime    0.0193 \n3 year       0.00552\n\n\n\nset.seed(1234)\n\nmovies_boot &lt;- movies |&gt;\n  specify(score ~ runtime + year) |&gt;\n  generate(reps = 1000, type = \"bootstrap\") |&gt;\n  fit()\n\nget_confidence_interval(\n  movies_boot,\n  point_estimate = movies_fit,\n  level = 0.95,\n  type = \"percentile\"\n)\n\n# A tibble: 3 × 3\n  term        lower_ci upper_ci\n  &lt;chr&gt;          &lt;dbl&gt;    &lt;dbl&gt;\n1 intercept -17.7        5.11  \n2 runtime     0.0160     0.0236\n3 year       -0.000528   0.0111\n\n\n\nDescribe, step by step, how one of the 1,000 bootstrap slopes for runtime is obtained. Include how many movies are sampled and how they are sampled.\nInterpret the 95% confidence interval for the slope of runtime in the context of the data.\nBased on the confidence intervals only, do these data provide convincing evidence, at the 5% discernibility level, that runtime is a discernible predictor of score, after accounting for year? What about year, after accounting for runtime? Explain your reasoning.\nYour friend wants a more precise interval and suggests using a 90% confidence level instead. Would the new intervals be wider or narrower? What is the trade-off?"
+  },
+  {
+    "objectID": "exam-review/final-exam-review.html#question-45",
+    "href": "exam-review/final-exam-review.html#question-45",
+    "title": "Final exam review",
+    "section": "Question 45",
+    "text": "Question 45\nDo movies with bigger budgets get higher scores? A team tests whether there is a relationship between budget_mil and score, using the movies with a known budget and a discernibility level of 0.05.\nThe p-value of the test is 0.284. Three team members each make a statement about the test, and each statement has a flaw. For each one, explain what is wrong and rewrite it so that it’s correct.\n\n“We failed to reject the null hypothesis, so we’ve shown that there is no relationship between the budgets and scores of movies.”\n“The probability that the null hypothesis is true is 0.284.”\n“If the p-value had been smaller than 0.05, we could have concluded that spending more money on a movie causes its score to go up.”"
+  },
+  {
+    "objectID": "exam-review/final-exam-review.html#question-46",
+    "href": "exam-review/final-exam-review.html#question-46",
+    "title": "Final exam review",
+    "section": "Question 46",
+    "text": "Question 46\nIs there a relationship between the type of salary an employee has and the raise they get? You fit a model predicting percent_incr from salary_type.\n\nblizzard_fit &lt;- blizzard_salary |&gt;\n  specify(percent_incr ~ salary_type) |&gt;\n  fit()\n\nblizzard_fit\n\n# A tibble: 2 × 2\n  term                estimate\n  &lt;chr&gt;                  &lt;dbl&gt;\n1 intercept               2.11\n2 salary_typeSalaried     1.28\n\n\n\nInterpret the intercept and the slope in the context of the data.\nState the null and alternative hypotheses for answering this question, in words and in symbols.\n\nThe code below simulates the null distribution. What goes in each of the blanks?\n\nblizzard_null &lt;- blizzard_salary |&gt;\n  specify(percent_incr ~ salary_type) |&gt;\n  _[BLANK 1]_(null = \"_[BLANK 2]_\") |&gt;\n  generate(reps = 1000, type = \"_[BLANK 3]_\") |&gt;\n  fit()\n\n\nWhat is shuffled when each simulated dataset is generated, and what stays in place? Why does this create a world where the null hypothesis is true?\n\nThe null distribution of the slope is shown below, along with the p-value.\n\n\n\n\n\n\n\n\n\nget_p_value(\n  blizzard_null,\n  obs_stat = blizzard_fit,\n  direction = \"two-sided\"\n) |&gt;\n  filter(term == \"salary_typeSalaried\")\n\n# A tibble: 1 × 2\n  term                p_value\n  &lt;chr&gt;                 &lt;dbl&gt;\n1 salary_typeSalaried   0.006\n\n\n\nAround what value is the null distribution centered, and why? Mark the observed slope on the plot. Is it near the center of the distribution or in one of its tails?\nInterpret the p-value in the context of the data.\nWhat is the conclusion of the test at the 5% discernibility level? State it in the context of the data.\nBased on your conclusion in part (g), would you expect a 95% confidence interval for the slope to include 0? Explain your reasoning.\nEmployees chose whether to add their information to the spreadsheet. How does this affect who you can generalize your conclusion to?"
+  },
+  {
+    "objectID": "exam-review/final-exam-review.html#footnotes",
+    "href": "exam-review/final-exam-review.html#footnotes",
+    "title": "Final exam review",
+    "section": "Footnotes",
+    "text": "Footnotes\n\nNote that this data is included for demonstration only, and should not be assumed to provide accurate estimates relating to the GSS. However, due to the high quality of the GSS, the unweighted data will approximate the weighted data in some analyses.↩︎"
   },
   {
     "objectID": "hw/hw-1.html",
