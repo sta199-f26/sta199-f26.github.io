@@ -98,14 +98,14 @@ The dataset, called `rdu-flights-sample.csv`, can be found in the `data` folder.
 3.  Visualize null distribution: Visualize the null distribution and shade the area corresponding to the p-value.
 
     1.  Around what value is the null distribution centered? Why does this make sense?
-    2.  Where does your observed slope from Question 3 fall in this distribution?
+    2.  Where does your observed slope from Question 2 fall in this distribution?
 
 4.  Calculate p-value: Calculate the p-value. Then, interpret it in the context of the data.
 
     > **TIP:**
     > Your interpretation should start with “Assuming that there is no relationship between…” – why?
 
-5.  Make a decision: Based on the p-value from Question 7, make a decision about the null hypothesis (reject or fail to reject) and state your conclusion in the context of the data.
+5.  Make a decision: Based on the p-value from Part d, make a decision about the null hypothesis (reject or fail to reject) and state your conclusion in the context of the data.
 
 ## Question 4
 
@@ -119,8 +119,8 @@ A classmate says: “Since we failed to reject the null hypothesis, we’ve show
 
 We have a secret: we do have the population data for all flights that departed from RDU in 2024. For the population, the slope of the model predicting `dep_delay` from `distance` is 0.0012 minutes per mile.
 
-1.  How does this compare to the slope you estimated from your sample in Question 3?
-2.  Does your conclusion from Question 8 agree with what is true for the population? Explain.
+1.  How does this compare to the slope you estimated from your sample in Question 2?
+2.  Does your conclusion from Question 3e agree with what is true for the population? Explain.
 3.  In practice, we almost never have access to the population. If we did, we wouldn’t need to do hypothesis testing. Why?
 
 # Wrap-up
