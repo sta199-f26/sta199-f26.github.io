@@ -6,10 +6,1561 @@ format:
   typst:
     linkcolor: "#000000"
     toc: false
+    margin:
+      x: 0.75in
+      y: 0.75in
+filters:
+  - at: post-quarto
+    path: ../keep-questions-together.lua
+format-links:
+  - html
+  - format: typst
+    text: PDF
+    icon: file-pdf
 execute:
   echo: false
-  messages: false
+  message: false
   warning: false
 ---
 
-To be posted closer to exam date.
+```{r}
+#| label: load-packages
+library(tidyverse)
+library(tidymodels)
+theme_set(theme_minimal(base_size = 12))
+```
+
+::: callout-note
+Suggested answers can be found [here](/exam-review/final-exam-review-A.qmd), but resist the urge to peek before you go through it yourself.
+:::
+
+# Medley
+
+## Question 1
+
+Which of the following creates a scatterplot of `score` vs. `runtime` from a data frame called `movies`, where **all** points are blue and there is no legend?
+
+a.  
+    ```{r}
+    #| eval: false
+    #| echo: true
+    ggplot(movies, aes(x = runtime, y = score, color = "blue")) +
+      geom_point()
+    ```
+
+b.  
+    ```{r}
+    #| eval: false
+    #| echo: true
+    ggplot(movies, aes(x = runtime, y = score, color = blue)) +
+      geom_point()
+    ```
+
+c.  
+    ```{r}
+    #| eval: false
+    #| echo: true
+    ggplot(movies, aes(x = runtime, y = score)) +
+      geom_point(aes(color = "blue"))
+    ```
+
+d.  
+    ```{r}
+    #| eval: false
+    #| echo: true
+    ggplot(movies, aes(x = runtime, y = score)) +
+      geom_point(color = "blue")
+    ```
+
+::: {.content-visible when-format="typst"}
+```{=typst}
+#v(1cm)
+```
+:::
+
+## Question 2
+
+The data frame `df_scores` is shown below.
+
+```{r}
+#| label: df-scores
+df_scores <- tibble(
+  id = 1:5,
+  group = c("A", "B", "A", "B", "C"),
+  score = c(50, 40, 30, NA, 10)
+)
+
+df_scores
+```
+
+How many rows does the result of the following pipeline have?
+
+```{r}
+#| eval: false
+#| echo: true
+df_scores |>
+  filter(group != "A", score < 45)
+```
+
+a.  1
+
+b.  2
+
+c.  3
+
+d.  4
+
+::: {.content-visible when-format="typst"}
+```{=typst}
+#v(1cm)
+```
+:::
+
+## Question 3
+
+The data frame `quizzes` is shown below.
+
+```{r}
+#| label: quizzes
+quizzes <- tibble(
+  student = c("Ada", "Ben", "Cal"),
+  quiz_1 = c(8, 6, 9),
+  quiz_2 = c(9, 7, 7),
+  quiz_3 = c(10, 9, 8)
+)
+
+quizzes
+```
+
+You want to make a plot that starts with `ggplot(aes(x = quiz, y = score, color = student))`.
+Which of the following prepares the data for this plot?
+
+a.  `quizzes |> pivot_wider(names_from = quiz, values_from = score)`
+
+b.  `quizzes |> pivot_longer(cols = student, names_to = "quiz", values_to = "score")`
+
+c.  `quizzes |> pivot_longer(cols = !student, names_to = "quiz", values_to = "score")`
+
+d.  `quizzes |> pivot_longer(cols = !student, names_to = "score", values_to = "quiz")`
+
+::: {.content-visible when-format="typst"}
+```{=typst}
+#v(1cm)
+```
+:::
+
+## Question 4
+
+The data frames `students` and `exams` are shown below.
+
+```{r}
+#| label: students-exams
+#| layout-ncol: 2
+students <- tibble(
+   id = c(1, 2, 3),
+   name = c("Ada", "Ben", "Cal")
+)
+
+exams <- tibble(
+   id = c(1, 2, 4),
+   exam = c(95, 88, 91)
+)
+
+students
+
+exams
+```
+
+Which function goes in the blank to get the output shown below?
+
+```{r}
+#| eval: false
+#| echo: true
+students |>
+   _____(exams, join_by(id))
+```
+
+```{r}
+#| label: students-exams-joined
+students |>
+  right_join(exams, join_by(id))
+```
+
+a.  `anti_join`
+
+b.  `full_join`
+
+c.  `inner_join`
+
+d.  `left_join`
+
+e.  `right_join`
+
+::: {.content-visible when-format="typst"}
+```{=typst}
+#v(1cm)
+```
+:::
+
+## Question 5
+
+What is the output of `typeof(c(FALSE, 3L, 1.2))`?
+
+a.  `"character"`
+
+b.  `"double"`
+
+c.  `"integer"`
+
+d.  `"logical"`
+
+::: {.content-visible when-format="typst"}
+```{=typst}
+#v(1cm)
+```
+:::
+
+## Question 6
+
+The first few lines of the file `survey.csv` are shown below.
+
+``` default
+Dining survey
+Collected in Fall 2026
+name,year,visits
+Ada,Junior,12
+Ben,N/A,7
+Cal,Senior,N/A
+```
+
+Which of the following reads this file in with the correct column names and with each `N/A` treated as a missing value?
+
+a.  `read_csv("survey.csv", na = c("", "NA", "N/A"))`
+
+b.  `read_csv("survey.csv", skip = 2, na = c("", "NA", "N/A"))`
+
+c.  `read_csv("survey.csv", skip = 3, na = c("", "NA", "N/A"))`
+
+d.  `read_csv("survey.csv", skip = 2)`
+
+::: {.content-visible when-format="typst"}
+```{=typst}
+#v(1cm)
+```
+:::
+
+## Question 7
+
+When we scraped opinion articles from The Chronicle, we wrote the scraping code in an R script, saved the scraped data to a file, and then read that file into a Quarto document for the analysis.
+What is the main reason for **not** putting the scraping code directly in the Quarto document?
+
+a.  The **rvest** package doesn't work in Quarto documents.
+
+b.  Quarto documents can't display data that come from the web.
+
+c.  The website would be scraped again each time the document is rendered.
+
+d.  Data scraped in a Quarto document can't be saved as a CSV file.
+
+::: {.content-visible when-format="typst"}
+```{=typst}
+#v(1cm)
+```
+:::
+
+## Question 8
+
+A poll of a random sample of likely voters finds that 48% support Candidate A and 46% support Candidate B, with a margin of error of $\pm$ 3 percentage points for each estimate.
+Which of the following headlines represents these results most responsibly?
+
+a.  "Candidate A will win the election"
+
+b.  "Candidate A is ahead of Candidate B among all voters"
+
+c.  "Support for Candidate A is exactly 2 percentage points higher than support for Candidate B"
+
+d.  "No clear leader: the difference between the candidates is within the poll's uncertainty"
+
+::: {.content-visible when-format="typst"}
+```{=typst}
+#v(1cm)
+```
+:::
+
+## Question 9
+
+A company trains a model on its past hiring decisions to predict which applicants to interview.
+Gender is not one of the predictors in the model, so the company claims that the model can't be biased by gender.
+Which of the following is the best response to this claim?
+
+a.  The claim is wrong. Other predictors can act as proxies for gender, and past hiring decisions may themselves be biased.
+
+b.  The claim is wrong. A model can only be unbiased if it includes all available variables, including gender.
+
+c.  The claim is correct. A model can't use information that isn't one of its predictors.
+
+d.  The claim is correct, as long as the model is trained on a large enough number of past decisions.
+
+::: {.content-visible when-format="typst"}
+```{=typst}
+#v(1cm)
+```
+:::
+
+## Question 10
+
+A model predicts a wait time of 7 minutes for a campus bus that actually arrives after 5.5 minutes.
+Which of the following is true?
+
+a.  The residual is 1.5, the model underpredicted the wait time.
+
+b.  The residual is 1.5, the model overpredicted the wait time.
+
+c.  The residual is -1.5, the model overpredicted the wait time.
+
+d.  The residual is -1.5, the model underpredicted the wait time.
+
+::: {.content-visible when-format="typst"}
+```{=typst}
+#v(1cm)
+```
+:::
+
+## Question 11
+
+```{r}
+set.seed(12345)
+df <- tibble(
+  x = rnorm(100),
+  a = 3 + 2 * x + rnorm(100, sd = 0.8),
+  b = ifelse(x + rnorm(100) > 0, 1, 2),
+  c = sample(c(1, 2, 3), size = 100, replace = TRUE),
+  d = x^2 + rnorm(100),
+  e = 5 + 0.5 * x + rnorm(100, sd = 2)
+)
+```
+
+In which case is a linear model most appropriate?
+
+```{r}
+#| fig-asp: 0.3
+df |>
+  pivot_longer(
+    cols = !x,
+    names_to = "response",
+    values_to = "y"
+  ) |>
+  filter(response != "e") |>
+  ggplot(aes(x = x, y = y)) +
+  geom_point() +
+  geom_smooth(method = "lm", se = FALSE) +
+  facet_wrap(~response, scales = "free_y", nrow = 1)
+```
+
+::: {.content-visible when-format="typst"}
+```{=typst}
+#v(1cm)
+```
+:::
+
+## Question 12
+
+In the plot below, the solid line is the least squares regression line fit to all of the points, and the dashed line is the least squares regression line fit without the point marked with a triangle.
+
+```{r}
+#| label: influential-point
+#| fig-asp: 0.5
+#| fig-width: 5
+set.seed(1234)
+df_points <- tibble(
+  x = runif(40, 0, 10),
+  y = 5 + 1.5 * x + rnorm(40, sd = 2),
+  marked = FALSE
+) |>
+  bind_rows(tibble(x = 20, y = 6, marked = TRUE))
+
+ggplot(df_points, aes(x = x, y = y)) +
+  geom_smooth(
+    method = "lm",
+    se = FALSE,
+    color = "black",
+    linewidth = 0.8
+  ) +
+  geom_smooth(
+    data = df_points |> filter(!marked),
+    method = "lm",
+    se = FALSE,
+    fullrange = TRUE,
+    color = "black",
+    linetype = "dashed",
+    linewidth = 0.8
+  ) +
+  geom_point(aes(shape = marked, size = marked), show.legend = FALSE) +
+  scale_shape_manual(values = c("FALSE" = "circle", "TRUE" = "triangle")) +
+  scale_size_manual(values = c("FALSE" = 1.5, "TRUE" = 4))
+```
+
+Which of the following best describes the point marked with a triangle?
+
+a.  It is neither a leverage point nor an influential point.
+
+b.  It is a leverage point, but not an influential point.
+
+c.  It is an influential point, but not a leverage point.
+
+d.  It is both a leverage point and an influential point.
+
+::: {.content-visible when-format="typst"}
+```{=typst}
+#v(1cm)
+```
+:::
+
+## Question 13
+
+Which of the following is true about the models below?
+Note that both models are fit to equally sized datasets (n = 100).
+
+```{r}
+#| fig-asp: 0.3
+df |>
+  pivot_longer(
+    cols = !x,
+    names_to = "response",
+    values_to = "y"
+  ) |>
+  filter(response %in% c("a", "e")) |>
+  mutate(response = if_else(response == "a", "I", "II")) |>
+  ggplot(aes(x = x, y = y)) +
+  geom_point() +
+  geom_smooth(method = "lm", se = FALSE) +
+  facet_wrap(~response, scales = "free_y", nrow = 1)
+```
+
+a.  AUC of Model I > AUC of Model II
+
+b.  p-value for the slope of Model I > p-value for the slope of Model II
+
+c.  R-squared of Model I > R-squared of Model II
+
+d.  Log-odds of Model I > Log-odds of Model II
+
+::: {.content-visible when-format="typst"}
+```{=typst}
+#v(1cm)
+```
+:::
+
+## Question 14
+
+You're using backward elimination with adjusted $R^2$ to select a model for predicting the prices of used cars.
+You start with a full model with three predictors: `age`, `mileage`, and `color`.
+The adjusted $R^2$ values of the full model and of the models with one predictor removed are shown below.
+
+| Predictor removed | Adjusted $R^2$ |
+|-------------------|----------------|
+| None (full model) | 0.782          |
+| `age`             | 0.701          |
+| `mileage`         | 0.745          |
+| `color`           | 0.786          |
+
+: {tbl-colwidths="[50,50]"}
+
+What should you do in this step?
+
+a.  Remove `age`, since removing it changes adjusted $R^2$ the most.
+
+b.  Remove `mileage`, since its adjusted $R^2$ is between the other two.
+
+c.  Remove `color`, since removing it results in the highest adjusted $R^2$.
+
+d.  Keep all three predictors, since the full model always has the highest adjusted $R^2$.
+
+::: {.content-visible when-format="typst"}
+```{=typst}
+#v(1cm)
+```
+:::
+
+## Question 15
+
+In logistic regression, the response variable `y` is what type?
+
+a.  Numerical continuous.
+
+b.  Numerical discrete.
+
+c.  Categorical with two levels.
+
+d.  Categorical with three levels.
+
+::: {.content-visible when-format="typst"}
+```{=typst}
+#v(1cm)
+```
+:::
+
+## Question 16
+
+A logistic regression model predicts whether an email is spam, where spam is the **positive** outcome. The model misclassifies an email from your grandmother as spam. That's an example of a...
+
+a.  False positive.
+
+b.  False negative.
+
+::: {.content-visible when-format="typst"}
+```{=typst}
+#v(1cm)
+```
+:::
+
+## Question 17
+
+You fit a logistic regression model with many predictors to a training set.
+The model correctly classifies 98% of the observations in the training set but only 61% of the observations in the testing set.
+Which of the following is the best explanation for this?
+
+a.  The model is overfit: it captured random noise in the training set that doesn't generalize to new data.
+
+b.  The model has too few predictors to capture the relationships in the training set.
+
+c.  The testing set should have been used to fit the model as well.
+
+d.  The model has high sensitivity but low specificity.
+
+::: {.content-visible when-format="typst"}
+```{=typst}
+#v(1cm)
+```
+:::
+
+## Question 18
+
+A hospital uses a model to screen patients for a serious disease that is treatable if caught early.
+Patients who are classified as positive get an inexpensive and safe follow-up test.
+Missing a patient who has the disease is much worse than sending a healthy patient to the follow-up test.
+Which of the following should the hospital prioritize when choosing a classification threshold?
+
+a.  High specificity, to keep the false negative rate low.
+
+b.  High specificity, to keep the false positive rate low.
+
+c.  High sensitivity, to keep the false negative rate low.
+
+d.  High sensitivity, to keep the false positive rate low.
+
+::: {.content-visible when-format="typst"}
+```{=typst}
+#v(1cm)
+```
+:::
+
+## Question 19
+
+What is sampling variability?
+
+a.  The variability of the outcome variable.
+
+b.  The variability of a statistic across different samples from the same population.
+
+c.  The difference between a treatment and control group.
+
+d.  The variability across different models.
+
+::: {.content-visible when-format="typst"}
+```{=typst}
+#v(1cm)
+```
+:::
+
+## Question 20
+
+Which of the following is true about bootstrapping?
+
+a.  Bootstrap samples are drawn from the original sample with replacement.
+
+b.  Bootstrap samples are the same size (n) as our original sample.
+
+c.  The bootstrap uses the original sample to approximate the entire population.
+
+d.  All of the above.
+
+::: {.content-visible when-format="typst"}
+```{=typst}
+#v(1cm)
+```
+:::
+
+## Question 21
+
+How much of a distribution is to the **right** of its 0.975 quantile?
+
+a.  0.975%
+
+b.  2.5%
+
+c.  50%
+
+d.  97.5%
+
+::: {.content-visible when-format="typst"}
+```{=typst}
+#v(1cm)
+```
+:::
+
+## Question 22
+
+A survey based on a random sample of 2,045 American teenagers found that a 95% confidence interval for the mean number of texts sent per month was (1450, 1550). A valid interpretation of this interval is
+
+a.  95% of all teens who text send between 1450 and 1550 text messages per month.
+
+b.  If a new survey with the same sample size were to be taken, there is a 95% chance that the mean number of texts in the sample would be between 1450 and 1550.
+
+c.  We are 95% confident that the mean number of texts per month of all American teens is between 1450 and 1550.
+
+d.  We are 95% confident that, were we to repeat this survey, the mean number of texts per month of those taking part in the survey would be between 1450 and 1550.
+
+::: {.content-visible when-format="typst"}
+```{=typst}
+#v(1cm)
+```
+:::
+
+## Question 23
+
+You fit a model predicting exam score from hours of study, using a random sample of students, and the slope is 5 points per hour.
+You then construct a bootstrap distribution of the slope, and its standard deviation is 0.5.
+Using the standard error method, what are the approximate margin of error and 95% confidence interval for the slope?
+
+a.  Margin of error: 0.5, confidence interval: (4.5, 5.5)
+
+b.  Margin of error: 1, confidence interval: (4, 6)
+
+c.  Margin of error: 1, confidence interval: (-1, 1)
+
+d.  Margin of error: 2, confidence interval: (3, 7)
+
+::: {.content-visible when-format="typst"}
+```{=typst}
+#v(1cm)
+```
+:::
+
+## Question 24
+
+If the p-value is 0.06 and our discernibility level is 0.01, what do we do?
+
+a.  Accept the null.
+
+b.  Fail to reject the null.
+
+c.  Reject the null.
+
+d.  Eat the null.
+
+::: {.content-visible when-format="typst"}
+```{=typst}
+#v(1cm)
+```
+:::
+
+## Question 25
+
+If the p-value is 0.0342 and our discernibility level is 0.05, what do we do?
+
+a.  Reject the null.
+
+b.  Accept the null.
+
+c.  Fail to reject the null.
+
+d.  Reject the alternative.
+
+::: {.content-visible when-format="typst"}
+```{=typst}
+#v(1cm)
+```
+:::
+
+{{< pagebreak >}}
+
+# General Social Survey
+
+The General Social Survey is a high-quality survey which gathers data on American society and opinions, conducted since 1972. This data set is a sample of 500 entries from the GSS, spanning years 1973-2018, including demographic markers and some economic variables.[^1]
+
+[^1]: Note that this data is included for demonstration only, and should not be assumed to provide accurate estimates relating to the GSS. However, due to the high quality of the GSS, the unweighted data will approximate the weighted data in some analyses.
+
+```{r}
+#| echo: true
+gss
+```
+
+Suppose you want to estimate the correlation between `hours` (number of hours worked in week before survey, truncated at 89) and `age` (age at time of survey, truncated at 89).
+
+## Question 26
+
+Which of the following is the **best** estimate of the correlation between `hours` and `age`?
+
+```{r}
+ggplot(gss, aes(x = age, y = hours)) +
+  geom_point()
+```
+
+a.  -0.7
+
+b.  0
+
+c.  0.9
+
+d.  0.6
+
+::: {.content-visible when-format="typst"}
+```{=typst}
+#v(1cm)
+```
+:::
+
+## Question 27
+
+Fill in the blank in the code below for computing the correlation between `hours` and `age`.
+
+```{r}
+#| eval: false
+#| echo: true
+gss |>
+  _____(r = cor(hours, age))
+```
+
+a.  `filter`
+
+b.  `mutate`
+
+c.  `summarize`
+
+d.  `group_by`
+
+::: {.content-visible when-format="typst"}
+```{=typst}
+#v(1cm)
+```
+:::
+
+## Question 28
+
+Fill in the blanks in the code below for simulating the bootstrap distribution of the correlation between `hours` and `age` using 1,000 bootstrap samples.
+
+```{r}
+#| eval: false
+#| echo: true
+gss |>
+   specify(hours ~ age) |>
+   _[BLANK 1]_(reps = 1000, type = "_[BLANK 2]_") |>
+   calculate(stat = "correlation")
+```
+
+a.  BLANK 1: `hypothesize`, BLANK 2: `bootstrap`
+
+b.  BLANK 1: `mutate`, BLANK 2: `permute`
+
+c.  BLANK 1: `generate`, BLANK 2: `bootstrap`
+
+d.  BLANK 1: `generate`, BLANK 2: `permute`
+
+::: {.content-visible when-format="typst"}
+```{=typst}
+#v(1cm)
+```
+:::
+
+## Question 29
+
+The bootstrap distribution from the previous question is visualized below. What is the approximate 95% confidence interval for the correlation between `hours` and `age`?
+
+```{r}
+#| fig-asp: 0.5
+set.seed(1234)
+boot_dist <- gss |>
+  specify(hours ~ age) |>
+  generate(reps = 1000, type = "bootstrap") |>
+  calculate(stat = "correlation")
+
+visualize(boot_dist) +
+  scale_x_continuous(breaks = round(seq(-0.15, 0.15, 0.05), 2))
+```
+
+a.  (-0.15, 0.15)
+
+b.  (-0.10, 0.10)
+
+c.  (-0.05, 0.05)
+
+d.  (0.05, 0.15)
+
+::: {.content-visible when-format="typst"}
+```{=typst}
+#v(1cm)
+```
+:::
+
+{{< pagebreak >}}
+
+# Diamonds
+
+In this part, you'll work with a random sample of 1,000 diamonds from the `diamonds` dataset in the **ggplot2** package.
+The data frame is called `diamonds_review`, and the variables we'll use are:
+
+| Variable | Description |
+|:------------|:-----------------------------------------------------|
+| `carat` | Weight of the diamond, in carats |
+| `cut` | Quality of the cut: Fair, Good, Very Good, Premium, or Ideal |
+| `color` | Diamond color, from D (best) to J (worst) |
+| `price` | Price, in US dollars |
+| `ideal` | Whether the diamond has an Ideal cut: `"No"` or `"Yes"` |
+
+```{r}
+#| label: diamonds-review-data
+set.seed(199)
+
+diamonds_review <- ggplot2::diamonds |>
+  slice_sample(n = 1000) |>
+  select(carat, cut, color, price) |>
+  mutate(
+    ideal = factor(
+      if_else(cut == "Ideal", "Yes", "No"),
+      levels = c("No", "Yes")
+    )
+  )
+
+diamonds_review
+```
+
+## Question 30
+
+Consider the following code and its output.
+
+```{r}
+#| label: diamonds-review-counts
+#| echo: true
+diamonds_review |>
+  count(cut, color) |>
+  pivot_wider(names_from = color, values_from = n)
+```
+
+Which of the following are **TRUE**?
+**Select all that apply.**
+
+a.  Each row of the output represents a diamond.
+
+b.  The output has 5 rows and 8 columns.
+
+c.  Without the last step, the result would have 35 rows and 3 columns.
+
+d.  The values in the D through J columns are mean prices.
+
+e.  A stacked bar plot would be appropriate for visualizing the relationship between `cut` and `color`.
+
+::: {.content-visible when-format="typst"}
+```{=typst}
+#v(1cm)
+```
+:::
+
+## Question 31
+
+A teammate wants a data frame containing only the diamonds in `diamonds_review` with Fair, Good, or Very Good cuts, with the same columns as `diamonds_review`.
+They plan to use a join, and create the following data frame.
+
+```{r}
+#| label: diamonds-review-cuts
+#| echo: true
+cuts_of_interest_df <- tibble(cut = c("Fair", "Good", "Very Good"))
+```
+
+All three of these cut levels appear in `diamonds_review`, and each appears exactly once in `cuts_of_interest_df`.
+Which of the following returns the data frame your teammate wants, ignoring row order and variable types?
+**Select all that apply.**
+
+a.  `diamonds_review |> inner_join(cuts_of_interest_df, by = join_by(cut))`
+
+b.  `diamonds_review |> left_join(cuts_of_interest_df, by = join_by(cut))`
+
+c.  `diamonds_review |> right_join(cuts_of_interest_df, by = join_by(cut))`
+
+d.  `diamonds_review |> full_join(cuts_of_interest_df, by = join_by(cut))`
+
+::: {.content-visible when-format="typst"}
+```{=typst}
+#v(2cm)
+```
+:::
+
+## Question 32
+
+Instead of using a join, another teammate uses the pipeline below to create a data frame called `diamonds_selected` containing only diamonds with Fair, Good, or Very Good cuts, and saves it to `data/diamonds-selected.csv`.
+Assume the `data` folder already exists.
+
+```{r}
+#| eval: false
+#| echo: true
+cuts_of_interest <- c("Fair", "Good", "Very Good")
+
+diamonds_selected <- diamonds_review |>
+  _[BLANK 1]_(cut _[BLANK 2]_ cuts_of_interest)
+
+_[BLANK 3]_(diamonds_selected, "data/diamonds-selected.csv")
+```
+
+Fill in the three blanks.
+
+::: {.content-visible when-format="typst"}
+```{=typst}
+#v(2cm)
+```
+:::
+
+## Question 33
+
+You want to classify diamonds as having an Ideal cut or not.
+You split the data and fit two logistic regression models to the training set: one using weight and price, and another using weight alone.
+
+```{r}
+#| label: diamonds-review-fits
+#| echo: true
+set.seed(221)
+
+diamonds_review_split <- initial_split(diamonds_review, prop = 0.75)
+diamonds_review_train <- training(diamonds_review_split)
+diamonds_review_test <- testing(diamonds_review_split)
+
+diamonds_ideal_fit <- logistic_reg() |>
+  fit(ideal ~ carat + price, data = diamonds_review_train)
+
+diamonds_carat_fit <- logistic_reg() |>
+  fit(ideal ~ carat, data = diamonds_review_train)
+```
+
+::: {.content-visible when-format="typst"}
+{{< pagebreak >}}
+:::
+
+The area under the ROC curve (AUC) for each model, evaluated on the same testing set and treating `"Yes"` as the **positive** outcome, is shown below.
+
+```{r}
+#| label: diamonds-review-auc
+#| echo: true
+diamonds_review_aug <- augment(
+  diamonds_ideal_fit,
+  new_data = diamonds_review_test
+)
+diamonds_carat_aug <- augment(
+  diamonds_carat_fit,
+  new_data = diamonds_review_test
+)
+
+bind_rows(
+  roc_auc(
+    diamonds_review_aug,
+    truth = ideal,
+    .pred_Yes,
+    event_level = "second"
+  ) |>
+    mutate(model = "carat + price"),
+  roc_auc(
+    diamonds_carat_aug,
+    truth = ideal,
+    .pred_Yes,
+    event_level = "second"
+  ) |>
+    mutate(model = "carat only")
+) |>
+  select(model, .estimate)
+```
+
+If your goal is to distinguish Ideal from non-Ideal diamonds across classification thresholds, which model would you choose based on these results?
+
+a.  `carat + price`, since its AUC is higher.
+
+b.  `carat` only, since its AUC is lower.
+
+c.  `carat` only, since models with fewer predictors always perform better on the testing set.
+
+d.  Neither, since the models can only be compared after choosing a classification threshold.
+
+::: {.content-visible when-format="typst"}
+```{=typst}
+#v(1cm)
+```
+:::
+
+## Question 34
+
+The predictions for the testing set from the model using weight and price in Question 33, `diamonds_ideal_fit`, are summarized below.
+Treat `"Yes"` as the **positive** outcome.
+
+```{r}
+#| label: diamonds-review-classification
+#| echo: true
+diamonds_review_aug |>
+  count(ideal, .pred_class)
+```
+
+a.  Identify the number of true positives, false positives, true negatives, and false negatives in the output.
+
+b.  Write an expression for the false positive rate, using the counts in the output. You do not need to calculate the final numeric value.
+
+c.  Explain why we evaluate these predictions on the testing set rather than the training set.
+
+::: {.content-visible when-format="typst"}
+```{=typst}
+#v(4cm)
+```
+:::
+
+{{< pagebreak >}}
+
+# Palmer penguins
+
+In this part, you'll work with measurements of penguins observed near Palmer Station, Antarctica.
+The data frame `penguins_review` contains the following variables, after removing observations with missing values for these variables.
+
+| Variable | Description |
+|:----------------------|:--------------------------------------------------|
+| `species` | Penguin species: Adelie, Chinstrap, or Gentoo |
+| `sex` | Recorded sex: female or male |
+| `flipper_length_mm` | Flipper length, in millimeters |
+| `body_mass_g` | Body mass, in grams |
+
+```{r}
+#| label: penguins-review-data
+penguins_review <- palmerpenguins::penguins |>
+  select(species, sex, flipper_length_mm, body_mass_g) |>
+  drop_na() |>
+  mutate(species = fct_relevel(species, "Adelie", "Chinstrap", "Gentoo"))
+
+penguins_review
+```
+
+## Question 35
+
+You run the following code to create a new variable in the `penguins_review` data frame.
+
+```{r}
+#| eval: false
+#| echo: true
+penguins_review |>
+   mutate(
+      flipper_group = case_when(
+         flipper_length_mm > 190 ~ "Medium",
+         flipper_length_mm > 210 ~ "Long",
+         .default = "Short"
+      )
+   )
+```
+
+What is the value of `flipper_group` for a penguin with a flipper length of 220 millimeters?
+
+a.  `"Medium"`
+
+b.  `"Long"`
+
+c.  `"Short"`
+
+d.  `NA`
+
+::: {.content-visible when-format="typst"}
+```{=typst}
+#v(1cm)
+```
+:::
+
+## Question 36
+
+Consider the following pipeline.
+Every combination of `species` and `sex` appears in `penguins_review`.
+
+```{r}
+#| label: penguins-review-summary
+#| eval: false
+#| echo: true
+penguins_review |>
+   group_by(species, sex) |>
+   summarize(median_mass = median(body_mass_g))
+```
+
+Which of the following are **TRUE** about the resulting data frame?
+**Select all that apply.**
+
+a.  It has 6 rows.
+
+b.  It has 3 columns.
+
+c.  It is grouped by both `species` and `sex`.
+
+d.  `median_mass` gives the median body mass for each distinct combination of species and sex.
+
+e.  It has one row for each penguin in the original data frame.
+
+::: {.content-visible when-format="typst"}
+```{=typst}
+#v(1cm)
+```
+:::
+
+## Question 37
+
+You want to create a character variable called `mass_group` with the following logic:
+
+-   Below 3,500 grams: `"Small"`
+-   At least 3,500 but below 4,500 grams: `"Medium"`
+-   At least 4,500 grams: `"Large"`
+
+You also want to move `body_mass_g` and `mass_group` to the beginning of the data frame, keeping all other columns.
+Fill in the five blanks in the pipeline below.
+
+```{r}
+#| eval: false
+#| echo: true
+penguins_review <- penguins_review |>
+  _[BLANK 1]_(
+    mass_group = _[BLANK 2]_(
+      body_mass_g < 3500 ~ "Small",
+      body_mass_g >= 3500 _[BLANK 3]_ body_mass_g < 4500 ~ "Medium",
+      body_mass_g _[BLANK 4]_ 4500 ~ "Large"
+    )
+  ) |>
+  _[BLANK 5]_(body_mass_g, mass_group)
+```
+
+::: {.content-visible when-format="typst"}
+```{=typst}
+#v(3cm)
+```
+:::
+
+## Question 38
+
+You fit a model predicting body mass from flipper length and species.
+
+```{r}
+#| label: penguins-review-additive-fit
+#| echo: true
+penguins_additive_fit <- linear_reg() |>
+  fit(body_mass_g ~ flipper_length_mm + species, data = penguins_review)
+
+tidy(penguins_additive_fit) |>
+  select(term, estimate)
+```
+
+Which of the following are **TRUE**?
+**Select all that apply.**
+
+a.  The baseline species is Adelie.
+
+b.  The model estimates a different slope for flipper length for each species.
+
+c.  The intercept is the predicted body mass, in grams, for an Adelie penguin with a flipper length of 0 millimeters.
+
+d.  The coefficient of `speciesGentoo` is the predicted difference in body mass, in grams, between Gentoo and Adelie penguins with the same flipper length.
+
+e.  The intercept describes a typical penguin in these data.
+
+::: {.content-visible when-format="typst"}
+```{=typst}
+#v(1cm)
+```
+:::
+
+## Question 39
+
+You now consider a second model, fit to the same data, that includes an interaction between flipper length and species.
+
+```{r}
+#| eval: false
+#| echo: true
+penguins_interaction_fit <- linear_reg() |>
+  fit(body_mass_g ~ flipper_length_mm * species, data = penguins_review)
+```
+
+Compared with the model in Question 38, which of the following **must** be true?
+**Select all that apply.**
+
+a.  The interaction model estimates more coefficients.
+
+b.  Its $R^2$ is at least as large.
+
+c.  Its adjusted $R^2$ is larger.
+
+d.  Its fitted lines for the three species must be parallel.
+
+e.  It allows the relationship between flipper length and body mass to have a different slope for each species.
+
+::: {.content-visible when-format="typst"}
+```{=typst}
+#v(2cm)
+```
+:::
+
+{{< pagebreak >}}
+
+# Building a spam filter
+
+In this part, we revisit the `email` data from the Exam 2 review.
+The outcome variable is `spam`, which takes the value `1` if the email is spam, `0` otherwise.
+
+## Question 40
+
+A model is fit predicting `spam` from `num_char` (the number of characters in the email, in thousands) and `winner` (whether "winner" appeared in the email: `"no"` or `"yes"`).
+
+```{r}
+#| label: email-fit
+#| echo: true
+email_fit <- logistic_reg() |>
+  fit(spam ~ num_char + winner, data = openintro::email)
+
+tidy(email_fit) |>
+  select(term, estimate) |>
+  mutate(exp_estimate = exp(estimate))
+```
+
+The model is then used to predict the probability of being spam for three new emails.
+
+```{r}
+#| label: email-predict
+#| echo: true
+new_emails <- tibble(
+  email = c("A", "B", "C"),
+  num_char = c(5, 6, 5),
+  winner = c("no", "no", "yes")
+)
+
+augment(email_fit, new_data = new_emails) |>
+  select(email, num_char, winner, .pred_1)
+```
+
+::: {.content-visible when-format="typst"}
+{{< pagebreak >}}
+:::
+
+You do not need a calculator for this question. Where you're asked to show how you would calculate a value, write the expression with the numbers plugged in, but do not calculate the final numeric value.
+
+a.  Show how you would calculate the predicted probability for Email A using the model output.
+
+b.  Using the predicted probabilities, show how you would calculate the odds of being spam for Email A and for Email C.
+
+c.  Using only the model output, and not the predicted probabilities, determine the odds ratio comparing Email B to Email A and the odds ratio comparing Email C to Email A. Explain how you know.
+
+d.  Interpret the slope of `winner` in the context of the data, in terms of odds.
+
+e.  If the classification threshold is 0.5, which of these emails would be classified as spam? Which type of error, a false positive or a false negative, would become more common if you lowered the threshold to 0.25? Explain your reasoning.
+
+::: {.content-visible when-format="typst"}
+```{=typst}
+#v(5cm)
+```
+:::
+
+{{< pagebreak >}}
+
+# Bootstrapping
+
+## Question 41
+
+True or false. And, if false, explain your reasoning.
+
+> The bootstrap distribution of a sample proportion, $\hat{p}$, will be centered at approximately $\hat{p}$.
+
+::: {.content-visible when-format="typst"}
+```{=typst}
+#v(3cm)
+```
+:::
+
+## Question 42
+
+True or false. And, if false, explain your reasoning.
+
+> Increasing the number of bootstrap samples will decrease the width of the confidence interval.
+
+::: {.content-visible when-format="typst"}
+```{=typst}
+#v(3cm)
+```
+:::
+
+{{< pagebreak >}}
+
+# Movies
+
+In this part, we revisit the `movies` data from the Exam 2 review: a random sample of 500 movies released between 1980 and 2020 from the Internet Movie Database (IMDB).
+The variables we'll use are:
+
+-   `score`: IMDB user rating, out of 10
+
+-   `runtime`: Duration of the movie, in minutes
+
+-   `year`: Year of release
+
+-   `budget_mil`: Budget of the movie, in millions of US dollars
+
+```{r}
+#| label: movies-data-prep
+movies <- read_csv(here::here("exam-review", "data/movies.csv")) |>
+  mutate(
+    runtime = parse_number(runtime),
+    budget_mil = budget / 1000000
+  )
+```
+
+## Question 43
+
+Suppose, for this question only, that these 500 movies are the entire population of interest.
+Each of the 200 students in a class takes their own random sample of movies from this population, fits a model predicting `score` from `runtime`, and records the slope.
+They do this twice: once with samples of 25 movies and once with samples of 100 movies.
+The histograms below show the slopes the class recorded, and the dashed lines mark the population slope.
+
+```{r}
+#| label: movies-sampling-variability
+#| fig-asp: 0.4
+#| fig-width: 7
+set.seed(1234)
+
+sample_slope <- function(n) {
+  movies_sample <- slice_sample(movies, n = n)
+  coef(lm(score ~ runtime, data = movies_sample))[["runtime"]]
+}
+
+population_slope <- coef(lm(score ~ runtime, data = movies))[["runtime"]]
+
+tibble(
+  panel = rep(c("Plot A", "Plot B"), each = 200),
+  n = rep(c(100, 25), each = 200)
+) |>
+  mutate(slope = map_dbl(n, sample_slope)) |>
+  ggplot(aes(x = slope)) +
+  geom_histogram(binwidth = 0.004, fill = "gray60", color = "white") +
+  geom_vline(xintercept = population_slope, linetype = "dashed") +
+  facet_wrap(~panel) +
+  labs(x = "Slope of runtime", y = "Number of students")
+```
+
+a.  All students sampled from the same population. Why didn't they all get the same slope?
+
+b.  Which plot shows the slopes from the samples of 25 movies, and which shows the slopes from the samples of 100 movies? Explain your reasoning.
+
+c.  In practice, we have only one sample and can't go back to the population for more. Explain how bootstrapping lets us estimate how much the slope varies from sample to sample anyway.
+
+::: {.content-visible when-format="typst"}
+```{=typst}
+#v(5cm)
+```
+:::
+
+## Question 44
+
+We now go back to treating the 500 movies as a random sample.
+We fit a model predicting `score` from `runtime` and `year`, and use bootstrapping to construct confidence intervals for the slopes.
+
+```{r}
+#| label: movies-observed-fit
+#| echo: true
+movies_fit <- movies |>
+  specify(score ~ runtime + year) |>
+  fit()
+
+movies_fit
+```
+
+```{r}
+#| label: movies-bootstrap
+#| echo: true
+set.seed(1234)
+
+movies_boot <- movies |>
+  specify(score ~ runtime + year) |>
+  generate(reps = 1000, type = "bootstrap") |>
+  fit()
+
+get_confidence_interval(
+  movies_boot,
+  point_estimate = movies_fit,
+  level = 0.95,
+  type = "percentile"
+)
+```
+
+::: {.content-visible when-format="typst"}
+{{< pagebreak >}}
+:::
+
+a.  Describe, step by step, how one of the 1,000 bootstrap slopes for `runtime` is obtained. Include how many movies are sampled and how they are sampled.
+
+b.  Interpret the 95% confidence interval for the slope of `runtime` in the context of the data.
+
+c.  Based on the confidence intervals only, do these data provide convincing evidence, at the 5% discernibility level, that `runtime` is a discernible predictor of `score`, after accounting for `year`? What about `year`, after accounting for `runtime`? Explain your reasoning.
+
+d.  Your friend wants a more precise interval and suggests using a 90% confidence level instead. Would the new intervals be wider or narrower? What is the trade-off?
+
+::: {.content-visible when-format="typst"}
+```{=typst}
+#v(5cm)
+```
+:::
+
+## Question 45
+
+Do movies with bigger budgets get higher scores?
+A team tests whether there is a relationship between `budget_mil` and `score`, using the movies with a known budget and a discernibility level of 0.05.
+
+```{r}
+#| label: movies-budget-test
+set.seed(1234)
+
+movies_budget <- movies |>
+  filter(!is.na(budget_mil))
+
+budget_fit <- movies_budget |>
+  specify(score ~ budget_mil) |>
+  fit()
+
+budget_null <- movies_budget |>
+  specify(score ~ budget_mil) |>
+  hypothesize(null = "independence") |>
+  generate(reps = 1000, type = "permute") |>
+  fit()
+
+budget_p_value <- get_p_value(
+  budget_null,
+  obs_stat = budget_fit,
+  direction = "two-sided"
+) |>
+  filter(term == "budget_mil") |>
+  pull(p_value)
+```
+
+The p-value of the test is `{r} budget_p_value`.
+Three team members each make a statement about the test, and each statement has a flaw.
+For each one, explain what is wrong and rewrite it so that it's correct.
+
+a.  "We failed to reject the null hypothesis, so we've shown that there is no relationship between the budgets and scores of movies."
+
+b.  "The probability that the null hypothesis is true is `{r} budget_p_value`."
+
+c.  "If the p-value had been smaller than 0.05, we could have concluded that spending more money on a movie causes its score to go up."
+
+::: {.content-visible when-format="typst"}
+```{=typst}
+#v(5cm)
+```
+:::
+
+{{< pagebreak >}}
+
+# Blizzard salaries
+
+In this part, we revisit the `blizzard_salary` data from the earlier exam reviews, which come from a spreadsheet employees of Blizzard Entertainment circulated in 2020 to anonymously share their salaries and recent raises.
+The variables we'll use are:
+
+-   `percent_incr`: Raise given in July 2020, as percent increase
+
+-   `salary_type`: Type of salary, with levels `Hourly` and `Salaried`
+
+```{r}
+#| label: blizzard-data-prep
+blizzard_salary <- openintro::blizzard_salary |>
+  filter(salary_type != "week", !is.na(current_salary), !is.na(percent_incr)) |>
+  mutate(salary_type = if_else(salary_type == "hour", "Hourly", "Salaried")) |>
+  select(percent_incr, salary_type)
+```
+
+## Question 46
+
+Is there a relationship between the type of salary an employee has and the raise they get?
+You fit a model predicting `percent_incr` from `salary_type`.
+
+```{r}
+#| label: blizzard-observed-fit
+#| echo: true
+blizzard_fit <- blizzard_salary |>
+  specify(percent_incr ~ salary_type) |>
+  fit()
+
+blizzard_fit
+```
+
+a.  Interpret the intercept and the slope in the context of the data.
+
+b.  State the null and alternative hypotheses for answering this question, in words and in symbols.
+
+c.  The code below simulates the null distribution. What goes in each of the blanks?
+
+    ```{r}
+    #| label: blizzard-null-blanks
+    #| eval: false
+    #| echo: true
+    blizzard_null <- blizzard_salary |>
+      specify(percent_incr ~ salary_type) |>
+      _[BLANK 1]_(null = "_[BLANK 2]_") |>
+      generate(reps = 1000, type = "_[BLANK 3]_") |>
+      fit()
+    ```
+
+d.  What is shuffled when each simulated dataset is generated, and what stays in place? Why does this create a world where the null hypothesis is true?
+
+::: {.content-visible when-format="typst"}
+```{=typst}
+#v(5cm)
+```
+:::
+
+::: {.content-visible when-format="typst"}
+{{< pagebreak >}}
+:::
+
+The null distribution of the slope is shown below, along with the p-value.
+
+```{r}
+#| label: blizzard-null-dist
+#| fig-asp: 0.4
+#| fig-width: 6
+set.seed(1234)
+
+blizzard_null <- blizzard_salary |>
+  specify(percent_incr ~ salary_type) |>
+  hypothesize(null = "independence") |>
+  generate(reps = 1000, type = "permute") |>
+  fit()
+
+blizzard_null |>
+  filter(term == "salary_typeSalaried") |>
+  ggplot(aes(x = estimate)) +
+  geom_histogram(binwidth = 0.2, fill = "gray60", color = "white") +
+  labs(x = "Slope of salary_typeSalaried", y = "Count")
+```
+
+```{r}
+#| label: blizzard-p-value
+#| echo: true
+get_p_value(
+  blizzard_null,
+  obs_stat = blizzard_fit,
+  direction = "two-sided"
+) |>
+  filter(term == "salary_typeSalaried")
+```
+
+e.  Around what value is the null distribution centered, and why? Mark the observed slope on the plot. Is it near the center of the distribution or in one of its tails?
+
+f.  Interpret the p-value in the context of the data.
+
+g.  What is the conclusion of the test at the 5% discernibility level? State it in the context of the data.
+
+h.  Based on your conclusion in part (g), would you expect a 95% confidence interval for the slope to include 0? Explain your reasoning.
+
+i.  Employees chose whether to add their information to the spreadsheet. How does this affect who you can generalize your conclusion to?
+
+::: {.content-visible when-format="typst"}
+```{=typst}
+#v(6cm)
+```
+:::
