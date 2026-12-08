@@ -7395,6 +7395,13 @@
     ]
   },
   {
+    "objectID": "exam-review/wooclap-questions-A.html",
+    "href": "exam-review/wooclap-questions-A.html",
+    "title": "Wooclap questions from lectures",
+    "section": "",
+    "text": "The 94 rows were removed from the plot and not included in the box plot. The warning says they contain “non-finite” values, which most often means they’re missing (NA) for the variable being plotted, so ggplot2 has nothing to draw for them.\n(c) The data are being visualized with a scatterplot (geom_point()) and a smooth line (geom_smooth()). mtcars is the data frame, not a variable, the function in the blank is aes(), and no variable is mapped to color.\n(c) Must refer to variable in a data frame with $: gss$happiness. happiness is a column in gss, not an object in the environment, so R can’t find it on its own.\n(c) It passes the output from the previous command into the first argument of the function in the next command.\n(c) 3 columns, can’t tell how many rows. select() keeps 3 columns, but how many rows filter() keeps depends on how many observations have x1 == \"a\", which we don’t know.\nAnswers will vary. Some good first steps: read the documentation (codebook) to learn what each row and column represents, check the number of rows and columns (e.g., with glimpse() or dim()), check the type of each variable, look for missing values, calculate summary statistics, and visualize the distributions of individual variables and the relationships between them.\n(b) Binwidth = 5. A binwidth of 1 is too narrow and gives a noisy histogram, while binwidths of 10 and 25 are too wide and hide the shape of the distribution.\n(b) group_by(gerry_24). Grouping before summarize() calculates the summary statistics for each level of gerry_24.\n(b) and (d). count(state) counts the number of rows for each state, in a column called n. Then you can sort the counts with arrange(desc(n)) or with the sort = TRUE argument of count(). sort() is for vectors, not data frames.\n(a) Plot A. color = gerry_22 is mapped only in geom_boxplot(), so the box plots are colored and the points from geom_beeswarm() are not. In Plot D, the color mapping is in ggplot(), so it applies to both the box plots and the points.\n&lt;=: (iii) is less than or equal to?; &gt;=: (iv) is greater than or equal to?; ==: (ii) is exactly equal to?; !=: (i) is not equal to?\nis x AND y?: (ii) x & y; is x OR y?: (iii) x | y; is x NA?: (iv) is.na(x); is x not NA?: (i) !is.na(x)\n(c), (a), (b). First create the swing_state variable, then group by it, then summarize to find the mean sales tax for each type of state.\nBLANK 1: mutate, BLANK 2: if_else, BLANK 3: %in%.\n(c) group_by(swing_state). filter() would keep only the swing states, so there would be nothing to compare them to, and list_of_swing_states is a vector, not a column in sales_taxes.\ncase_when. Unlike if_else(), case_when() can handle more than two conditions.\n(a) character. All elements of a vector have the same type, so the doubles are coerced to characters: \"a\", \"b\", \"c\", \"1\", \"2\", \"3\".\n(b) \"double\". 1.2 is a double and 3L is an integer, and the integer is coerced to a double.\n(c) Change the CSS selector. The page and the functions stay the same; only the elements you’re selecting change.\n(a), (c), (d), (b). Read the page into R with read_html(), use the SelectorGadget to identify the elements you want, parse the elements with other rvest functions (e.g., html_elements() and html_text()), and put the results together in a tibble.\n(d) 0.50. There is a moderate, positive relationship between the two variables: y tends to increase as x increases, but with a lot of scatter around the trend.\n(b) For each percentage-point county food-insecurity prevalence is higher, mental-distress prevalence is expected to be higher, on average, by 0.184 percentage points. These are observational data, so we can’t make a causal claim as in (a). Option (c) switches the outcome and the predictor, and (d) is about individuals and days, but the data are prevalences for counties.\n(a) For a county with 0% food-insecurity prevalence, the model predicts 15.2% mental-distress prevalence.\n(a) overpredicted mental-distress prevalence. Residual = observed - predicted, so a negative residual means that the predicted value was higher than the observed value. Mental-distress prevalence is the outcome, so it’s the variable the model predicts.\n(b) fct_relevel. It moves \"Tier 3\" to be the first level of the factor, which makes it the baseline.\n(b) Tier 2. The output has coefficients for Tier 1 and Tier 3 but not for Tier 2, so Tier 2 is the baseline.\n(b) The slope indicates the average change in the outcome for a one-unit increase in the predictor. The line doesn’t need to pass through the origin, the intercept is the predicted value of the outcome when the predictor is 0, and the least squares line minimizes the sum of the squared residuals.\n(a) Parallel lines with different intercepts. All three lines have the same slope, 0.379, and different intercepts.\n(c) Short sleep. Removing it results in the highest adjusted \\(R^2\\) (0.6810), which is also higher than the adjusted \\(R^2\\) of the full model (0.6780).\n(c) None; keep both predictors and stop. Removing either predictor decreases adjusted \\(R^2\\), so the selected model is mental_distress ~ development_tier + loneliness.\n(c) Odds of success.\n(c) It sets the random number generator to a specific state so results are reproducible.\n(b) The training data chicago_taxi_train. The testing data are set aside for evaluating the final model, so we shouldn’t look at them while exploring the data and building models.\n(c) Where all positives are classified as negative, and all negatives are classified as positive. At this point, sensitivity (true positive rate) is 0 and 1 - specificity (false positive rate) is 1, i.e., every prediction is wrong.\nThe interval goes from about -0.09 to 0.53 hours, so 0 is a plausible value for the slope of the population model. That means these data don’t provide convincing evidence of a linear relationship between screen time and sleep: the true slope could be negative, zero, or positive.\n(b) They’re for a population parameter. We know the value of the sample statistic; the interval gives a range of plausible values for the population parameter we’re estimating.\n(a) Wider. To be more confident that you capture the parameter, you need to give a wider range of plausible values.\n(b) \\(H_0: \\beta_1 = 0\\), \\(H_A: \\beta_1 \\ne 0\\). Hypotheses are about population parameters (\\(\\beta_1\\)), not sample statistics (\\(b_1\\)), and the null hypothesis is the “nothing is going on” hypothesis that area is not a useful predictor of price.\n(a) observing a sample slope of 159 or more extreme, if \\(\\beta_1 = 0\\). The p-value is calculated assuming the null hypothesis is true; it’s not the probability that the null or the alternative hypothesis is true.\n(a) Around 0. Shuffling prices across houses breaks any relationship between area and price, so the simulated slopes are centered at the null value, 0.\n(a) Essentially nothing will be shaded, because 159 is far out in the tails of the null distribution.\n(b) None of the 1000 shuffled slopes were as or more extreme than 159, so the p-value is very small (less than 1/1000). It’s not impossible to observe such a slope if \\(\\beta_1 = 0\\), just very unlikely, and a hypothesis test never proves a hypothesis.\n(a) Reject \\(H_0\\): the data provide convincing evidence of a linear relationship between area and price for houses in Duke Forest. The test doesn’t show that \\(\\beta_1\\) is equal to the observed slope, these are observational data so we can’t make a causal claim, and a small p-value means we reject the null hypothesis, not fail to reject it.\n(b) These data don’t provide convincing evidence of a relationship between screen time and sleep. Failing to reject the null hypothesis doesn’t prove that it’s true, and with observational data we can’t make claims about the effect of screen time.\n(a) and (e). The null hypothesis is that sex and promotion decision are independent, i.e., males and females are equally likely to be promoted (\\(p_{Male} = p_{Female}\\)).\n(d) Males and females are not equally likely to be promoted (\\(p_{Male} \\ne p_{Female}\\)). The alternative hypothesis is that sex and promotion decision are dependent.\n(c) 6-sided: \\(\\frac{1}{2}\\), 12-sided: \\(\\frac{3}{4}\\). Rolling 4, 5, or 6 on a 6-sided die is 3 of 6 outcomes, and rolling 4 through 12 on a 12-sided die is 9 of 12 outcomes.\n(b) P(A good, B bad) = 0.50; P(A bad, B good) = 0.50. With no information about which die is which, both possibilities are equally likely."
+  },
+  {
     "objectID": "exam-review/final-exam-review-A.html",
     "href": "exam-review/final-exam-review-A.html",
     "title": "Final exam review",
@@ -8877,7 +8884,7 @@
     "href": "exam-review.html",
     "title": "Exam reviews",
     "section": "",
-    "text": "Title\n\n\n\nSubtitle\n\n\n\n\n\n\n\n\nExam 1 review\n\n\nQuestions\n\n\n\n\n\n\nExam 1 review\n\n\nSuggested answers\n\n\n\n\n\n\nExam 2 review\n\n\nQuestions\n\n\n\n\n\n\nExam 2 review\n\n\nSuggested answers\n\n\n\n\n\n\nFinal exam review\n\n\nQuestions\n\n\n\n\n\n\nFinal exam review\n\n\nSuggested answers\n\n\n\n\n\n\nNo matching items",
+    "text": "Title\n\n\n\nSubtitle\n\n\n\n\n\n\n\n\nExam 1 review\n\n\nQuestions\n\n\n\n\n\n\nExam 1 review\n\n\nSuggested answers\n\n\n\n\n\n\nExam 2 review\n\n\nQuestions\n\n\n\n\n\n\nExam 2 review\n\n\nSuggested answers\n\n\n\n\n\n\nFinal exam review\n\n\nQuestions\n\n\n\n\n\n\nFinal exam review\n\n\nSuggested answers\n\n\n\n\n\n\nWooclap questions from lectures\n\n\nQuestions\n\n\n\n\n\n\nWooclap questions from lectures\n\n\nSuggested answers\n\n\n\n\n\n\nNo matching items",
     "crumbs": [
       "Exam reviews"
     ]
@@ -9455,6 +9462,349 @@
     "title": "Final exam review",
     "section": "Footnotes",
     "text": "Footnotes\n\nNote that this data is included for demonstration only, and should not be assumed to provide accurate estimates relating to the GSS. However, due to the high quality of the GSS, the unweighted data will approximate the weighted data in some analyses.↩︎"
+  },
+  {
+    "objectID": "exam-review/wooclap-questions.html",
+    "href": "exam-review/wooclap-questions.html",
+    "title": "Wooclap questions from lectures",
+    "section": "",
+    "text": "Note\n\n\n\nThese are the Wooclap questions from the lecture slides, in one place, with the polls about you and the course logistics left out. Questions asked in more than one lecture appear only once. Suggested answers can be found here, but resist the urge to peek before you go through them yourself."
+  },
+  {
+    "objectID": "exam-review/wooclap-questions.html#question-1",
+    "href": "exam-review/wooclap-questions.html#question-1",
+    "title": "Wooclap questions from lectures",
+    "section": "Question 1",
+    "text": "Question 1\nLink to slides · Link to course notes\nA plot was created, but R displayed the warning below. What happened to the 94 observations?\nWarning: Removed 94 rows containing non-finite values\noutside the scale range (`stat_boxplot()`)."
+  },
+  {
+    "objectID": "exam-review/wooclap-questions.html#question-2",
+    "href": "exam-review/wooclap-questions.html#question-2",
+    "title": "Wooclap questions from lectures",
+    "section": "Question 2",
+    "text": "Question 2\nLink to slides · Link to course notes\nWhich of the following is true about the code below?\n\nggplot(mtcars, _[blank]_(x = wt, y = mpg)) +\n  geom_point() +\n  geom_smooth()\n\n\n\nmtcars is the name of the variable being plotted on the x-axis\nThe function that goes in the blank is map()\n\nThe data are being visualized with a scatterplot and a smooth line\nSome points on the plot will be colored differently than others"
+  },
+  {
+    "objectID": "exam-review/wooclap-questions.html#question-3",
+    "href": "exam-review/wooclap-questions.html#question-3",
+    "title": "Wooclap questions from lectures",
+    "section": "Question 3",
+    "text": "Question 3\nLink to slides · Link to course notes\nThe gss data frame has a variable called happiness. Why did the error below occur?\n\nhappiness\n\nError:\n! object 'happiness' not found\n\n\n\nName of the variable is misspelled\nThere is no such variable in the gss data frame\nMust refer to variable in a data frame with $: gss$happiness\n\nMust refer to variable in a data frame with |&gt;: gss |&gt; happiness\n\nMust refer to variable in a data frame with $: happiness$gss"
+  },
+  {
+    "objectID": "exam-review/wooclap-questions.html#question-4",
+    "href": "exam-review/wooclap-questions.html#question-4",
+    "title": "Wooclap questions from lectures",
+    "section": "Question 4",
+    "text": "Question 4\nLink to slides · Link to course notes\nIn data transformation with the pipe operator |&gt;, what does the operator do?\n\nIt ends a pipeline and prints the result.\nIt joins two data frames together.\nIt passes the output from the previous command into the first argument of the function in the next command.\nIt is equivalent to the “or” operator."
+  },
+  {
+    "objectID": "exam-review/wooclap-questions.html#question-5",
+    "href": "exam-review/wooclap-questions.html#question-5",
+    "title": "Wooclap questions from lectures",
+    "section": "Question 5",
+    "text": "Question 5\nLink to slides · Link to course notes\nSuppose you have a dataset df with 100 rows and 5 columns: x1, x2, x3, x4, and x5. x1 is a categorical variable with levels a and b. You run the following code:\n\ndf |&gt;\n  filter(x1 == \"a\") |&gt;\n  select(x1, x2, x5)\n\nThe resulting data frame will have:\n\n3 columns, 50 rows\n3 columns, 100 rows\n3 columns, can’t tell how many rows\n5 columns, 100 rows\n5 columns, can’t tell how many rows"
+  },
+  {
+    "objectID": "exam-review/wooclap-questions.html#question-6",
+    "href": "exam-review/wooclap-questions.html#question-6",
+    "title": "Wooclap questions from lectures",
+    "section": "Question 6",
+    "text": "Question 6\nLink to slides · Link to course notes\nYou are given a new dataset to analyze. What are some of the first things you would do to get to know the data?"
+  },
+  {
+    "objectID": "exam-review/wooclap-questions.html#question-7",
+    "href": "exam-review/wooclap-questions.html#question-7",
+    "title": "Wooclap questions from lectures",
+    "section": "Question 7",
+    "text": "Question 7\nLink to slides · Link to course notes\nWhich of the following has the most appropriate binwidth for visualizing the distribution of trump_24, the percentage of the vote Trump received in the 2024 presidential election in each congressional district?"
+  },
+  {
+    "objectID": "exam-review/wooclap-questions.html#question-8",
+    "href": "exam-review/wooclap-questions.html#question-8",
+    "title": "Wooclap questions from lectures",
+    "section": "Question 8",
+    "text": "Question 8\nLink to slides · Link to course notes\nWhat goes in the [blank] in the code below to calculate these summary statistics for each level of gerry_24?\n\ngerrymander_24 |&gt;\n  # [blank]\n  summarize(\n    min = min(trump_24),\n    q25 = quantile(trump_24, 0.25),\n    median = median(trump_24),\n    q75 = quantile(trump_24, 0.75),\n    max = max(trump_24),\n  )\n\n\nfilter(gerry_24)\ngroup_by(gerry_24)\nmutate(gerry_24)\nselect(gerry_24)"
+  },
+  {
+    "objectID": "exam-review/wooclap-questions.html#question-9",
+    "href": "exam-review/wooclap-questions.html#question-9",
+    "title": "Wooclap questions from lectures",
+    "section": "Question 9",
+    "text": "Question 9\nLink to slides · Link to course notes\nHow would you write the following pipeline with count() instead? Select all that apply.\n\ngerrymander_24 |&gt;\n  group_by(state) |&gt;\n  summarize(n = n()) |&gt;\n  arrange(desc(n))\n\n\ngerrymander_24 |&gt; arrange(state) |&gt; count()\ngerrymander_24 |&gt; count(state) |&gt; arrange(desc(n))\ngerrymander_24 |&gt; count(state) |&gt; sort(n)\ngerrymander_24 |&gt; count(state, sort = TRUE)"
+  },
+  {
+    "objectID": "exam-review/wooclap-questions.html#question-10",
+    "href": "exam-review/wooclap-questions.html#question-10",
+    "title": "Wooclap questions from lectures",
+    "section": "Question 10",
+    "text": "Question 10\nLink to slides · Link to course notes\nWhich of the following plots does this code produce?\n\nggplot(gerrymander_24, aes(x = gerry_22, y = trump_24)) +\n  geom_boxplot(aes(color = gerry_22)) +\n  geom_beeswarm()"
+  },
+  {
+    "objectID": "exam-review/wooclap-questions.html#question-11",
+    "href": "exam-review/wooclap-questions.html#question-11",
+    "title": "Wooclap questions from lectures",
+    "section": "Question 11",
+    "text": "Question 11\nLink to slides · Link to course notes\nMatch the following logical operators to their definitions.\n\n\nOperator\nDefinition\n\n\n\n&lt;=\n(i) is not equal to?\n\n\n&gt;=\n(ii) is exactly equal to?\n\n\n==\n(iii) is less than or equal to?\n\n\n!=\n(iv) is greater than or equal to?"
+  },
+  {
+    "objectID": "exam-review/wooclap-questions.html#question-12",
+    "href": "exam-review/wooclap-questions.html#question-12",
+    "title": "Wooclap questions from lectures",
+    "section": "Question 12",
+    "text": "Question 12\nLink to slides · Link to course notes\nMatch the following definitions to their logical operators.\n\n\nDefinition\nOperator\n\n\n\nis x AND y?\n(i) !is.na(x)\n\n\n\nis x OR y?\n(ii) x & y\n\n\n\nis x NA?\n(iii) x | y\n\n\n\nis x not NA?\n(iv) is.na(x)"
+  },
+  {
+    "objectID": "exam-review/wooclap-questions.html#question-13",
+    "href": "exam-review/wooclap-questions.html#question-13",
+    "title": "Wooclap questions from lectures",
+    "section": "Question 13",
+    "text": "Question 13\nLink to slides · Link to course notes\nPut the following steps in order to compare the average state sales tax rates of swing states (Arizona, Georgia, Michigan, Nevada, North Carolina, Pennsylvania, and Wisconsin) vs. non-swing states:\n\nGroup by swing_state\n\nSummarize to find the mean sales tax in each type of state\nCreate a new variable called swing_state with levels \"Swing\" and \"Non-swing\""
+  },
+  {
+    "objectID": "exam-review/wooclap-questions.html#question-14",
+    "href": "exam-review/wooclap-questions.html#question-14",
+    "title": "Wooclap questions from lectures",
+    "section": "Question 14",
+    "text": "Question 14\nLink to slides · Link to course notes\nFirst, create a vector called list_of_swing_states that contains the names of the swing states.\n\nlist_of_swing_states &lt;- c(\n  \"Arizona\",\n  \"Georgia\",\n  \"Michigan\",\n  \"Nevada\",\n  \"North Carolina\",\n  \"Pennsylvania\",\n  \"Wisconsin\"\n)\n\nThen, fill in the blanks to create a new variable called swing_state in the sales_taxes data frame with levels \"Swing\" and \"Non-swing\":\n\nsales_taxes &lt;- sales_taxes |&gt;\n  __BLANK_1__(\n    swing_state = __BLANK_2__(\n      state __BLANK_3__ list_of_swing_states, \"Swing\", \"Non-swing\"\n    )\n  )"
+  },
+  {
+    "objectID": "exam-review/wooclap-questions.html#question-15",
+    "href": "exam-review/wooclap-questions.html#question-15",
+    "title": "Wooclap questions from lectures",
+    "section": "Question 15",
+    "text": "Question 15\nLink to slides · Link to course notes\nFill in the blank to compare the average state sales tax rates of swing states vs. non-swing states.\n\nsales_taxes |&gt;\n  __BLANK__ |&gt;\n  summarize(mean_state_tax = mean(state_tax_rate))\n\n\narrange(swing_state)\nfilter(swing_state == \"Swing\")\ngroup_by(swing_state)\ngroup_by(list_of_swing_states)"
+  },
+  {
+    "objectID": "exam-review/wooclap-questions.html#question-16",
+    "href": "exam-review/wooclap-questions.html#question-16",
+    "title": "Wooclap questions from lectures",
+    "section": "Question 16",
+    "text": "Question 16\nLink to slides · Link to course notes\nFirst, create two vectors called pacific_coast and atlantic_coast that contain the respective states.\n\npacific_coast &lt;- c(\"Alaska\", \"Washington\", \"Oregon\", \"California\", \"Hawaii\")\natlantic_coast &lt;- c(\n  \"Connecticut\",\n  \"Delaware\",\n  \"Georgia\",\n  \"Florida\",\n  \"Maine\",\n  \"Maryland\",\n  \"Massachusetts\",\n  \"New Hampshire\",\n  \"New Jersey\",\n  \"New York\",\n  \"North Carolina\",\n  \"Rhode Island\",\n  \"South Carolina\",\n  \"Virginia\"\n)\n\nThen, fill in the blank to create a new variable called coast:\n\nsales_taxes &lt;- sales_taxes |&gt;\n  mutate(\n    coast = __BLANK__(\n      state %in% atlantic_coast ~ \"Atlantic\",\n      state %in% pacific_coast ~ \"Pacific\",\n      .default = \"Neither\"\n    )\n  )"
+  },
+  {
+    "objectID": "exam-review/wooclap-questions.html#question-17",
+    "href": "exam-review/wooclap-questions.html#question-17",
+    "title": "Wooclap questions from lectures",
+    "section": "Question 17",
+    "text": "Question 17\nLink to slides · Link to course notes\nWe have a vector, x, of type character: x &lt;- c(\"a\", \"b\", \"c\"). And another vector, y, of type double: y &lt;- c(1, 2, 3).\nWhat happens if we combine them into a new vector, z &lt;- c(x, y)? What type will z be?\n\ncharacter\ndouble\ninteger\nlogical"
+  },
+  {
+    "objectID": "exam-review/wooclap-questions.html#question-18",
+    "href": "exam-review/wooclap-questions.html#question-18",
+    "title": "Wooclap questions from lectures",
+    "section": "Question 18",
+    "text": "Question 18\nLink to slides · Link to course notes\nWhat is the output of typeof(c(1.2, 3L))?\n\n\"character\"\n\"double\"\n\"integer\"\n\"logical\""
+  },
+  {
+    "objectID": "exam-review/wooclap-questions.html#question-19",
+    "href": "exam-review/wooclap-questions.html#question-19",
+    "title": "Wooclap questions from lectures",
+    "section": "Question 19",
+    "text": "Question 19\nLink to slides · Link to course notes\nThe following code extracts titles of opinion articles from The Chronicle website:\n\npage &lt;- read_html(\n  \"https://www2.stat.duke.edu/~cr173/data/dukechronicle-opinion/www.dukechronicle.com/section/opinionabc4.html\"\n)\n\ntitles &lt;- page |&gt;\n  html_elements(\"#__snw-main-content .text-xl\") |&gt;\n  html_text()\n\nWhich of the following needs to change to extract column titles instead?\n\nChange the URL in read_html()\n\nChange the function html_elements() to html_element()\n\nChange the CSS selector #__snw-main-content .text-xl to .space-y-4 .text-brand\n\nChange the function html_text() to html_attr()"
+  },
+  {
+    "objectID": "exam-review/wooclap-questions.html#question-20",
+    "href": "exam-review/wooclap-questions.html#question-20",
+    "title": "Wooclap questions from lectures",
+    "section": "Question 20",
+    "text": "Question 20\nLink to slides · Link to course notes\nPut the following tasks in order to scrape data from a website:\n\nUse read_html() to read the page’s source code into R\nPut the components together in a data frame (a tibble) and analyze it like you analyze any other data\nUse the SelectorGadget to identify tags for elements you want to grab\nUse other functions from the rvest package to parse the elements you’re interested in"
+  },
+  {
+    "objectID": "exam-review/wooclap-questions.html#question-21",
+    "href": "exam-review/wooclap-questions.html#question-21",
+    "title": "Wooclap questions from lectures",
+    "section": "Question 21",
+    "text": "Question 21\nLink to slides · Link to course notes\nWhich of the following is the best guess for the correlation between the two variables below?\n\n\n\n\n\n\n\n\n\n-0.95\n-0.25\n0.00\n0.50\n0.80"
+  },
+  {
+    "objectID": "exam-review/wooclap-questions.html#question-22",
+    "href": "exam-review/wooclap-questions.html#question-22",
+    "title": "Wooclap questions from lectures",
+    "section": "Question 22",
+    "text": "Question 22\nLink to slides · Link to course notes\nWe fit a model predicting mental-distress prevalence from food-insecurity prevalence for counties in North Carolina. The slope of the fitted model is 0.184. Which of the following is the best interpretation?\n\nIncreasing food insecurity by one percentage point causes mental-distress prevalence to increase by 0.184 percentage points.\nFor each percentage-point county food-insecurity prevalence is higher, mental-distress prevalence is expected to be higher, on average, by 0.184 percentage points.\nFor each one percentage-point increase in mental-distress prevalence, predicted food-insecurity prevalence is 0.184 percentage points higher.\nEvery adult experiencing food insecurity has 0.184 additional mentally unhealthy days."
+  },
+  {
+    "objectID": "exam-review/wooclap-questions.html#question-23",
+    "href": "exam-review/wooclap-questions.html#question-23",
+    "title": "Wooclap questions from lectures",
+    "section": "Question 23",
+    "text": "Question 23\nLink to slides · Link to course notes\nThe intercept of the fitted model from the previous question is 15.2. Which is the best interpretation?\n\nFor a county with 0% food-insecurity prevalence, the model predicts 15.2% mental-distress prevalence.\nFor a county with 0% mental-distress prevalence, the model predicts 15.2% food-insecurity prevalence.\nA one percentage-point increase in food-insecurity prevalence predicts a 15.2 percentage-point increase in mental distress.\nThe average North Carolina county has 15.2% mental-distress prevalence."
+  },
+  {
+    "objectID": "exam-review/wooclap-questions.html#question-24",
+    "href": "exam-review/wooclap-questions.html#question-24",
+    "title": "Wooclap questions from lectures",
+    "section": "Question 24",
+    "text": "Question 24\nLink to slides · Link to course notes\nUsing the model from the previous questions, Durham County had a residual of -2.60 percentage points. Which of the following best fills the blank below?\n\nThe model _______ by 2.60 percentage points.\n\n\noverpredicted mental-distress prevalence\nunderpredicted mental-distress prevalence\noverpredicted food-insecurity prevalence\nunderpredicted food-insecurity prevalence"
+  },
+  {
+    "objectID": "exam-review/wooclap-questions.html#question-25",
+    "href": "exam-review/wooclap-questions.html#question-25",
+    "title": "Wooclap questions from lectures",
+    "section": "Question 25",
+    "text": "Question 25\nLink to slides · Link to course notes\nWhat function goes in the blank to make Tier 3 the baseline level in the development_tier variable?\n\nnc_places |&gt;\n  mutate(\n    development_tier = ___(development_tier, \"Tier 3\")\n  )\n\n\nlevel_reorder\nfct_relevel\nfct_reorder\nstr_relevel"
+  },
+  {
+    "objectID": "exam-review/wooclap-questions.html#question-26",
+    "href": "exam-review/wooclap-questions.html#question-26",
+    "title": "Wooclap questions from lectures",
+    "section": "Question 26",
+    "text": "Question 26\nLink to slides · Link to course notes\nWhat is the baseline level of development_tier in the following model?\n\nlinear_reg() |&gt;\n  fit(\n    mental_distress ~ development_tier,\n    data = nc_places_tier_2\n  ) |&gt;\n  tidy()\n\n# A tibble: 3 × 5\n  term                   estimate std.error statistic   p.value\n  &lt;chr&gt;                     &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;\n1 (Intercept)               18.4      0.136    136.   1.75e-112\n2 development_tierTier 1     1.00     0.192      5.22 1.04e-  6\n3 development_tierTier 3    -1.57     0.235     -6.70 1.40e-  9\n\n\n\nTier 1\nTier 2\nTier 3\nCannot tell from the output"
+  },
+  {
+    "objectID": "exam-review/wooclap-questions.html#question-27",
+    "href": "exam-review/wooclap-questions.html#question-27",
+    "title": "Wooclap questions from lectures",
+    "section": "Question 27",
+    "text": "Question 27\nLink to slides · Link to course notes\nWhich of the following is true about linear regression models?\n\nThe regression line always passes through the origin (x = 0, y = 0).\nThe slope indicates the average change in the outcome for a one-unit increase in the predictor.\nThe intercept indicates the average value of the predictor when the outcome is 0.\nThe least squares regression line minimizes the sum of the vertical distances between the observed and predicted values of the outcome."
+  },
+  {
+    "objectID": "exam-review/wooclap-questions.html#question-28",
+    "href": "exam-review/wooclap-questions.html#question-28",
+    "title": "Wooclap questions from lectures",
+    "section": "Question 28",
+    "text": "Question 28\nLink to slides · Link to course notes\nWhat do the following look like on a scatterplot?\n\n\nTier 1: \\(\\widehat{\\text{mental distress %}} = 6.04 + 0.379 \\times \\text{loneliness %}\\)\n\n\nTier 2: \\(\\widehat{\\text{mental distress %}} = 5.66 + 0.379 \\times \\text{loneliness %}\\)\n\n\nTier 3: \\(\\widehat{\\text{mental distress %}} = 4.63 + 0.379 \\times \\text{loneliness %}\\)\n\n\n\nParallel lines with different intercepts\nParallel lines with the same intercept\nLines with different slopes and different intercepts\nLines with different slopes and the same intercept"
+  },
+  {
+    "objectID": "exam-review/wooclap-questions.html#question-29",
+    "href": "exam-review/wooclap-questions.html#question-29",
+    "title": "Wooclap questions from lectures",
+    "section": "Question 29",
+    "text": "Question 29\nLink to slides · Link to course notes\nWe want to predict mental_distress using backward elimination with adjusted \\(R^2\\) as the decision criterion. The candidate predictors are development_tier, loneliness, and short_sleep. Which variable should we drop in Step 1 of backward elimination?\n\n\n\n\nPredictor removed\nAdjusted R²\n\n\n\nNone (full model)\n0.6780\n\n\nDevelopment tier\n0.5868\n\n\nLoneliness\n0.6121\n\n\nShort sleep\n0.6810\n\n\n\n\n\n\nDevelopment tier\nLoneliness\nShort sleep\nNone; keep all three predictors"
+  },
+  {
+    "objectID": "exam-review/wooclap-questions.html#question-30",
+    "href": "exam-review/wooclap-questions.html#question-30",
+    "title": "Wooclap questions from lectures",
+    "section": "Question 30",
+    "text": "Question 30\nLink to slides · Link to course notes\nWhich variable should we drop in Step 2 of backward elimination, starting from the model mental_distress ~ development_tier + loneliness?\n\n\n\n\nPredictor removed\nAdjusted R²\n\n\n\nNone (current model)\n0.6810\n\n\nDevelopment tier\n0.5881\n\n\nLoneliness\n0.5452\n\n\n\n\n\n\nDevelopment tier\nLoneliness\nNone; keep both predictors and stop"
+  },
+  {
+    "objectID": "exam-review/wooclap-questions.html#question-31",
+    "href": "exam-review/wooclap-questions.html#question-31",
+    "title": "Wooclap questions from lectures",
+    "section": "Question 31",
+    "text": "Question 31\nLink to slides · Link to course notes\nIf \\(p\\) is the probability of success, what is the following called?\n\\[\n\\frac{p}{1-p}\n\\]\n\nProbability of failure\nOdds of failure\nOdds of success\nLog-odds of success"
+  },
+  {
+    "objectID": "exam-review/wooclap-questions.html#question-32",
+    "href": "exam-review/wooclap-questions.html#question-32",
+    "title": "Wooclap questions from lectures",
+    "section": "Question 32",
+    "text": "Question 32\nLink to slides · Link to course notes\nWhat does set.seed() do?\n\nIt generates a random number each time it is called.\nIt seeds the data randomly.\nIt sets the random number generator to a specific state so results are reproducible.\nIt avoids skewness in results."
+  },
+  {
+    "objectID": "exam-review/wooclap-questions.html#question-33",
+    "href": "exam-review/wooclap-questions.html#question-33",
+    "title": "Wooclap questions from lectures",
+    "section": "Question 33",
+    "text": "Question 33\nLink to slides · Link to course notes\nWe split the chicago_taxi data into training (chicago_taxi_train) and testing (chicago_taxi_test) sets. Which dataset should we use for exploratory data analysis?\n\nThe entire data chicago_taxi\n\nThe training data chicago_taxi_train\n\nThe testing data chicago_taxi_test"
+  },
+  {
+    "objectID": "exam-review/wooclap-questions.html#question-34",
+    "href": "exam-review/wooclap-questions.html#question-34",
+    "title": "Wooclap questions from lectures",
+    "section": "Question 34",
+    "text": "Question 34\nLink to slides · Link to course notes\nWhich of the following best describes the area annotated on the ROC curve?\n\n\n\n\n\nWhere all positives are classified as positive, and all negatives are classified as negative\nWhere true positive rate = false positive rate\nWhere all positives are classified as negative, and all negatives are classified as positive"
+  },
+  {
+    "objectID": "exam-review/wooclap-questions.html#question-35",
+    "href": "exam-review/wooclap-questions.html#question-35",
+    "title": "Wooclap questions from lectures",
+    "section": "Question 35",
+    "text": "Question 35\nLink to slides · Link to course notes\nStudents in the class reported their average daily screen time (screen, in hours) and their average nightly sleep (sleep, in hours) over the past week. Below is a 95% bootstrap confidence interval for the slope of the model predicting sleep from screen time.\n\nset.seed(1116)\n\nobs_fit &lt;- screen_sleep |&gt;\n  specify(sleep ~ screen) |&gt;\n  fit()\n\nboot_fits &lt;- screen_sleep |&gt;\n  specify(sleep ~ screen) |&gt;\n  generate(reps = 1000, type = \"bootstrap\") |&gt;\n  fit()\n\nboot_fits |&gt;\n  get_confidence_interval(\n    point_estimate = obs_fit,\n    level = 0.95,\n    type = \"percentile\"\n  ) |&gt;\n  filter(term == \"screen\")\n\n# A tibble: 1 × 3\n  term   lower_ci upper_ci\n  &lt;chr&gt;     &lt;dbl&gt;    &lt;dbl&gt;\n1 screen  -0.0922    0.532\n\n\nThe interval includes 0. What does that tell us?"
+  },
+  {
+    "objectID": "exam-review/wooclap-questions.html#question-36",
+    "href": "exam-review/wooclap-questions.html#question-36",
+    "title": "Wooclap questions from lectures",
+    "section": "Question 36",
+    "text": "Question 36\nLink to slides · Link to course notes\nWhich of the following is true about confidence intervals?\n\nThey’re for a sample statistic.\nThey’re for a population parameter.\nThey can be for either a sample statistic or a population parameter.\nThey’re neither for a sample statistic nor a population parameter."
+  },
+  {
+    "objectID": "exam-review/wooclap-questions.html#question-37",
+    "href": "exam-review/wooclap-questions.html#question-37",
+    "title": "Wooclap questions from lectures",
+    "section": "Question 37",
+    "text": "Question 37\nLink to slides · Link to course notes\nIf you want to be very certain (i.e., more confident) that you capture the population parameter, should you use a wider or a narrower interval?\n\nWider\nNarrower\nDepends on the situation"
+  },
+  {
+    "objectID": "exam-review/wooclap-questions.html#question-38",
+    "href": "exam-review/wooclap-questions.html#question-38",
+    "title": "Wooclap questions from lectures",
+    "section": "Question 38",
+    "text": "Question 38\nLink to slides · Link to course notes\nFor houses in Duke Forest, the slope of the model predicting price from area is 159. Which pair of hypotheses is correct for testing whether area is a useful predictor of price for houses in Duke Forest?\n\n\n\\(H_0: b_1 = 0\\), \\(H_A: b_1 \\ne 0\\)\n\n\n\\(H_0: \\beta_1 = 0\\), \\(H_A: \\beta_1 \\ne 0\\)\n\n\n\\(H_0: \\beta_1 = 159\\), \\(H_A: \\beta_1 \\ne 159\\)\n\n\n\\(H_0: \\beta_1 \\ne 0\\), \\(H_A: \\beta_1 = 0\\)"
+  },
+  {
+    "objectID": "exam-review/wooclap-questions.html#question-39",
+    "href": "exam-review/wooclap-questions.html#question-39",
+    "title": "Wooclap questions from lectures",
+    "section": "Question 39",
+    "text": "Question 39\nLink to slides · Link to course notes\nThe p-value for the test in the previous question is the probability of…\n\nobserving a sample slope of 159 or more extreme, if \\(\\beta_1 = 0\\)\n\n\n\\(\\beta_1\\) being 0, given that we observed a sample slope of 159\nobserving a sample slope of exactly 159, if \\(\\beta_1 = 0\\)\n\nthe alternative hypothesis being true, given the data"
+  },
+  {
+    "objectID": "exam-review/wooclap-questions.html#question-40",
+    "href": "exam-review/wooclap-questions.html#question-40",
+    "title": "Wooclap questions from lectures",
+    "section": "Question 40",
+    "text": "Question 40\nLink to slides · Link to course notes\nWe simulate a null distribution of slopes by shuffling (permuting) prices across houses 1000 times, using set.seed(1738). Before we plot it: where do you expect the null distribution of slopes to be centered?\n\nAround 0\nAround 159, the observed slope\nAround 1738, the seed\nAround the average house price\nIt depends on the seed, so we can’t know ahead of time"
+  },
+  {
+    "objectID": "exam-review/wooclap-questions.html#question-41",
+    "href": "exam-review/wooclap-questions.html#question-41",
+    "title": "Wooclap questions from lectures",
+    "section": "Question 41",
+    "text": "Question 41\nLink to slides · Link to course notes\nIf we shade the area beyond \\(\\pm 159\\) on the null distribution, what will the shaded area look like?\n\nEssentially nothing will be shaded, because 159 is far out in the tails\nAbout 5% of the distribution will be shaded\nAbout half of the distribution will be shaded\nAll of it will be shaded, because 159 &gt; 0"
+  },
+  {
+    "objectID": "exam-review/wooclap-questions.html#question-42",
+    "href": "exam-review/wooclap-questions.html#question-42",
+    "title": "Wooclap questions from lectures",
+    "section": "Question 42",
+    "text": "Question 42\nLink to slides · Link to course notes\nR reports a p-value of 0. What’s the best interpretation?\n\nIt is impossible to observe a slope of 159 if \\(\\beta_1 = 0\\)\n\nNone of the 1000 shuffled slopes were as or more extreme than 159, so the p-value is very small (less than 1/1000)\nWe have proven that \\(\\beta_1 \\ne 0\\)\n\nSomething went wrong with the simulation"
+  },
+  {
+    "objectID": "exam-review/wooclap-questions.html#question-43",
+    "href": "exam-review/wooclap-questions.html#question-43",
+    "title": "Wooclap questions from lectures",
+    "section": "Question 43",
+    "text": "Question 43\nLink to slides · Link to course notes\nWhich conclusion is best supported by this hypothesis test?\n\nReject \\(H_0\\): the data provide convincing evidence of a linear relationship between area and price for houses in Duke Forest\nReject \\(H_0\\): we’ve shown that \\(\\beta_1 = 159\\)\n\nReject \\(H_0\\): larger area causes houses in Duke Forest to be more expensive\nFail to reject \\(H_0\\): the p-value is 0, which is less than any reasonable cutoff"
+  },
+  {
+    "objectID": "exam-review/wooclap-questions.html#question-44",
+    "href": "exam-review/wooclap-questions.html#question-44",
+    "title": "Wooclap questions from lectures",
+    "section": "Question 44",
+    "text": "Question 44\nLink to slides · Link to course notes\nIn the screen time and sleep example, the p-value for testing whether there is a linear relationship between screen time and sleep was about 0.23, so we fail to reject \\(H_0\\). What does that mean?\n\nThere is no relationship between screen time and sleep\nThese data don’t provide convincing evidence of a relationship between screen time and sleep\nScreen time has no effect on sleep\nWe’ve proven \\(H_0\\) is true"
+  },
+  {
+    "objectID": "exam-review/wooclap-questions.html#question-45",
+    "href": "exam-review/wooclap-questions.html#question-45",
+    "title": "Wooclap questions from lectures",
+    "section": "Question 45",
+    "text": "Question 45\nLink to slides · Link to course notes\nA study investigating sex discrimination in the 1970s asked 48 bank supervisors who identified as male to decide whether a candidate should be promoted, based on personnel files that were identical except that half of them indicated the candidate was male and the other half indicated the candidate was female. Which of the following is the correct null hypothesis for this study? Select all that apply.\n\nSex and promotion decision are independent\nSex and promotion decision are dependent\nMales are more likely to be promoted\nFemales are more likely to be promoted\nMales and females are equally likely to be promoted"
+  },
+  {
+    "objectID": "exam-review/wooclap-questions.html#question-46",
+    "href": "exam-review/wooclap-questions.html#question-46",
+    "title": "Wooclap questions from lectures",
+    "section": "Question 46",
+    "text": "Question 46\nLink to slides · Link to course notes\nWhich of the following is the correct alternative hypothesis for the study in the previous question?\n\nMales are more likely to be promoted\nFemales are more likely to be promoted\nMales and females are equally likely to be promoted\nMales and females are not equally likely to be promoted"
+  },
+  {
+    "objectID": "exam-review/wooclap-questions.html#question-47",
+    "href": "exam-review/wooclap-questions.html#question-47",
+    "title": "Wooclap questions from lectures",
+    "section": "Question 47",
+    "text": "Question 47\nLink to slides · Link to course notes\nWhat is the probability of getting an outcome \\(\\ge\\) 4 when rolling a 6-sided die? What is the probability when rolling a 12-sided die?\n\n6-sided: \\(\\frac{3}{4}\\), 12-sided: \\(\\frac{1}{2}\\)\n\n6-sided: \\(\\frac{1}{3}\\), 12-sided: \\(\\frac{2}{3}\\)\n\n6-sided: \\(\\frac{1}{2}\\), 12-sided: \\(\\frac{3}{4}\\)\n\n6-sided: \\(\\frac{2}{3}\\), 12-sided: \\(\\frac{1}{3}\\)"
+  },
+  {
+    "objectID": "exam-review/wooclap-questions.html#question-48",
+    "href": "exam-review/wooclap-questions.html#question-48",
+    "title": "Wooclap questions from lectures",
+    "section": "Question 48",
+    "text": "Question 48\nLink to slides · Link to course notes\nThere are two dice, A and B. One of them is the good die (12-sided) and the other is the bad die (6-sided). You have no idea whether I have chosen A to be the good die or the bad die. Before we collect any data, what is your best guess for the probability that A is the good die and B is the bad die?\n\nP(A good, B bad) = 0.33; P(A bad, B good) = 0.67\nP(A good, B bad) = 0.50; P(A bad, B good) = 0.50\nP(A good, B bad) = 0; P(A bad, B good) = 1\nP(A good, B bad) = 0.25; P(A bad, B good) = 0.75"
   },
   {
     "objectID": "hw/hw-1.html",

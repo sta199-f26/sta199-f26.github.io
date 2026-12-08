@@ -1,0 +1,1904 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>Wooclap questions from lectures – STA 199CCL</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-3419ea62b3ca2d77d3d547f86109e84e.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3419ea62b3ca2d77d3d547f86109e84e.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-3419ea62b3ca2d77d3d547f86109e84e.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-89f96cf5b3abb0011cbad211bee919d5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-757e8d9c1abd6803ea680dadaca4a347.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-89f96cf5b3abb0011cbad211bee919d5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/quarto-contrib/fontawesome6-1.2.0/all.min.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/fontawesome6-1.2.0/latex-fontsize.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script><script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+<meta property="og:title" content="Wooclap questions from lectures – STA 199CCL">
+<meta property="og:description" content="Questions">
+<meta property="og:image" content="https://sta199-f26.github.io/exam-review/wooclap-questions_files/figure-html/binwidths-1.png">
+<meta property="og:site_name" content="STA 199CCL">
+<meta property="og:image:height" content="593">
+<meta property="og:image:width" content="960">
+</head>
+<body class="nav-sidebar docked quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top"><nav class="quarto-secondary-nav"><div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item">Wooclap questions from lectures</li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto"><div class="pt-lg-2 mt-2 text-center sidebar-header">
+      <a href="../index.html" class="sidebar-logo-link">
+      <img src="../img/logo.png" alt="STA 199CCL course logo" class="sidebar-logo light-content py-0 d-lg-inline d-none"><img src="../img/logo.png" alt="STA 199CCL course logo" class="sidebar-logo dark-content py-0 d-lg-inline d-none"></a>
+      <div class="sidebar-tools-main tools-wide">
+    <a href="https://github.com/sta199-f26" title="GitHub organization" class="quarto-navigation-tool px-1" aria-label="GitHub organization"><i class="bi bi-github"></i></a>
+    <a href="https://cmgr.oit.duke.edu/containers/sta199" title="Positron containers" class="quarto-navigation-tool px-1" aria-label="Positron containers"><i class="bi bi-code-square"></i></a>
+    <div class="dropdown">
+      <a href="" title="Support" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Support"><i class="bi bi-life-preserver"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+<li>
+            <a class="dropdown-item sidebar-tools-main-item" href="https://docs.google.com/spreadsheets/d/1ecv7aJCSpDThmbBXkY3AkkpNKSyu4ISAlDXSjZx-WQA/edit?usp=sharing">
+              <i class="bi bi-person-raised-hand pe-1"></i>
+            Office hours
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item sidebar-tools-main-item" href="https://edstem.org/us/courses/101308/discussion">
+              <i class="bi bi-people-fill pe-1"></i>
+            Help from humans (Ed Discussion)
+            </a>
+          </li>
+      </ul>
+</div>
+    <div class="dropdown">
+      <a href="" title="Canvas" id="quarto-navigation-tool-dropdown-1" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Canvas"><i class="bi bi-file-check-fill"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-1">
+<li>
+            <a class="dropdown-item sidebar-tools-main-item" href="https://canvas.duke.edu/courses/82840/announcements">
+              <i class="bi bi-megaphone-fill pe-1"></i>
+            Announcements
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item sidebar-tools-main-item" href="https://www.gradescope.com/courses/1350518">
+              <i class="bi bi-file-arrow-up-fill pe-1"></i>
+            Gradescope
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item sidebar-tools-main-item" href="https://canvas.duke.edu/courses/82840/gradebook">
+              <i class="bi bi-alphabet-uppercase pe-1"></i>
+            Gradebook
+            </a>
+          </li>
+      </ul>
+</div>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+<li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
+ <span class="menu-text">Course information</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../course-overview.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../course-syllabus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Syllabus</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../course-support.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Support</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../course-team.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Team</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Schedule</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../course-links.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Useful links</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../course-faq.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">FAQ</span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false">
+ <span class="menu-text">Computing</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../computing-access.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Access</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../computing-code-alongs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Code alongs</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../computing-cheatsheets.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Cheatsheets</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../computing-troubleshooting.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Troubleshooting</span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false">
+ <span class="menu-text">Project</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../project/description.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Description</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../project/1-working-collaboratively.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Milestone 1</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../project/2-proposal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Milestone 2</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../project/3-improvement-progress-I.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Milestone 3</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../project/4-peer-review.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Milestone 4</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../project/5-improvement-progress-II.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Milestone 5</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../project/6-presentation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Milestone 6</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../project/7-writeup.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Milestone 7</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../project/tips-resources.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Tips + resources</span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lab.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Labs</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../hw.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Homeworks</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ae.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Application exercises</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exam-review.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exam reviews</span></a>
+  </div>
+</li>
+    </ul>
+</div>
+</nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active"><h2 id="toc-title">On this page</h2>
+   
+  <ul>
+<li>
+<a href="#lecture-3-grammar-of-data-visualization" id="toc-lecture-3-grammar-of-data-visualization" class="nav-link active" data-scroll-target="#lecture-3-grammar-of-data-visualization">Lecture 3: Grammar of data visualization</a>
+  <ul class="collapse">
+<li><a href="#question-1" id="toc-question-1" class="nav-link" data-scroll-target="#question-1">Question 1</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#lecture-4-grammar-of-data-transformation" id="toc-lecture-4-grammar-of-data-transformation" class="nav-link" data-scroll-target="#lecture-4-grammar-of-data-transformation">Lecture 4: Grammar of data transformation</a>
+  <ul class="collapse">
+<li><a href="#question-2" id="toc-question-2" class="nav-link" data-scroll-target="#question-2">Question 2</a></li>
+  <li><a href="#question-3" id="toc-question-3" class="nav-link" data-scroll-target="#question-3">Question 3</a></li>
+  <li><a href="#question-4" id="toc-question-4" class="nav-link" data-scroll-target="#question-4">Question 4</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#lecture-5-exploratory-data-analysis-i" id="toc-lecture-5-exploratory-data-analysis-i" class="nav-link" data-scroll-target="#lecture-5-exploratory-data-analysis-i">Lecture 5: Exploratory data analysis I</a>
+  <ul class="collapse">
+<li><a href="#question-5" id="toc-question-5" class="nav-link" data-scroll-target="#question-5">Question 5</a></li>
+  <li><a href="#question-6" id="toc-question-6" class="nav-link" data-scroll-target="#question-6">Question 6</a></li>
+  <li><a href="#question-7" id="toc-question-7" class="nav-link" data-scroll-target="#question-7">Question 7</a></li>
+  <li><a href="#question-8" id="toc-question-8" class="nav-link" data-scroll-target="#question-8">Question 8</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#lecture-6-exploratory-data-analysis-ii" id="toc-lecture-6-exploratory-data-analysis-ii" class="nav-link" data-scroll-target="#lecture-6-exploratory-data-analysis-ii">Lecture 6: Exploratory data analysis II</a>
+  <ul class="collapse">
+<li><a href="#question-9" id="toc-question-9" class="nav-link" data-scroll-target="#question-9">Question 9</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#lecture-7-tidying-data" id="toc-lecture-7-tidying-data" class="nav-link" data-scroll-target="#lecture-7-tidying-data">Lecture 7: Tidying data</a>
+  <ul class="collapse">
+<li><a href="#question-10" id="toc-question-10" class="nav-link" data-scroll-target="#question-10">Question 10</a></li>
+  <li><a href="#question-11" id="toc-question-11" class="nav-link" data-scroll-target="#question-11">Question 11</a></li>
+  <li><a href="#question-12" id="toc-question-12" class="nav-link" data-scroll-target="#question-12">Question 12</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#lecture-8-joining-data" id="toc-lecture-8-joining-data" class="nav-link" data-scroll-target="#lecture-8-joining-data">Lecture 8: Joining data</a>
+  <ul class="collapse">
+<li><a href="#question-13" id="toc-question-13" class="nav-link" data-scroll-target="#question-13">Question 13</a></li>
+  <li><a href="#question-14" id="toc-question-14" class="nav-link" data-scroll-target="#question-14">Question 14</a></li>
+  <li><a href="#question-15" id="toc-question-15" class="nav-link" data-scroll-target="#question-15">Question 15</a></li>
+  <li><a href="#question-16" id="toc-question-16" class="nav-link" data-scroll-target="#question-16">Question 16</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#lecture-9-data-types-and-classes" id="toc-lecture-9-data-types-and-classes" class="nav-link" data-scroll-target="#lecture-9-data-types-and-classes">Lecture 9: Data types and classes</a>
+  <ul class="collapse">
+<li><a href="#question-17" id="toc-question-17" class="nav-link" data-scroll-target="#question-17">Question 17</a></li>
+  <li><a href="#question-18" id="toc-question-18" class="nav-link" data-scroll-target="#question-18">Question 18</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#lecture-13-web-scraping-many-pages" id="toc-lecture-13-web-scraping-many-pages" class="nav-link" data-scroll-target="#lecture-13-web-scraping-many-pages">Lecture 13: Web scraping many pages</a>
+  <ul class="collapse">
+<li><a href="#question-19" id="toc-question-19" class="nav-link" data-scroll-target="#question-19">Question 19</a></li>
+  <li><a href="#question-20" id="toc-question-20" class="nav-link" data-scroll-target="#question-20">Question 20</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#lecture-15-linear-regression-with-a-single-predictor" id="toc-lecture-15-linear-regression-with-a-single-predictor" class="nav-link" data-scroll-target="#lecture-15-linear-regression-with-a-single-predictor">Lecture 15: Linear regression with a single predictor</a>
+  <ul class="collapse">
+<li><a href="#question-21" id="toc-question-21" class="nav-link" data-scroll-target="#question-21">Question 21</a></li>
+  <li><a href="#question-22" id="toc-question-22" class="nav-link" data-scroll-target="#question-22">Question 22</a></li>
+  <li><a href="#question-23" id="toc-question-23" class="nav-link" data-scroll-target="#question-23">Question 23</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#lecture-16-linear-regression-with-outliers-and-categorical-predictors" id="toc-lecture-16-linear-regression-with-outliers-and-categorical-predictors" class="nav-link" data-scroll-target="#lecture-16-linear-regression-with-outliers-and-categorical-predictors">Lecture 16: Linear regression with outliers and categorical predictors</a>
+  <ul class="collapse">
+<li><a href="#question-24" id="toc-question-24" class="nav-link" data-scroll-target="#question-24">Question 24</a></li>
+  <li><a href="#question-25" id="toc-question-25" class="nav-link" data-scroll-target="#question-25">Question 25</a></li>
+  <li><a href="#question-26" id="toc-question-26" class="nav-link" data-scroll-target="#question-26">Question 26</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#lecture-17-linear-regression-with-multiple-predictors" id="toc-lecture-17-linear-regression-with-multiple-predictors" class="nav-link" data-scroll-target="#lecture-17-linear-regression-with-multiple-predictors">Lecture 17: Linear regression with multiple predictors</a>
+  <ul class="collapse">
+<li><a href="#question-27" id="toc-question-27" class="nav-link" data-scroll-target="#question-27">Question 27</a></li>
+  <li><a href="#question-28" id="toc-question-28" class="nav-link" data-scroll-target="#question-28">Question 28</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#lecture-18-model-selection-and-overfitting" id="toc-lecture-18-model-selection-and-overfitting" class="nav-link" data-scroll-target="#lecture-18-model-selection-and-overfitting">Lecture 18: Model selection and overfitting</a>
+  <ul class="collapse">
+<li><a href="#question-29" id="toc-question-29" class="nav-link" data-scroll-target="#question-29">Question 29</a></li>
+  <li><a href="#question-30" id="toc-question-30" class="nav-link" data-scroll-target="#question-30">Question 30</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#lecture-19-logistic-regression-i" id="toc-lecture-19-logistic-regression-i" class="nav-link" data-scroll-target="#lecture-19-logistic-regression-i">Lecture 19: Logistic regression I</a>
+  <ul class="collapse">
+<li><a href="#question-31" id="toc-question-31" class="nav-link" data-scroll-target="#question-31">Question 31</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#lecture-21-spending-your-data" id="toc-lecture-21-spending-your-data" class="nav-link" data-scroll-target="#lecture-21-spending-your-data">Lecture 21: Spending your data</a>
+  <ul class="collapse">
+<li><a href="#question-32" id="toc-question-32" class="nav-link" data-scroll-target="#question-32">Question 32</a></li>
+  <li><a href="#question-33" id="toc-question-33" class="nav-link" data-scroll-target="#question-33">Question 33</a></li>
+  <li><a href="#question-34" id="toc-question-34" class="nav-link" data-scroll-target="#question-34">Question 34</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#lecture-23-quantifying-uncertainty" id="toc-lecture-23-quantifying-uncertainty" class="nav-link" data-scroll-target="#lecture-23-quantifying-uncertainty">Lecture 23: Quantifying uncertainty</a>
+  <ul class="collapse">
+<li><a href="#question-35" id="toc-question-35" class="nav-link" data-scroll-target="#question-35">Question 35</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#lecture-24-making-decisions" id="toc-lecture-24-making-decisions" class="nav-link" data-scroll-target="#lecture-24-making-decisions">Lecture 24: Making decisions</a>
+  <ul class="collapse">
+<li><a href="#question-36" id="toc-question-36" class="nav-link" data-scroll-target="#question-36">Question 36</a></li>
+  <li><a href="#question-37" id="toc-question-37" class="nav-link" data-scroll-target="#question-37">Question 37</a></li>
+  <li><a href="#question-38" id="toc-question-38" class="nav-link" data-scroll-target="#question-38">Question 38</a></li>
+  <li><a href="#question-39" id="toc-question-39" class="nav-link" data-scroll-target="#question-39">Question 39</a></li>
+  <li><a href="#question-40" id="toc-question-40" class="nav-link" data-scroll-target="#question-40">Question 40</a></li>
+  <li><a href="#question-41" id="toc-question-41" class="nav-link" data-scroll-target="#question-41">Question 41</a></li>
+  <li><a href="#question-42" id="toc-question-42" class="nav-link" data-scroll-target="#question-42">Question 42</a></li>
+  <li><a href="#question-43" id="toc-question-43" class="nav-link" data-scroll-target="#question-43">Question 43</a></li>
+  <li><a href="#question-44" id="toc-question-44" class="nav-link" data-scroll-target="#question-44">Question 44</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#lecture-25-looking-further" id="toc-lecture-25-looking-further" class="nav-link" data-scroll-target="#lecture-25-looking-further">Lecture 25: Looking further</a>
+  <ul class="collapse">
+<li><a href="#question-45" id="toc-question-45" class="nav-link" data-scroll-target="#question-45">Question 45</a></li>
+  <li><a href="#question-46" id="toc-question-46" class="nav-link" data-scroll-target="#question-46">Question 46</a></li>
+  <li><a href="#question-47" id="toc-question-47" class="nav-link" data-scroll-target="#question-47">Question 47</a></li>
+  <li><a href="#question-48" id="toc-question-48" class="nav-link" data-scroll-target="#question-48">Question 48</a></li>
+  </ul>
+</li>
+  </ul><div class="toc-actions"><ul><li><a href="https://github.com/sta199-f26/sta199-f26.github.io/edit/main/exam-review/wooclap-questions.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/sta199-f26/sta199-f26.github.io/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div><div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="wooclap-questions.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block default"><div class="quarto-title">
+<h1 class="title">Wooclap questions from lectures</h1>
+<p class="subtitle lead">Questions</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header><div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>These are the Wooclap questions from the lecture slides, in one place, with the polls about you and the course logistics left out. Questions asked in more than one lecture appear only once. Suggested answers can be found <a href="../exam-review/wooclap-questions-A.html">here</a>, but resist the urge to peek before you go through them yourself.</p>
+</div>
+</div>
+<section id="lecture-3-grammar-of-data-visualization" class="level1"><h1>Lecture 3: Grammar of data visualization</h1>
+<section id="question-1" class="level2"><h2 class="anchored" data-anchor-id="question-1">Question 1</h2>
+<p><a href="https://sta199-f26.github.io/slides/03-grammar-of-data-visualization-slides.html#/participate">Link to slides</a> · <a href="https://sta199-f26.github.io/slides/03-grammar-of-data-visualization.html#participate">Link to course notes</a></p>
+<p>A plot was created, but R displayed the warning below. What happened to the 94 observations?</p>
+<pre class="text"><code>Warning: Removed 94 rows containing non-finite values
+outside the scale range (`stat_boxplot()`).</code></pre>
+</section></section><section id="lecture-4-grammar-of-data-transformation" class="level1"><h1>Lecture 4: Grammar of data transformation</h1>
+<section id="question-2" class="level2"><h2 class="anchored" data-anchor-id="question-2">Question 2</h2>
+<p><a href="https://sta199-f26.github.io/slides/04-grammar-of-data-transformation-slides.html#/while-you-wait-participate">Link to slides</a> · <a href="https://sta199-f26.github.io/slides/04-grammar-of-data-transformation.html#while-you-wait-participate">Link to course notes</a></p>
+<p>Which of the following is <strong>true</strong> about the code below?</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(mtcars, _[blank]<span class="fu">_</span>(<span class="at">x =</span> wt, <span class="at">y =</span> mpg)) <span class="sc">+</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ol type="a">
+<li>
+<code>mtcars</code> is the name of the variable being plotted on the x-axis</li>
+<li>The function that goes in the blank is <code>map()</code>
+</li>
+<li>The data are being visualized with a scatterplot and a smooth line</li>
+<li>Some points on the plot will be colored differently than others</li>
+</ol></section><section id="question-3" class="level2"><h2 class="anchored" data-anchor-id="question-3">Question 3</h2>
+<p><a href="https://sta199-f26.github.io/slides/04-grammar-of-data-transformation-slides.html#/participate">Link to slides</a> · <a href="https://sta199-f26.github.io/slides/04-grammar-of-data-transformation.html#participate">Link to course notes</a></p>
+<p>The <code>gss</code> data frame has a variable called <code>happiness</code>. Why did the error below occur?</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">happiness</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-error">
+<pre><code>Error:
+! object 'happiness' not found</code></pre>
+</div>
+</div>
+<ol type="a">
+<li>Name of the variable is misspelled</li>
+<li>There is no such variable in the <code>gss</code> data frame</li>
+<li>Must refer to variable in a data frame with <code>$</code>: <code>gss$happiness</code>
+</li>
+<li>Must refer to variable in a data frame with <code>|&gt;</code>: <code>gss |&gt; happiness</code>
+</li>
+<li>Must refer to variable in a data frame with <code>$</code>: <code>happiness$gss</code>
+</li>
+</ol></section><section id="question-4" class="level2"><h2 class="anchored" data-anchor-id="question-4">Question 4</h2>
+<p><a href="https://sta199-f26.github.io/slides/04-grammar-of-data-transformation-slides.html#/participate-1">Link to slides</a> · <a href="https://sta199-f26.github.io/slides/04-grammar-of-data-transformation.html#participate-1">Link to course notes</a></p>
+<p>In data transformation with the pipe operator <code>|&gt;</code>, what does the operator do?</p>
+<ol type="a">
+<li>It ends a pipeline and prints the result.</li>
+<li>It joins two data frames together.</li>
+<li>It passes the output from the previous command into the first argument of the function in the next command.</li>
+<li>It is equivalent to the “or” operator.</li>
+</ol></section></section><section id="lecture-5-exploratory-data-analysis-i" class="level1"><h1>Lecture 5: Exploratory data analysis I</h1>
+<section id="question-5" class="level2"><h2 class="anchored" data-anchor-id="question-5">Question 5</h2>
+<p><a href="https://sta199-f26.github.io/slides/05-exploratory-data-analysis-I-slides.html#/while-you-wait-participate">Link to slides</a> · <a href="https://sta199-f26.github.io/slides/05-exploratory-data-analysis-I.html#while-you-wait-participate">Link to course notes</a></p>
+<p>Suppose you have a dataset <code>df</code> with 100 rows and 5 columns: <code>x1</code>, <code>x2</code>, <code>x3</code>, <code>x4</code>, and <code>x5</code>. <code>x1</code> is a categorical variable with levels <code>a</code> and <code>b</code>. You run the following code:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">df</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span><span class="va">x1</span> <span class="op">==</span> <span class="st">"a"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">select</span><span class="op">(</span><span class="va">x1</span>, <span class="va">x2</span>, <span class="va">x5</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The resulting data frame will have:</p>
+<ol type="a">
+<li>3 columns, 50 rows</li>
+<li>3 columns, 100 rows</li>
+<li>3 columns, can’t tell how many rows</li>
+<li>5 columns, 100 rows</li>
+<li>5 columns, can’t tell how many rows</li>
+</ol></section><section id="question-6" class="level2"><h2 class="anchored" data-anchor-id="question-6">Question 6</h2>
+<p><a href="https://sta199-f26.github.io/slides/05-exploratory-data-analysis-I-slides.html#/participate">Link to slides</a> · <a href="https://sta199-f26.github.io/slides/05-exploratory-data-analysis-I.html#participate">Link to course notes</a></p>
+<p>You are given a new dataset to analyze. What are some of the first things you would do to get to know the data?</p>
+</section><section id="question-7" class="level2"><h2 class="anchored" data-anchor-id="question-7">Question 7</h2>
+<p><a href="https://sta199-f26.github.io/slides/05-exploratory-data-analysis-I-slides.html#/participate-1">Link to slides</a> · <a href="https://sta199-f26.github.io/slides/05-exploratory-data-analysis-I.html#participate-1">Link to course notes</a></p>
+<p>Which of the following has the most appropriate binwidth for visualizing the distribution of <code>trump_24</code>, the percentage of the vote Trump received in the 2024 presidential election in each congressional district?</p>
+<div class="cell quarto-layout-panel" data-layout-ncol="2">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
+<p><a href="wooclap-questions_files/figure-html/binwidths-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="wooclap-questions_files/figure-html/binwidths-1.png" class="img-fluid" width="480"></a></p>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
+<p><a href="wooclap-questions_files/figure-html/binwidths-2.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img src="wooclap-questions_files/figure-html/binwidths-2.png" class="img-fluid" width="480"></a></p>
+</div>
+</div>
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
+<p><a href="wooclap-questions_files/figure-html/binwidths-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3"><img src="wooclap-questions_files/figure-html/binwidths-3.png" class="img-fluid" width="480"></a></p>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
+<p><a href="wooclap-questions_files/figure-html/binwidths-4.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4"><img src="wooclap-questions_files/figure-html/binwidths-4.png" class="img-fluid" width="480"></a></p>
+</div>
+</div>
+</div>
+</section><section id="question-8" class="level2"><h2 class="anchored" data-anchor-id="question-8">Question 8</h2>
+<p><a href="https://sta199-f26.github.io/slides/05-exploratory-data-analysis-I-slides.html#/participate-2">Link to slides</a> · <a href="https://sta199-f26.github.io/slides/05-exploratory-data-analysis-I.html#participate-2">Link to course notes</a></p>
+<p>What goes in the <code>[blank]</code> in the code below to calculate these summary statistics for each level of <code>gerry_24</code>?</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">gerrymander_24</span> <span class="op">|&gt;</span></span>
+<span>  <span class="co"># [blank]</span></span>
+<span>  <span class="fu">summarize</span><span class="op">(</span></span>
+<span>    min <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">min</a></span><span class="op">(</span><span class="va">trump_24</span><span class="op">)</span>,</span>
+<span>    q25 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/quantile.html">quantile</a></span><span class="op">(</span><span class="va">trump_24</span>, <span class="fl">0.25</span><span class="op">)</span>,</span>
+<span>    median <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/median.html">median</a></span><span class="op">(</span><span class="va">trump_24</span><span class="op">)</span>,</span>
+<span>    q75 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/quantile.html">quantile</a></span><span class="op">(</span><span class="va">trump_24</span>, <span class="fl">0.75</span><span class="op">)</span>,</span>
+<span>    max <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">max</a></span><span class="op">(</span><span class="va">trump_24</span><span class="op">)</span>,</span>
+<span>  <span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ol type="a">
+<li><code>filter(gerry_24)</code></li>
+<li><code>group_by(gerry_24)</code></li>
+<li><code>mutate(gerry_24)</code></li>
+<li><code>select(gerry_24)</code></li>
+</ol></section></section><section id="lecture-6-exploratory-data-analysis-ii" class="level1"><h1>Lecture 6: Exploratory data analysis II</h1>
+<section id="question-9" class="level2"><h2 class="anchored" data-anchor-id="question-9">Question 9</h2>
+<p><a href="https://sta199-f26.github.io/slides/06-exploratory-data-analysis-II-slides.html#/review">Link to slides</a> · <a href="https://sta199-f26.github.io/slides/06-exploratory-data-analysis-II.html#review">Link to course notes</a></p>
+<p>How would you write the following pipeline with <code>count()</code> instead? Select all that apply.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">gerrymander_24</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">group_by</span><span class="op">(</span><span class="va">state</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">summarize</span><span class="op">(</span>n <span class="op">=</span> <span class="fu">n</span><span class="op">(</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">arrange</span><span class="op">(</span><span class="fu">desc</span><span class="op">(</span><span class="va">n</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ol type="a">
+<li><code>gerrymander_24 |&gt; arrange(state) |&gt; count()</code></li>
+<li><code>gerrymander_24 |&gt; count(state) |&gt; arrange(desc(n))</code></li>
+<li><code>gerrymander_24 |&gt; count(state) |&gt; sort(n)</code></li>
+<li><code>gerrymander_24 |&gt; count(state, sort = TRUE)</code></li>
+</ol></section></section><section id="lecture-7-tidying-data" class="level1"><h1>Lecture 7: Tidying data</h1>
+<section id="question-10" class="level2"><h2 class="anchored" data-anchor-id="question-10">Question 10</h2>
+<p><a href="https://sta199-f26.github.io/slides/07-tidying-data-slides.html#/while-you-wait-participate">Link to slides</a> · <a href="https://sta199-f26.github.io/slides/07-tidying-data.html#while-you-wait-participate">Link to course notes</a></p>
+<p>Which of the following plots does this code produce?</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">ggplot</span><span class="op">(</span><span class="va">gerrymander_24</span>, <span class="fu">aes</span><span class="op">(</span>x <span class="op">=</span> <span class="va">gerry_22</span>, y <span class="op">=</span> <span class="va">trump_24</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">geom_boxplot</span><span class="op">(</span><span class="fu">aes</span><span class="op">(</span>color <span class="op">=</span> <span class="va">gerry_22</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">geom_beeswarm</span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell quarto-layout-panel" data-layout-ncol="2">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
+<p><a href="wooclap-questions_files/figure-html/beeswarm-plots-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5"><img src="wooclap-questions_files/figure-html/beeswarm-plots-1.png" class="img-fluid" width="576"></a></p>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
+<p><a href="wooclap-questions_files/figure-html/beeswarm-plots-2.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6"><img src="wooclap-questions_files/figure-html/beeswarm-plots-2.png" class="img-fluid" width="576"></a></p>
+</div>
+</div>
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
+<p><a href="wooclap-questions_files/figure-html/beeswarm-plots-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7"><img src="wooclap-questions_files/figure-html/beeswarm-plots-3.png" class="img-fluid" width="576"></a></p>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
+<p><a href="wooclap-questions_files/figure-html/beeswarm-plots-4.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8"><img src="wooclap-questions_files/figure-html/beeswarm-plots-4.png" class="img-fluid" width="576"></a></p>
+</div>
+</div>
+</div>
+</section><section id="question-11" class="level2"><h2 class="anchored" data-anchor-id="question-11">Question 11</h2>
+<p><a href="https://sta199-f26.github.io/slides/07-tidying-data-slides.html#/recap-participate">Link to slides</a> · <a href="https://sta199-f26.github.io/slides/07-tidying-data.html#recap-participate">Link to course notes</a></p>
+<p>Match the following logical operators to their definitions.</p>
+<table class="caption-top table">
+<thead><tr class="header">
+<th style="text-align: left;">Operator</th>
+<th style="text-align: left;">Definition</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>&lt;=</code></td>
+<td style="text-align: left;">(i) is not equal to?</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>&gt;=</code></td>
+<td style="text-align: left;">(ii) is exactly equal to?</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>==</code></td>
+<td style="text-align: left;">(iii) is less than or equal to?</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>!=</code></td>
+<td style="text-align: left;">(iv) is greater than or equal to?</td>
+</tr>
+</tbody>
+</table></section><section id="question-12" class="level2"><h2 class="anchored" data-anchor-id="question-12">Question 12</h2>
+<p><a href="https://sta199-f26.github.io/slides/07-tidying-data-slides.html#/recap-participate-1">Link to slides</a> · <a href="https://sta199-f26.github.io/slides/07-tidying-data.html#recap-participate-1">Link to course notes</a></p>
+<p>Match the following definitions to their logical operators.</p>
+<table class="caption-top table">
+<thead><tr class="header">
+<th style="text-align: left;">Definition</th>
+<th style="text-align: left;">Operator</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">is x AND y?</td>
+<td style="text-align: left;">(i) <code>!is.na(x)</code>
+</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">is x OR y?</td>
+<td style="text-align: left;">(ii) <code>x &amp; y</code>
+</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">is x NA?</td>
+<td style="text-align: left;">(iii) <code>x | y</code>
+</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">is x not NA?</td>
+<td style="text-align: left;">(iv) <code>is.na(x)</code>
+</td>
+</tr>
+</tbody>
+</table></section></section><section id="lecture-8-joining-data" class="level1"><h1>Lecture 8: Joining data</h1>
+<section id="question-13" class="level2"><h2 class="anchored" data-anchor-id="question-13">Question 13</h2>
+<p><a href="https://sta199-f26.github.io/slides/08-joining-data-slides.html#/participate">Link to slides</a> · <a href="https://sta199-f26.github.io/slides/08-joining-data.html#participate">Link to course notes</a></p>
+<p>Put the following steps in order to compare the average state sales tax rates of swing states (Arizona, Georgia, Michigan, Nevada, North Carolina, Pennsylvania, and Wisconsin) vs.&nbsp;non-swing states:</p>
+<ol type="a">
+<li>Group by <code>swing_state</code>
+</li>
+<li>Summarize to find the mean sales tax in each type of state</li>
+<li>Create a new variable called <code>swing_state</code> with levels <code>"Swing"</code> and <code>"Non-swing"</code>
+</li>
+</ol></section><section id="question-14" class="level2"><h2 class="anchored" data-anchor-id="question-14">Question 14</h2>
+<p><a href="https://sta199-f26.github.io/slides/08-joining-data-slides.html#/participate-1">Link to slides</a> · <a href="https://sta199-f26.github.io/slides/08-joining-data.html#participate-1">Link to course notes</a></p>
+<p>First, create a vector called <code>list_of_swing_states</code> that contains the names of the swing states.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">list_of_swing_states</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span></span>
+<span>  <span class="st">"Arizona"</span>,</span>
+<span>  <span class="st">"Georgia"</span>,</span>
+<span>  <span class="st">"Michigan"</span>,</span>
+<span>  <span class="st">"Nevada"</span>,</span>
+<span>  <span class="st">"North Carolina"</span>,</span>
+<span>  <span class="st">"Pennsylvania"</span>,</span>
+<span>  <span class="st">"Wisconsin"</span></span>
+<span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Then, fill in the blanks to create a new variable called <code>swing_state</code> in the <code>sales_taxes</code> data frame with levels <code>"Swing"</code> and <code>"Non-swing"</code>:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>sales_taxes <span class="ot">&lt;-</span> sales_taxes <span class="sc">|&gt;</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">__BLANK_1__</span>(</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">swing_state =</span> <span class="fu">__BLANK_2__</span>(</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>      state __BLANK_3__ list_of_swing_states, <span class="st">"Swing"</span>, <span class="st">"Non-swing"</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section><section id="question-15" class="level2"><h2 class="anchored" data-anchor-id="question-15">Question 15</h2>
+<p><a href="https://sta199-f26.github.io/slides/08-joining-data-slides.html#/participate-2">Link to slides</a> · <a href="https://sta199-f26.github.io/slides/08-joining-data.html#participate-2">Link to course notes</a></p>
+<p>Fill in the blank to compare the average state sales tax rates of swing states vs.&nbsp;non-swing states.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>sales_taxes <span class="sc">|&gt;</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  __BLANK__ <span class="sc">|&gt;</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="at">mean_state_tax =</span> <span class="fu">mean</span>(state_tax_rate))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ol type="a">
+<li><code>arrange(swing_state)</code></li>
+<li><code>filter(swing_state == "Swing")</code></li>
+<li><code>group_by(swing_state)</code></li>
+<li><code>group_by(list_of_swing_states)</code></li>
+</ol></section><section id="question-16" class="level2"><h2 class="anchored" data-anchor-id="question-16">Question 16</h2>
+<p><a href="https://sta199-f26.github.io/slides/08-joining-data-slides.html#/participate-3">Link to slides</a> · <a href="https://sta199-f26.github.io/slides/08-joining-data.html#participate-3">Link to course notes</a></p>
+<p>First, create two vectors called <code>pacific_coast</code> and <code>atlantic_coast</code> that contain the respective states.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">pacific_coast</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Alaska"</span>, <span class="st">"Washington"</span>, <span class="st">"Oregon"</span>, <span class="st">"California"</span>, <span class="st">"Hawaii"</span><span class="op">)</span></span>
+<span><span class="va">atlantic_coast</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span></span>
+<span>  <span class="st">"Connecticut"</span>,</span>
+<span>  <span class="st">"Delaware"</span>,</span>
+<span>  <span class="st">"Georgia"</span>,</span>
+<span>  <span class="st">"Florida"</span>,</span>
+<span>  <span class="st">"Maine"</span>,</span>
+<span>  <span class="st">"Maryland"</span>,</span>
+<span>  <span class="st">"Massachusetts"</span>,</span>
+<span>  <span class="st">"New Hampshire"</span>,</span>
+<span>  <span class="st">"New Jersey"</span>,</span>
+<span>  <span class="st">"New York"</span>,</span>
+<span>  <span class="st">"North Carolina"</span>,</span>
+<span>  <span class="st">"Rhode Island"</span>,</span>
+<span>  <span class="st">"South Carolina"</span>,</span>
+<span>  <span class="st">"Virginia"</span></span>
+<span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Then, fill in the blank to create a new variable called <code>coast</code>:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>sales_taxes <span class="ot">&lt;-</span> sales_taxes <span class="sc">|&gt;</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">coast =</span> <span class="fu">__BLANK__</span>(</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>      state <span class="sc">%in%</span> atlantic_coast <span class="sc">~</span> <span class="st">"Atlantic"</span>,</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>      state <span class="sc">%in%</span> pacific_coast <span class="sc">~</span> <span class="st">"Pacific"</span>,</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>      <span class="at">.default =</span> <span class="st">"Neither"</span></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section></section><section id="lecture-9-data-types-and-classes" class="level1"><h1>Lecture 9: Data types and classes</h1>
+<section id="question-17" class="level2"><h2 class="anchored" data-anchor-id="question-17">Question 17</h2>
+<p><a href="https://sta199-f26.github.io/slides/09-data-types-classes-slides.html#/making-vectors-from-vectors">Link to slides</a> · <a href="https://sta199-f26.github.io/slides/09-data-types-classes.html#making-vectors-from-vectors">Link to course notes</a></p>
+<p>We have a vector, <code>x</code>, of type character: <code>x &lt;- c("a", "b", "c")</code>. And another vector, <code>y</code>, of type double: <code>y &lt;- c(1, 2, 3)</code>.</p>
+<p>What happens if we combine them into a new vector, <code>z &lt;- c(x, y)</code>? What type will <code>z</code> be?</p>
+<ol type="a">
+<li>character</li>
+<li>double</li>
+<li>integer</li>
+<li>logical</li>
+</ol></section><section id="question-18" class="level2"><h2 class="anchored" data-anchor-id="question-18">Question 18</h2>
+<p><a href="https://sta199-f26.github.io/slides/09-data-types-classes-slides.html#/participate-1">Link to slides</a> · <a href="https://sta199-f26.github.io/slides/09-data-types-classes.html#participate-1">Link to course notes</a></p>
+<p>What is the output of <code>typeof(c(1.2, 3L))</code>?</p>
+<ol type="a">
+<li><code>"character"</code></li>
+<li><code>"double"</code></li>
+<li><code>"integer"</code></li>
+<li><code>"logical"</code></li>
+</ol></section></section><section id="lecture-13-web-scraping-many-pages" class="level1"><h1>Lecture 13: Web scraping many pages</h1>
+<section id="question-19" class="level2"><h2 class="anchored" data-anchor-id="question-19">Question 19</h2>
+<p><a href="https://sta199-f26.github.io/slides/13-web-scraping-many-pages-slides.html#/while-you-wait-participate">Link to slides</a> · <a href="https://sta199-f26.github.io/slides/13-web-scraping-many-pages.html#while-you-wait-participate">Link to course notes</a></p>
+<p>The following code extracts titles of opinion articles from The Chronicle website:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">page</span> <span class="op">&lt;-</span> <span class="fu">read_html</span><span class="op">(</span></span>
+<span>  <span class="st">"https://www2.stat.duke.edu/~cr173/data/dukechronicle-opinion/www.dukechronicle.com/section/opinionabc4.html"</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">titles</span> <span class="op">&lt;-</span> <span class="va">page</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">html_elements</span><span class="op">(</span><span class="st">"#__snw-main-content .text-xl"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">html_text</span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Which of the following needs to change to extract column titles instead?</p>
+<ol type="a">
+<li>Change the URL in <code>read_html()</code>
+</li>
+<li>Change the function <code>html_elements()</code> to <code>html_element()</code>
+</li>
+<li>Change the CSS selector <code>#__snw-main-content .text-xl</code> to <code>.space-y-4 .text-brand</code>
+</li>
+<li>Change the function <code>html_text()</code> to <code>html_attr()</code>
+</li>
+</ol></section><section id="question-20" class="level2"><h2 class="anchored" data-anchor-id="question-20">Question 20</h2>
+<p><a href="https://sta199-f26.github.io/slides/13-web-scraping-many-pages-slides.html#/participate">Link to slides</a> · <a href="https://sta199-f26.github.io/slides/13-web-scraping-many-pages.html#participate">Link to course notes</a></p>
+<p>Put the following tasks in order to scrape data from a website:</p>
+<ol type="a">
+<li>Use <code>read_html()</code> to read the page’s source code into R</li>
+<li>Put the components together in a data frame (a tibble) and analyze it like you analyze any other data</li>
+<li>Use the SelectorGadget to identify tags for elements you want to grab</li>
+<li>Use other functions from the <strong>rvest</strong> package to parse the elements you’re interested in</li>
+</ol></section></section><section id="lecture-15-linear-regression-with-a-single-predictor" class="level1"><h1>Lecture 15: Linear regression with a single predictor</h1>
+<section id="question-21" class="level2"><h2 class="anchored" data-anchor-id="question-21">Question 21</h2>
+<p><a href="https://sta199-f26.github.io/slides/15-linear-regression-single-predictor-slides.html#/participate">Link to slides</a> · <a href="https://sta199-f26.github.io/slides/15-linear-regression-single-predictor.html#participate">Link to course notes</a></p>
+<p>Which of the following is the best guess for the correlation between the two variables below?</p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><a href="wooclap-questions_files/figure-html/cor-question-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9"><img src="wooclap-questions_files/figure-html/cor-question-1.png" class="img-fluid figure-img" width="288"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<ol type="a">
+<li>-0.95</li>
+<li>-0.25</li>
+<li>0.00</li>
+<li>0.50</li>
+<li>0.80</li>
+</ol></section><section id="question-22" class="level2"><h2 class="anchored" data-anchor-id="question-22">Question 22</h2>
+<p><a href="https://sta199-f26.github.io/slides/15-linear-regression-single-predictor-slides.html#/participate-1">Link to slides</a> · <a href="https://sta199-f26.github.io/slides/15-linear-regression-single-predictor.html#participate-1">Link to course notes</a></p>
+<p>We fit a model predicting mental-distress prevalence from food-insecurity prevalence for counties in North Carolina. The slope of the fitted model is 0.184. Which of the following is the best interpretation?</p>
+<ol type="a">
+<li>Increasing food insecurity by one percentage point causes mental-distress prevalence to increase by 0.184 percentage points.</li>
+<li>For each percentage-point county food-insecurity prevalence is higher, mental-distress prevalence is expected to be higher, on average, by 0.184 percentage points.</li>
+<li>For each one percentage-point increase in mental-distress prevalence, predicted food-insecurity prevalence is 0.184 percentage points higher.</li>
+<li>Every adult experiencing food insecurity has 0.184 additional mentally unhealthy days.</li>
+</ol></section><section id="question-23" class="level2"><h2 class="anchored" data-anchor-id="question-23">Question 23</h2>
+<p><a href="https://sta199-f26.github.io/slides/15-linear-regression-single-predictor-slides.html#/participate-2">Link to slides</a> · <a href="https://sta199-f26.github.io/slides/15-linear-regression-single-predictor.html#participate-2">Link to course notes</a></p>
+<p>The intercept of the fitted model from the previous question is 15.2. Which is the best interpretation?</p>
+<ol type="a">
+<li>For a county with 0% food-insecurity prevalence, the model predicts 15.2% mental-distress prevalence.</li>
+<li>For a county with 0% mental-distress prevalence, the model predicts 15.2% food-insecurity prevalence.</li>
+<li>A one percentage-point increase in food-insecurity prevalence predicts a 15.2 percentage-point increase in mental distress.</li>
+<li>The average North Carolina county has 15.2% mental-distress prevalence.</li>
+</ol></section></section><section id="lecture-16-linear-regression-with-outliers-and-categorical-predictors" class="level1"><h1>Lecture 16: Linear regression with outliers and categorical predictors</h1>
+<section id="question-24" class="level2"><h2 class="anchored" data-anchor-id="question-24">Question 24</h2>
+<p><a href="https://sta199-f26.github.io/slides/16-linear-regression-outliers-categorical-slides.html#/while-you-wait-participate">Link to slides</a> · <a href="https://sta199-f26.github.io/slides/16-linear-regression-outliers-categorical.html#while-you-wait-participate">Link to course notes</a></p>
+<p>Using the model from the previous questions, Durham County had a residual of -2.60 percentage points. Which of the following best fills the blank below?</p>
+<blockquote class="blockquote">
+<p>The model _______ by 2.60 percentage points.</p>
+</blockquote>
+<ol type="a">
+<li>overpredicted mental-distress prevalence</li>
+<li>underpredicted mental-distress prevalence</li>
+<li>overpredicted food-insecurity prevalence</li>
+<li>underpredicted food-insecurity prevalence</li>
+</ol></section><section id="question-25" class="level2"><h2 class="anchored" data-anchor-id="question-25">Question 25</h2>
+<p><a href="https://sta199-f26.github.io/slides/16-linear-regression-outliers-categorical-slides.html#/participate">Link to slides</a> · <a href="https://sta199-f26.github.io/slides/16-linear-regression-outliers-categorical.html#participate">Link to course notes</a></p>
+<p>What function goes in the blank to make Tier 3 the baseline level in the <code>development_tier</code> variable?</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>nc_places <span class="sc">|&gt;</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">development_tier =</span> <span class="fu">___</span>(development_tier, <span class="st">"Tier 3"</span>)</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ol type="a">
+<li><code>level_reorder</code></li>
+<li><code>fct_relevel</code></li>
+<li><code>fct_reorder</code></li>
+<li><code>str_relevel</code></li>
+</ol></section><section id="question-26" class="level2"><h2 class="anchored" data-anchor-id="question-26">Question 26</h2>
+<p><a href="https://sta199-f26.github.io/slides/16-linear-regression-outliers-categorical-slides.html#/participate-1">Link to slides</a> · <a href="https://sta199-f26.github.io/slides/16-linear-regression-outliers-categorical.html#participate-1">Link to course notes</a></p>
+<p>What is the baseline level of <code>development_tier</code> in the following model?</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">linear_reg</span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">fit</span><span class="op">(</span></span>
+<span>    <span class="va">mental_distress</span> <span class="op">~</span> <span class="va">development_tier</span>,</span>
+<span>    data <span class="op">=</span> <span class="va">nc_places_tier_2</span></span>
+<span>  <span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">tidy</span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 5
+  term                   estimate std.error statistic   p.value
+  &lt;chr&gt;                     &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;
+1 (Intercept)               18.4      0.136    136.   1.75e-112
+2 development_tierTier 1     1.00     0.192      5.22 1.04e-  6
+3 development_tierTier 3    -1.57     0.235     -6.70 1.40e-  9</code></pre>
+</div>
+</div>
+<ol type="a">
+<li>Tier 1</li>
+<li>Tier 2</li>
+<li>Tier 3</li>
+<li>Cannot tell from the output</li>
+</ol></section></section><section id="lecture-17-linear-regression-with-multiple-predictors" class="level1"><h1>Lecture 17: Linear regression with multiple predictors</h1>
+<section id="question-27" class="level2"><h2 class="anchored" data-anchor-id="question-27">Question 27</h2>
+<p><a href="https://sta199-f26.github.io/slides/17-linear-regression-multiple-predictors-slides.html#/while-you-wait-participate">Link to slides</a> · <a href="https://sta199-f26.github.io/slides/17-linear-regression-multiple-predictors.html#while-you-wait-participate">Link to course notes</a></p>
+<p>Which of the following is true about linear regression models?</p>
+<ol type="a">
+<li>The regression line always passes through the origin (x = 0, y = 0).</li>
+<li>The slope indicates the average change in the outcome for a one-unit increase in the predictor.</li>
+<li>The intercept indicates the average value of the predictor when the outcome is 0.</li>
+<li>The least squares regression line minimizes the sum of the vertical distances between the observed and predicted values of the outcome.</li>
+</ol></section><section id="question-28" class="level2"><h2 class="anchored" data-anchor-id="question-28">Question 28</h2>
+<p><a href="https://sta199-f26.github.io/slides/17-linear-regression-multiple-predictors-slides.html#/participate-2">Link to slides</a> · <a href="https://sta199-f26.github.io/slides/17-linear-regression-multiple-predictors.html#participate-2">Link to course notes</a></p>
+<p>What do the following look like on a scatterplot?</p>
+<ul>
+<li>
+<strong>Tier 1:</strong> <span class="math inline">\(\widehat{\text{mental distress %}} = 6.04 + 0.379 \times \text{loneliness %}\)</span>
+</li>
+<li>
+<strong>Tier 2:</strong> <span class="math inline">\(\widehat{\text{mental distress %}} = 5.66 + 0.379 \times \text{loneliness %}\)</span>
+</li>
+<li>
+<strong>Tier 3:</strong> <span class="math inline">\(\widehat{\text{mental distress %}} = 4.63 + 0.379 \times \text{loneliness %}\)</span>
+</li>
+</ul>
+<ol type="a">
+<li>Parallel lines with different intercepts</li>
+<li>Parallel lines with the same intercept</li>
+<li>Lines with different slopes and different intercepts</li>
+<li>Lines with different slopes and the same intercept</li>
+</ol></section></section><section id="lecture-18-model-selection-and-overfitting" class="level1"><h1>Lecture 18: Model selection and overfitting</h1>
+<section id="question-29" class="level2"><h2 class="anchored" data-anchor-id="question-29">Question 29</h2>
+<p><a href="https://sta199-f26.github.io/slides/18-model-selection-overfitting-slides.html#/participate">Link to slides</a> · <a href="https://sta199-f26.github.io/slides/18-model-selection-overfitting.html#participate">Link to course notes</a></p>
+<p>We want to predict <code>mental_distress</code> using backward elimination with adjusted <span class="math inline">\(R^2\)</span> as the decision criterion. The candidate predictors are <code>development_tier</code>, <code>loneliness</code>, and <code>short_sleep</code>. Which variable should we drop in Step 1 of backward elimination?</p>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead><tr class="header">
+<th style="text-align: left;">Predictor removed</th>
+<th style="text-align: right;">Adjusted R²</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">None (full model)</td>
+<td style="text-align: right;">0.6780</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Development tier</td>
+<td style="text-align: right;">0.5868</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Loneliness</td>
+<td style="text-align: right;">0.6121</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Short sleep</td>
+<td style="text-align: right;">0.6810</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<ol type="a">
+<li>Development tier</li>
+<li>Loneliness</li>
+<li>Short sleep</li>
+<li>None; keep all three predictors</li>
+</ol></section><section id="question-30" class="level2"><h2 class="anchored" data-anchor-id="question-30">Question 30</h2>
+<p><a href="https://sta199-f26.github.io/slides/18-model-selection-overfitting-slides.html#/participate-1">Link to slides</a> · <a href="https://sta199-f26.github.io/slides/18-model-selection-overfitting.html#participate-1">Link to course notes</a></p>
+<p>Which variable should we drop in Step 2 of backward elimination, starting from the model <code>mental_distress ~ development_tier + loneliness</code>?</p>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead><tr class="header">
+<th style="text-align: left;">Predictor removed</th>
+<th style="text-align: right;">Adjusted R²</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">None (current model)</td>
+<td style="text-align: right;">0.6810</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Development tier</td>
+<td style="text-align: right;">0.5881</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Loneliness</td>
+<td style="text-align: right;">0.5452</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<ol type="a">
+<li>Development tier</li>
+<li>Loneliness</li>
+<li>None; keep both predictors and stop</li>
+</ol></section></section><section id="lecture-19-logistic-regression-i" class="level1"><h1>Lecture 19: Logistic regression I</h1>
+<section id="question-31" class="level2"><h2 class="anchored" data-anchor-id="question-31">Question 31</h2>
+<p><a href="https://sta199-f26.github.io/slides/19-logistic-regression-I-slides.html#/participate">Link to slides</a> · <a href="https://sta199-f26.github.io/slides/19-logistic-regression-I.html#participate">Link to course notes</a></p>
+<p>If <span class="math inline">\(p\)</span> is the probability of success, what is the following called?</p>
+<p><span class="math display">\[
+\frac{p}{1-p}
+\]</span></p>
+<ol type="a">
+<li>Probability of failure</li>
+<li>Odds of failure</li>
+<li>Odds of success</li>
+<li>Log-odds of success</li>
+</ol></section></section><section id="lecture-21-spending-your-data" class="level1"><h1>Lecture 21: Spending your data</h1>
+<section id="question-32" class="level2"><h2 class="anchored" data-anchor-id="question-32">Question 32</h2>
+<p><a href="https://sta199-f26.github.io/slides/21-spending-your-data-slides.html#/while-you-wait-participate">Link to slides</a> · <a href="https://sta199-f26.github.io/slides/21-spending-your-data.html#while-you-wait-participate">Link to course notes</a></p>
+<p>What does <code><a href="https://rdrr.io/r/base/Random.html">set.seed()</a></code> do?</p>
+<ol type="a">
+<li>It generates a random number each time it is called.</li>
+<li>It seeds the data randomly.</li>
+<li>It sets the random number generator to a specific state so results are reproducible.</li>
+<li>It avoids skewness in results.</li>
+</ol></section><section id="question-33" class="level2"><h2 class="anchored" data-anchor-id="question-33">Question 33</h2>
+<p><a href="https://sta199-f26.github.io/slides/21-spending-your-data-slides.html#/participate">Link to slides</a> · <a href="https://sta199-f26.github.io/slides/21-spending-your-data.html#participate">Link to course notes</a></p>
+<p>We split the <code>chicago_taxi</code> data into training (<code>chicago_taxi_train</code>) and testing (<code>chicago_taxi_test</code>) sets. Which dataset should we use for exploratory data analysis?</p>
+<ol type="a">
+<li>The entire data <code>chicago_taxi</code>
+</li>
+<li>The training data <code>chicago_taxi_train</code>
+</li>
+<li>The testing data <code>chicago_taxi_test</code>
+</li>
+</ol></section><section id="question-34" class="level2"><h2 class="anchored" data-anchor-id="question-34">Question 34</h2>
+<p><a href="https://sta199-f26.github.io/slides/21-spending-your-data-slides.html#/participate-1">Link to slides</a> · <a href="https://sta199-f26.github.io/slides/21-spending-your-data.html#participate-1">Link to course notes</a></p>
+<p>Which of the following best describes the area annotated on the ROC curve?</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure"><p><a href="../slides/images/21/roc-curve-annotated-question.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10"><img src="../slides/images/21/roc-curve-annotated-question.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="ROC curve with sensitivity on the y-axis and 1 - specificity on the x-axis. The bottom right corner of the plot, where 1 - specificity is 1 and sensitivity is 0, is circled and marked with a question mark." width="300"></a></p>
+</figure>
+</div>
+<ol type="a">
+<li>Where all positives are classified as positive, and all negatives are classified as negative</li>
+<li>Where true positive rate = false positive rate</li>
+<li>Where all positives are classified as negative, and all negatives are classified as positive</li>
+</ol></section></section><section id="lecture-23-quantifying-uncertainty" class="level1"><h1>Lecture 23: Quantifying uncertainty</h1>
+<section id="question-35" class="level2"><h2 class="anchored" data-anchor-id="question-35">Question 35</h2>
+<p><a href="https://sta199-f26.github.io/slides/23-quantifying-uncertainty-slides.html#/participate-2">Link to slides</a> · <a href="https://sta199-f26.github.io/slides/23-quantifying-uncertainty.html#participate-2">Link to course notes</a></p>
+<p>Students in the class reported their average daily screen time (<code>screen</code>, in hours) and their average nightly sleep (<code>sleep</code>, in hours) over the past week. Below is a 95% bootstrap confidence interval for the slope of the model predicting sleep from screen time.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">1116</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">obs_fit</span> <span class="op">&lt;-</span> <span class="va">screen_sleep</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">specify</span><span class="op">(</span><span class="va">sleep</span> <span class="op">~</span> <span class="va">screen</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">fit</span><span class="op">(</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">boot_fits</span> <span class="op">&lt;-</span> <span class="va">screen_sleep</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">specify</span><span class="op">(</span><span class="va">sleep</span> <span class="op">~</span> <span class="va">screen</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">generate</span><span class="op">(</span>reps <span class="op">=</span> <span class="fl">1000</span>, type <span class="op">=</span> <span class="st">"bootstrap"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">fit</span><span class="op">(</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">boot_fits</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">get_confidence_interval</span><span class="op">(</span></span>
+<span>    point_estimate <span class="op">=</span> <span class="va">obs_fit</span>,</span>
+<span>    level <span class="op">=</span> <span class="fl">0.95</span>,</span>
+<span>    type <span class="op">=</span> <span class="st">"percentile"</span></span>
+<span>  <span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span><span class="va">term</span> <span class="op">==</span> <span class="st">"screen"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 3
+  term   lower_ci upper_ci
+  &lt;chr&gt;     &lt;dbl&gt;    &lt;dbl&gt;
+1 screen  -0.0922    0.532</code></pre>
+</div>
+</div>
+<p>The interval includes 0. What does that tell us?</p>
+</section></section><section id="lecture-24-making-decisions" class="level1"><h1>Lecture 24: Making decisions</h1>
+<section id="question-36" class="level2"><h2 class="anchored" data-anchor-id="question-36">Question 36</h2>
+<p><a href="https://sta199-f26.github.io/slides/24-making-decisions-slides.html#/participate">Link to slides</a> · <a href="https://sta199-f26.github.io/slides/24-making-decisions.html#participate">Link to course notes</a></p>
+<p>Which of the following is true about confidence intervals?</p>
+<ol type="a">
+<li>They’re for a sample statistic.</li>
+<li>They’re for a population parameter.</li>
+<li>They can be for either a sample statistic or a population parameter.</li>
+<li>They’re neither for a sample statistic nor a population parameter.</li>
+</ol></section><section id="question-37" class="level2"><h2 class="anchored" data-anchor-id="question-37">Question 37</h2>
+<p><a href="https://sta199-f26.github.io/slides/24-making-decisions-slides.html#/participate-1">Link to slides</a> · <a href="https://sta199-f26.github.io/slides/24-making-decisions.html#participate-1">Link to course notes</a></p>
+<p>If you want to be very certain (i.e., more confident) that you capture the population parameter, should you use a wider or a narrower interval?</p>
+<ol type="a">
+<li>Wider</li>
+<li>Narrower</li>
+<li>Depends on the situation</li>
+</ol></section><section id="question-38" class="level2"><h2 class="anchored" data-anchor-id="question-38">Question 38</h2>
+<p><a href="https://sta199-f26.github.io/slides/24-making-decisions-slides.html#/participate-2">Link to slides</a> · <a href="https://sta199-f26.github.io/slides/24-making-decisions.html#participate-2">Link to course notes</a></p>
+<p>For houses in Duke Forest, the slope of the model predicting price from area is 159. Which pair of hypotheses is correct for testing whether area is a useful predictor of price for houses in Duke Forest?</p>
+<ol type="a">
+<li>
+<span class="math inline">\(H_0: b_1 = 0\)</span>, <span class="math inline">\(H_A: b_1 \ne 0\)</span>
+</li>
+<li>
+<span class="math inline">\(H_0: \beta_1 = 0\)</span>, <span class="math inline">\(H_A: \beta_1 \ne 0\)</span>
+</li>
+<li>
+<span class="math inline">\(H_0: \beta_1 = 159\)</span>, <span class="math inline">\(H_A: \beta_1 \ne 159\)</span>
+</li>
+<li>
+<span class="math inline">\(H_0: \beta_1 \ne 0\)</span>, <span class="math inline">\(H_A: \beta_1 = 0\)</span>
+</li>
+</ol></section><section id="question-39" class="level2"><h2 class="anchored" data-anchor-id="question-39">Question 39</h2>
+<p><a href="https://sta199-f26.github.io/slides/24-making-decisions-slides.html#/participate-3">Link to slides</a> · <a href="https://sta199-f26.github.io/slides/24-making-decisions.html#participate-3">Link to course notes</a></p>
+<p>The p-value for the test in the previous question is the probability of…</p>
+<ol type="a">
+<li>observing a sample slope of 159 or more extreme, if <span class="math inline">\(\beta_1 = 0\)</span>
+</li>
+<li>
+<span class="math inline">\(\beta_1\)</span> being 0, given that we observed a sample slope of 159</li>
+<li>observing a sample slope of exactly 159, if <span class="math inline">\(\beta_1 = 0\)</span>
+</li>
+<li>the alternative hypothesis being true, given the data</li>
+</ol></section><section id="question-40" class="level2"><h2 class="anchored" data-anchor-id="question-40">Question 40</h2>
+<p><a href="https://sta199-f26.github.io/slides/24-making-decisions-slides.html#/participate-4">Link to slides</a> · <a href="https://sta199-f26.github.io/slides/24-making-decisions.html#participate-4">Link to course notes</a></p>
+<p>We simulate a null distribution of slopes by shuffling (permuting) prices across houses 1000 times, using <code>set.seed(1738)</code>. Before we plot it: where do you expect the null distribution of slopes to be centered?</p>
+<ol type="a">
+<li>Around 0</li>
+<li>Around 159, the observed slope</li>
+<li>Around 1738, the seed</li>
+<li>Around the average house price</li>
+<li>It depends on the seed, so we can’t know ahead of time</li>
+</ol></section><section id="question-41" class="level2"><h2 class="anchored" data-anchor-id="question-41">Question 41</h2>
+<p><a href="https://sta199-f26.github.io/slides/24-making-decisions-slides.html#/participate-5">Link to slides</a> · <a href="https://sta199-f26.github.io/slides/24-making-decisions.html#participate-5">Link to course notes</a></p>
+<p>If we shade the area beyond <span class="math inline">\(\pm 159\)</span> on the null distribution, what will the shaded area look like?</p>
+<ol type="a">
+<li>Essentially nothing will be shaded, because 159 is far out in the tails</li>
+<li>About 5% of the distribution will be shaded</li>
+<li>About half of the distribution will be shaded</li>
+<li>All of it will be shaded, because 159 &gt; 0</li>
+</ol></section><section id="question-42" class="level2"><h2 class="anchored" data-anchor-id="question-42">Question 42</h2>
+<p><a href="https://sta199-f26.github.io/slides/24-making-decisions-slides.html#/participate-6">Link to slides</a> · <a href="https://sta199-f26.github.io/slides/24-making-decisions.html#participate-6">Link to course notes</a></p>
+<p>R reports a p-value of 0. What’s the best interpretation?</p>
+<ol type="a">
+<li>It is impossible to observe a slope of 159 if <span class="math inline">\(\beta_1 = 0\)</span>
+</li>
+<li>None of the 1000 shuffled slopes were as or more extreme than 159, so the p-value is very small (less than 1/1000)</li>
+<li>We have proven that <span class="math inline">\(\beta_1 \ne 0\)</span>
+</li>
+<li>Something went wrong with the simulation</li>
+</ol></section><section id="question-43" class="level2"><h2 class="anchored" data-anchor-id="question-43">Question 43</h2>
+<p><a href="https://sta199-f26.github.io/slides/24-making-decisions-slides.html#/participate-7">Link to slides</a> · <a href="https://sta199-f26.github.io/slides/24-making-decisions.html#participate-7">Link to course notes</a></p>
+<p>Which conclusion is best supported by this hypothesis test?</p>
+<ol type="a">
+<li>Reject <span class="math inline">\(H_0\)</span>: the data provide convincing evidence of a linear relationship between area and price for houses in Duke Forest</li>
+<li>Reject <span class="math inline">\(H_0\)</span>: we’ve shown that <span class="math inline">\(\beta_1 = 159\)</span>
+</li>
+<li>Reject <span class="math inline">\(H_0\)</span>: larger area causes houses in Duke Forest to be more expensive</li>
+<li>Fail to reject <span class="math inline">\(H_0\)</span>: the p-value is 0, which is less than any reasonable cutoff</li>
+</ol></section><section id="question-44" class="level2"><h2 class="anchored" data-anchor-id="question-44">Question 44</h2>
+<p><a href="https://sta199-f26.github.io/slides/24-making-decisions-slides.html#/participate-8">Link to slides</a> · <a href="https://sta199-f26.github.io/slides/24-making-decisions.html#participate-8">Link to course notes</a></p>
+<p>In the screen time and sleep example, the p-value for testing whether there is a linear relationship between screen time and sleep was about 0.23, so we fail to reject <span class="math inline">\(H_0\)</span>. What does that mean?</p>
+<ol type="a">
+<li>There is no relationship between screen time and sleep</li>
+<li>These data don’t provide convincing evidence of a relationship between screen time and sleep</li>
+<li>Screen time has no effect on sleep</li>
+<li>We’ve proven <span class="math inline">\(H_0\)</span> is true</li>
+</ol></section></section><section id="lecture-25-looking-further" class="level1"><h1>Lecture 25: Looking further</h1>
+<section id="question-45" class="level2"><h2 class="anchored" data-anchor-id="question-45">Question 45</h2>
+<p><a href="https://sta199-f26.github.io/slides/25-looking-further-slides.html#/participate-3">Link to slides</a> · <a href="https://sta199-f26.github.io/slides/25-looking-further.html#participate-3">Link to course notes</a></p>
+<p>A study investigating sex discrimination in the 1970s asked 48 bank supervisors who identified as male to decide whether a candidate should be promoted, based on personnel files that were identical except that half of them indicated the candidate was male and the other half indicated the candidate was female. Which of the following is the correct null hypothesis for this study? Select all that apply.</p>
+<ol type="a">
+<li>Sex and promotion decision are independent</li>
+<li>Sex and promotion decision are dependent</li>
+<li>Males are more likely to be promoted</li>
+<li>Females are more likely to be promoted</li>
+<li>Males and females are equally likely to be promoted</li>
+</ol></section><section id="question-46" class="level2"><h2 class="anchored" data-anchor-id="question-46">Question 46</h2>
+<p><a href="https://sta199-f26.github.io/slides/25-looking-further-slides.html#/participate-4">Link to slides</a> · <a href="https://sta199-f26.github.io/slides/25-looking-further.html#participate-4">Link to course notes</a></p>
+<p>Which of the following is the correct alternative hypothesis for the study in the previous question?</p>
+<ol type="a">
+<li>Males are more likely to be promoted</li>
+<li>Females are more likely to be promoted</li>
+<li>Males and females are equally likely to be promoted</li>
+<li>Males and females are not equally likely to be promoted</li>
+</ol></section><section id="question-47" class="level2"><h2 class="anchored" data-anchor-id="question-47">Question 47</h2>
+<p><a href="https://sta199-f26.github.io/slides/25-looking-further-slides.html#/whats-the-chance-of-winning">Link to slides</a> · <a href="https://sta199-f26.github.io/slides/25-looking-further.html#whats-the-chance-of-winning">Link to course notes</a></p>
+<p>What is the probability of getting an outcome <span class="math inline">\(\ge\)</span> 4 when rolling a 6-sided die? What is the probability when rolling a 12-sided die?</p>
+<ol type="a">
+<li>6-sided: <span class="math inline">\(\frac{3}{4}\)</span>, 12-sided: <span class="math inline">\(\frac{1}{2}\)</span>
+</li>
+<li>6-sided: <span class="math inline">\(\frac{1}{3}\)</span>, 12-sided: <span class="math inline">\(\frac{2}{3}\)</span>
+</li>
+<li>6-sided: <span class="math inline">\(\frac{1}{2}\)</span>, 12-sided: <span class="math inline">\(\frac{3}{4}\)</span>
+</li>
+<li>6-sided: <span class="math inline">\(\frac{2}{3}\)</span>, 12-sided: <span class="math inline">\(\frac{1}{3}\)</span>
+</li>
+</ol></section><section id="question-48" class="level2"><h2 class="anchored" data-anchor-id="question-48">Question 48</h2>
+<p><a href="https://sta199-f26.github.io/slides/25-looking-further-slides.html#/initial-guess">Link to slides</a> · <a href="https://sta199-f26.github.io/slides/25-looking-further.html#initial-guess">Link to course notes</a></p>
+<p>There are two dice, A and B. One of them is the good die (12-sided) and the other is the bad die (6-sided). You have no idea whether I have chosen A to be the good die or the bad die. Before we collect any data, what is your best guess for the probability that A is the good die and B is the bad die?</p>
+<ol type="a">
+<li>P(A good, B bad) = 0.33; P(A bad, B good) = 0.67</li>
+<li>P(A good, B bad) = 0.50; P(A bad, B good) = 0.50</li>
+<li>P(A good, B bad) = 0; P(A bad, B good) = 1</li>
+<li>P(A good, B bad) = 0.25; P(A bad, B good) = 0.75</li>
+</ol>
+
+
+</section></section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/sta199-f26\.github\.io\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer"><div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© Copyright 2026, Mine Çetinkaya-Rundel, Mary Knox</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/sta199-f26/sta199-f26.github.io/edit/main/exam-review/wooclap-questions.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/sta199-f26/sta199-f26.github.io/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p>This page is built with <span style="color:#FFBE98;" aria-hidden="true"><i class="fa-solid fa-heart" aria-label="heart"></i></span> and <a href="https://quarto.org/">Quarto</a>.</p>
+</div>
+  </div>
+</footer><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+</body></html>
